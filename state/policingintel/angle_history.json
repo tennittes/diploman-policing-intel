@@ -45,6 +45,14 @@
       "angle_name": "stability_or_containment_led",
       "family": "paired_metric_tension",
       "opening_class": "metric_first"
+    },
+    {
+      "run_date_utc": "2026-11-30",
+      "vertical": "policingintel",
+      "angle_id": "14",
+      "angle_name": "bottom_tier_drag_watch",
+      "family": "zonal_tier_league_clusters",
+      "opening_class": "cluster_first"
     }
   ]
 }

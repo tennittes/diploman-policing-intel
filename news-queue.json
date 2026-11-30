@@ -2,6 +2,48 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-pol-2026-11-30",
+      "run_date_utc": "2026-11-30",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-11-30T00:00:00.000Z",
+      "prepared_at_utc": "2026-11-30T10:42:16.013Z",
+      "queued_at_utc": "2026-11-30T10:42:16.013Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Zamfara",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "14",
+      "angle_name": "bottom_tier_drag_watch",
+      "angle_family": "zonal_tier_league_clusters",
+      "opening_class": "cluster_first",
+      "headline_skeleton": "Persistent Threat Readings Keep [Command A] and [Command B] at Foot of JTI Watch",
+      "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
+      "title": "Persistent Threat Readings Keep Zamfara (5.1 JTI) on High Watch",
+      "summary": "Zamfara (4.0 SPS) leads the trailing tier while Ogun holds 7.1 SPS.",
+      "social_excerpt": "Persistent Threat Readings Keep Zamfara (5.1 JTI) on High Watch\n\nZamfara (4.0 SPS) leads the trailing tier while Ogun holds 7.1 SPS.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Zamfara",
+        "Angle 14"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Zamfara Policing Intel Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Trailing jurisdictions Zamfara (4.0 SPS), Sokoto (4.0 SPS), and Rivers (4.0 SPS) sit at the foot of the 37-jurisdiction board on 2026-11-30, contrasting with leader Ogun at 7.1 SPS.",
+      "story_body": [
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-11-30 stand at 1. Ogun (7.1 SPS, 0), 2. Anambra (7.0 SPS, 0), and 3. Lagos (6.8 SPS, 0). Ogun holds a 0.1-point margin over Anambra in the primary ranking.",
+        "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top SPS totals.",
+        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Sokoto (4.0 SPS, 0), and Rivers (4.0 SPS, 0), illustrating the spread between frontrunners and trailing states as of 2026-11-30.",
+        "Regional distribution across geopolitical zones spans SW (6), SE (5), NE (6), NC (7), SS (6), NW (7), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-pol-2026-11-27",
       "run_date_utc": "2026-11-27",
       "published": true,

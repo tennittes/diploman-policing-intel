@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-11-27",
+  "run_date_utc": "2026-11-30",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_thursday_rollover": false,
-  "selected_angle_id": "09",
-  "angle_name": "stability_or_containment_led",
-  "family": "paired_metric_tension",
-  "opening_class": "metric_first",
-  "headline_skeleton": "Containment Discipline Keeps [Command] at [Score] JTI Baseline Across [Corridor]",
-  "lede_rule": "Sentence 1 leads with the stability, threat containment, or defensive half-control reading; Sentence 2 connects it to the overall ranking or score.",
+  "selected_angle_id": "14",
+  "angle_name": "bottom_tier_drag_watch",
+  "family": "zonal_tier_league_clusters",
+  "opening_class": "cluster_first",
+  "headline_skeleton": "Persistent Threat Readings Keep [Command A] and [Command B] at Foot of JTI Watch",
+  "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -22,9 +22,11 @@
     "11",
     "16",
     "25",
-    "23"
+    "23",
+    "09"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "paired_metric_tension"
   ]
 }
