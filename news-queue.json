@@ -4,8 +4,8 @@
       "type": "scored_brief",
       "id": "scored-pol-2026-11-30",
       "run_date_utc": "2026-11-30",
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-11-30T00:00:00.000Z",
       "prepared_at_utc": "2026-11-30T10:42:16.013Z",
       "queued_at_utc": "2026-11-30T10:42:16.013Z",
@@ -21,7 +21,7 @@
       "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
       "title": "Persistent Threat Readings Keep Zamfara (5.1 JTI) on High Watch",
       "summary": "Zamfara (4.0 SPS) leads the trailing tier while Ogun holds 7.1 SPS.",
-      "social_excerpt": "Persistent Threat Readings Keep Zamfara (5.1 JTI) on High Watch\n\nZamfara (4.0 SPS) leads the trailing tier while Ogun holds 7.1 SPS.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Persistent Threat Readings Keep Zamfara (5.1 JTI) on High Watch\n\nZamfara (4.0 SPS) leads the trailing tier while Ogun holds 7.1 SPS.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/11/persistent-threat-readings-keep-zamfara.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -40,7 +40,13 @@
         "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top SPS totals.",
         "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Sokoto (4.0 SPS, 0), and Rivers (4.0 SPS, 0), illustrating the spread between frontrunners and trailing states as of 2026-11-30.",
         "Regional distribution across geopolitical zones spans SW (6), SE (5), NE (6), NC (7), SS (6), NW (7), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-11-30",
+      "published_at_utc": "2026-11-30T10:46:24Z",
+      "blogger_draft": false,
+      "blogger_post_id": "4052212081833005384",
+      "url": "https://www.diplomantimes.com/2026/11/persistent-threat-readings-keep-zamfara.html",
+      "permalink": "https://www.diplomantimes.com/2026/11/persistent-threat-readings-keep-zamfara.html"
     },
     {
       "type": "scored_brief",
