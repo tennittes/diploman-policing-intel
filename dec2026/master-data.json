@@ -2,7 +2,7 @@
   "activeMonth": "December 2026",
   "globalCodeData_B4": [
 {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 1,
       "stateKey": "KANO",
@@ -31,7 +31,7 @@
       "securityAnalysis": "Kano State achieves HIGH CONTROL operationally within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 2,
       "stateKey": "ADAMAWA",
@@ -60,7 +60,7 @@
       "securityAnalysis": "Adamawa State achieves MODERATE CONTROL operationally within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 3,
       "stateKey": "ABIA",
@@ -89,7 +89,7 @@
       "securityAnalysis": "Abia operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 4,
       "stateKey": "BAUCHI",
@@ -118,7 +118,7 @@
       "securityAnalysis": "Bauchi operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 5,
       "stateKey": "CROSS_RIVER",
@@ -147,7 +147,7 @@
       "securityAnalysis": "Cross River operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 6,
       "stateKey": "NIGER",
@@ -176,7 +176,7 @@
       "securityAnalysis": "Niger operates at BASIC CONTROL under its registered baseline within a MODERATE-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 7,
       "stateKey": "OGUN",
@@ -205,7 +205,7 @@
       "securityAnalysis": "Ogun operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 8,
       "stateKey": "AKWA_IBOM",
@@ -234,7 +234,7 @@
       "securityAnalysis": "Akwa Ibom operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 9,
       "stateKey": "ANAMBRA",
@@ -263,7 +263,7 @@
       "securityAnalysis": "Anambra operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 10,
       "stateKey": "BAYELSA",
@@ -292,7 +292,7 @@
       "securityAnalysis": "Bayelsa operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 11,
       "stateKey": "BENUE",
@@ -321,7 +321,7 @@
       "securityAnalysis": "Benue operates at BASIC CONTROL under its registered baseline within a MODERATE-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 12,
       "stateKey": "BORNO",
@@ -350,7 +350,7 @@
       "securityAnalysis": "Borno operates at BASIC CONTROL under its registered baseline within a HIGH-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 13,
       "stateKey": "DELTA",
@@ -379,7 +379,7 @@
       "securityAnalysis": "Delta operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 14,
       "stateKey": "EBONYI",
@@ -408,7 +408,7 @@
       "securityAnalysis": "Ebonyi operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 15,
       "stateKey": "EDO",
@@ -437,7 +437,7 @@
       "securityAnalysis": "Edo operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 16,
       "stateKey": "EKITI",
@@ -466,7 +466,7 @@
       "securityAnalysis": "Ekiti operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 17,
       "stateKey": "ENUGU",
@@ -495,7 +495,7 @@
       "securityAnalysis": "Enugu operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 18,
       "stateKey": "FCT_ABUJA",
@@ -524,7 +524,7 @@
       "securityAnalysis": "FCT Abuja operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 19,
       "stateKey": "GOMBE",
@@ -553,7 +553,7 @@
       "securityAnalysis": "Gombe operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 20,
       "stateKey": "IMO",
@@ -582,7 +582,7 @@
       "securityAnalysis": "Imo operates at BASIC CONTROL under its registered baseline within a MODERATE-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 21,
       "stateKey": "JIGAWA",
@@ -611,7 +611,7 @@
       "securityAnalysis": "Jigawa operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 22,
       "stateKey": "KADUNA",
@@ -640,7 +640,7 @@
       "securityAnalysis": "Kaduna operates at BASIC CONTROL under its registered baseline within a MODERATE-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 23,
       "stateKey": "KATSINA",
@@ -669,7 +669,7 @@
       "securityAnalysis": "Katsina operates at BASIC CONTROL under its registered baseline within a HIGH-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 24,
       "stateKey": "KEBBI",
@@ -698,7 +698,7 @@
       "securityAnalysis": "Kebbi operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 25,
       "stateKey": "KOGI",
@@ -727,7 +727,7 @@
       "securityAnalysis": "Kogi operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 26,
       "stateKey": "KWARA",
@@ -756,7 +756,7 @@
       "securityAnalysis": "Kwara operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 27,
       "stateKey": "LAGOS",
@@ -785,7 +785,7 @@
       "securityAnalysis": "Lagos operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 28,
       "stateKey": "NASARAWA",
@@ -814,7 +814,7 @@
       "securityAnalysis": "Nasarawa operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 29,
       "stateKey": "ONDO",
@@ -843,7 +843,7 @@
       "securityAnalysis": "Ondo operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 30,
       "stateKey": "OSUN",
@@ -872,7 +872,7 @@
       "securityAnalysis": "Osun operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 31,
       "stateKey": "OYO",
@@ -901,7 +901,7 @@
       "securityAnalysis": "Oyo operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 32,
       "stateKey": "PLATEAU",
@@ -930,7 +930,7 @@
       "securityAnalysis": "Plateau operates at BASIC CONTROL under its registered baseline within a MODERATE-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 33,
       "stateKey": "RIVERS",
@@ -959,7 +959,7 @@
       "securityAnalysis": "Rivers operates at BASIC CONTROL under its registered baseline within a LOW-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 34,
       "stateKey": "SOKOTO",
@@ -988,7 +988,7 @@
       "securityAnalysis": "Sokoto operates at BASIC CONTROL under its registered baseline within a HIGH-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 35,
       "stateKey": "TARABA",
@@ -1017,7 +1017,7 @@
       "securityAnalysis": "Taraba operates at BASIC CONTROL under its registered baseline within a MODERATE-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 36,
       "stateKey": "YOBE",
@@ -1046,7 +1046,7 @@
       "securityAnalysis": "Yobe operates at BASIC CONTROL under its registered baseline within a HIGH-THREAT ENVIRONMENT."
     },
     {
-      "weekNumber": 48,
+      "weekNumber": 49,
       "dayNumber": 1,
       "rankingNumber": 37,
       "stateKey": "ZAMFARA",
