@@ -53,6 +53,14 @@
       "angle_name": "bottom_tier_drag_watch",
       "family": "zonal_tier_league_clusters",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-12-01",
+      "vertical": "policingintel",
+      "angle_id": "02",
+      "angle_name": "baseline_deficit_regression",
+      "family": "baseline_deviations",
+      "opening_class": "entity_first"
     }
   ]
 }

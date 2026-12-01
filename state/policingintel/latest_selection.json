@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-11-30",
+  "run_date_utc": "2026-12-01",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_thursday_rollover": false,
-  "selected_angle_id": "14",
-  "angle_name": "bottom_tier_drag_watch",
-  "family": "zonal_tier_league_clusters",
-  "opening_class": "cluster_first",
-  "headline_skeleton": "Persistent Threat Readings Keep [Command A] and [Command B] at Foot of JTI Watch",
-  "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
+  "selected_angle_id": "02",
+  "angle_name": "baseline_deficit_regression",
+  "family": "baseline_deviations",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[Command] Drops [Δ] to [Score] SPS as [Security/Operational Incident] Tests Baseline",
+  "lede_rule": "Sentence 1 reports the drop relative to baseline and the operational or table driver behind it; Sentence 2 compares against the broader tier or opposite-moving metric.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -23,10 +23,11 @@
     "16",
     "25",
     "23",
-    "09"
+    "09",
+    "14"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory",
-    "paired_metric_tension"
+    "paired_metric_tension",
+    "zonal_tier_league_clusters"
   ]
 }
