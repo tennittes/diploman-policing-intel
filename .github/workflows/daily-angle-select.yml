@@ -40,11 +40,44 @@ jobs:
             RUN_DATE=$(date -u +%F)
           fi
 
-          MASTER_FILE="nov2026/master-data.json"
-          if [ ! -f "$MASTER_FILE" ]; then
-            FOUND_MASTER=$(find . -maxdepth 2 -name "master-data.json" | head -n 1)
-            if [ -n "$FOUND_MASTER" ]; then
-              MASTER_FILE="${FOUND_MASTER#./}"
+          YEAR=$(echo "$RUN_DATE" | cut -d'-' -f1)
+          MONTH_NUM=$(echo "$RUN_DATE" | cut -d'-' -f2)
+          case "$MONTH_NUM" in
+            01) MON="jan" ;; 02) MON="feb" ;; 03) MON="mar" ;; 04) MON="apr" ;;
+            05) MON="may" ;; 06) MON="jun" ;; 07) MON="jul" ;; 08) MON="aug" ;;
+            09) MON="sep" ;; 10) MON="oct" ;; 11) MON="nov" ;; 12) MON="dec" ;;
+            *) MON="" ;;
+          esac
+
+          MASTER_FILE=""
+          if [ -n "$MON" ] && [ -n "$YEAR" ] && [ -f "${MON}${YEAR}/master-data.json" ]; then
+            MASTER_FILE="${MON}${YEAR}/master-data.json"
+          else
+            LATEST_MASTER=$(
+              find . -maxdepth 2 -name "master-data.json" -type f 2>/dev/null \
+                | while IFS= read -r filepath; do
+                    clean_path="${filepath#./}"
+                    dir_name=$(dirname "$clean_path")
+                    mon_part=$(echo "$dir_name" | tr '[:upper:]' '[:lower:]' | sed -E 's/^([a-z]{3})([0-9]{4})$/\1/')
+                    yr_part=$(echo "$dir_name" | tr '[:upper:]' '[:lower:]' | sed -E 's/^([a-z]{3})([0-9]{4})$/\2/')
+                    case "$mon_part" in
+                      jan) m_num="01" ;; feb) m_num="02" ;; mar) m_num="03" ;; apr) m_num="04" ;;
+                      may) m_num="05" ;; jun) m_num="06" ;; jul) m_num="07" ;; aug) m_num="08" ;;
+                      sep) m_num="09" ;; oct) m_num="10" ;; nov) m_num="11" ;; dec) m_num="12" ;;
+                      *) m_num="00" ;;
+                    esac
+                    if echo "$yr_part" | grep -Eq '^[0-9]{4}$' && [ "$m_num" != "00" ]; then
+                      printf '%s%s\t%s\n' "$yr_part" "$m_num" "$clean_path"
+                    else
+                      printf '000000\t%s\n' "$clean_path"
+                    fi
+                  done \
+                | sort -t$'\t' -k1,1nr \
+                | head -n 1 \
+                | cut -f2-
+            )
+            if [ -n "$LATEST_MASTER" ]; then
+              MASTER_FILE="$LATEST_MASTER"
             fi
           fi
 
@@ -129,5 +162,6 @@ jobs:
             "news-queue.json"
           if ! git diff --staged --quiet; then
             git commit -m "chore(${VERTICAL}): extract, select angle & queue Diploman Times brief for ${RUN_DATE}"
+            git pull --rebase --autostash
             git push
           fi
