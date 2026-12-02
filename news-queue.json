@@ -4,8 +4,8 @@
       "type": "scored_brief",
       "id": "scored-pol-2026-12-02",
       "run_date_utc": "2026-12-02",
-      "status": "queued",
-      "published": false,
+      "status": "published",
+      "published": true,
       "publish_after_utc": "2026-12-02T00:00:00.000Z",
       "prepared_at_utc": "2026-12-02T15:07:00.031Z",
       "queued_at_utc": "2026-12-02T15:07:00.031Z",
@@ -21,7 +21,7 @@
       "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
       "title": "Security Friction Tests Zamfara (5.1 JTI) While FCT Leads on 7.3 SPS",
       "summary": "Zamfara leads JTI friction readings (5.1) while FCT tops SPS (7.3).",
-      "social_excerpt": "Security Friction Tests Zamfara (5.1 JTI) While FCT Leads on 7.3 SPS\n\nZamfara leads JTI friction readings (5.1) while FCT tops SPS (7.3).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "social_excerpt": "Security Friction Tests Zamfara (5.1 JTI) While FCT Leads on 7.3 SPS\n\nZamfara leads JTI friction readings (5.1) while FCT tops SPS (7.3).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com/2026/12/security-friction-tests-zamfara-51-jti.html",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -40,7 +40,13 @@
         "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top SPS totals.",
         "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-02.",
         "Regional distribution across geopolitical zones spans NC (7), SW (6), SE (5), NW (7), SS (6), NE (6), capturing broad subnational comparisons without relying on single-location snapshots."
-      ]
+      ],
+      "published_utc_date": "2026-12-02",
+      "published_at_utc": "2026-12-02T16:04:26Z",
+      "blogger_draft": false,
+      "blogger_post_id": "5391644251165419196",
+      "url": "https://www.diplomantimes.com/2026/12/security-friction-tests-zamfara-51-jti.html",
+      "permalink": "https://www.diplomantimes.com/2026/12/security-friction-tests-zamfara-51-jti.html"
     },
     {
       "type": "scored_brief",
@@ -59,7 +65,7 @@
       "angle_name": "baseline_deficit_regression",
       "angle_family": "baseline_deviations",
       "opening_class": "entity_first",
-      "headline_skeleton": "[Command] Drops [Δ] to [Score] SPS as [Security/Operational Incident] Tests Baseline",
+      "headline_skeleton": "[Command] Drops [\u0394] to [Score] SPS as [Security/Operational Incident] Tests Baseline",
       "lede_rule": "Sentence 1 reports the drop relative to baseline and the operational or table driver behind it; Sentence 2 compares against the broader tier or opposite-moving metric.",
       "title": "Kano Drops 0 to 7.0 SPS as Operational Tempo Tests Baseline",
       "summary": "Kano recorded a 0 SPS pullback while Kano retained first place on 7.0 SPS.",
