@@ -2,6 +2,48 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-pol-2026-12-03",
+      "run_date_utc": "2026-12-03",
+      "status": "scheduled_future",
+      "published": false,
+      "publish_after_utc": "2026-12-03T00:00:00.000Z",
+      "prepared_at_utc": "2026-12-02T23:05:48.807Z",
+      "queued_at_utc": null,
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Ogun",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "23",
+      "angle_name": "thursday_weekly_rollover_anchor",
+      "angle_family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first",
+      "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
+      "lede_rule": "Sentence 1 summarizes the 7-day window close or Thursday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+      "title": "Weekly Policing Rollover: Ogun Tops 7-Day Enforcement at 6.4 SPS",
+      "summary": "Thursday weekly rollover confirms Ogun at 6.4 SPS across the 37 jurisdictions.",
+      "social_excerpt": "Weekly Policing Rollover: Ogun Tops 7-Day Enforcement at 6.4 SPS\n\nThursday weekly rollover confirms Ogun at 6.4 SPS across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Ogun",
+        "Angle 23"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Ogun Policing Intel Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Closing the Thursday weekly rollover window on 2026-12-03, Ogun finishes atop the 37-jurisdiction Security Performance Score standings at 6.4 SPS, while Lagos anchors stability at 1.5 JTI.",
+      "story_body": [
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-03 stand at 1. Ogun (6.4 SPS, +0.8), 2. Adamawa (4.0 SPS, 0), and 3. Borno (4.0 SPS, 0). Ogun holds a 2.4-point margin over Adamawa in the primary ranking.",
+        "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top SPS totals.",
+        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-03.",
+        "Regional distribution across geopolitical zones spans SW (6), NE (6), SS (6), NW (7), NC (7), SE (5), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-pol-2026-12-02",
       "run_date_utc": "2026-12-02",
       "status": "published",

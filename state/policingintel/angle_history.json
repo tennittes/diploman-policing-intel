@@ -69,6 +69,14 @@
       "angle_name": "friction_incident_or_late_shock",
       "family": "operational_event_triggers",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-03",
+      "vertical": "policingintel",
+      "angle_id": "23",
+      "angle_name": "thursday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }
