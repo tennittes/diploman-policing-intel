@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-12-01",
+  "run_date_utc": "2026-12-02",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_thursday_rollover": false,
-  "selected_angle_id": "02",
-  "angle_name": "baseline_deficit_regression",
-  "family": "baseline_deviations",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[Command] Drops [Δ] to [Score] SPS as [Security/Operational Incident] Tests Baseline",
-  "lede_rule": "Sentence 1 reports the drop relative to baseline and the operational or table driver behind it; Sentence 2 compares against the broader tier or opposite-moving metric.",
+  "selected_angle_id": "20",
+  "angle_name": "friction_incident_or_late_shock",
+  "family": "operational_event_triggers",
+  "opening_class": "process_first",
+  "headline_skeleton": "[Security Incident] Tests [Command] Baseline as Threat Index Registers [Score] JTI",
+  "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -24,10 +24,11 @@
     "25",
     "23",
     "09",
-    "14"
+    "14",
+    "02"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "zonal_tier_league_clusters"
+    "zonal_tier_league_clusters",
+    "baseline_deviations"
   ]
 }

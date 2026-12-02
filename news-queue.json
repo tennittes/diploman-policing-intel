@@ -2,6 +2,48 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-pol-2026-12-02",
+      "run_date_utc": "2026-12-02",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-02T00:00:00.000Z",
+      "prepared_at_utc": "2026-12-02T15:07:00.031Z",
+      "queued_at_utc": "2026-12-02T15:07:00.031Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Zamfara",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "20",
+      "angle_name": "friction_incident_or_late_shock",
+      "angle_family": "operational_event_triggers",
+      "opening_class": "process_first",
+      "headline_skeleton": "[Security Incident] Tests [Command] Baseline as Threat Index Registers [Score] JTI",
+      "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
+      "title": "Security Friction Tests Zamfara (5.1 JTI) While FCT Leads on 7.3 SPS",
+      "summary": "Zamfara leads JTI friction readings (5.1) while FCT tops SPS (7.3).",
+      "social_excerpt": "Security Friction Tests Zamfara (5.1 JTI) While FCT Leads on 7.3 SPS\n\nZamfara leads JTI friction readings (5.1) while FCT tops SPS (7.3).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Zamfara",
+        "Angle 20"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Zamfara Policing Intel Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Localized friction pushes Zamfara to the top of the Jurisdiction Threat Index watch list at 5.1 JTI on 2026-12-02, even as FCT maintains the overall Security Performance Score lead at 7.3 SPS.",
+      "story_body": [
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-02 stand at 1. FCT (7.3 SPS, +3.3), 2. Lagos (7.1 SPS, +3.1), and 3. Ekiti (7.0 SPS, +3). FCT holds a 0.2-point margin over Lagos in the primary ranking.",
+        "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top SPS totals.",
+        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-02.",
+        "Regional distribution across geopolitical zones spans NC (7), SW (6), SE (5), NW (7), SS (6), NE (6), capturing broad subnational comparisons without relying on single-location snapshots."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-pol-2026-12-01",
       "run_date_utc": "2026-12-01",
       "status": "published",
