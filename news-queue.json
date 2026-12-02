@@ -65,7 +65,7 @@
       "angle_name": "baseline_deficit_regression",
       "angle_family": "baseline_deviations",
       "opening_class": "entity_first",
-      "headline_skeleton": "[Command] Drops [\u0394] to [Score] SPS as [Security/Operational Incident] Tests Baseline",
+      "headline_skeleton": "[Command] Drops [Δ] to [Score] SPS as [Security/Operational Incident] Tests Baseline",
       "lede_rule": "Sentence 1 reports the drop relative to baseline and the operational or table driver behind it; Sentence 2 compares against the broader tier or opposite-moving metric.",
       "title": "Kano Drops 0 to 7.0 SPS as Operational Tempo Tests Baseline",
       "summary": "Kano recorded a 0 SPS pullback while Kano retained first place on 7.0 SPS.",
