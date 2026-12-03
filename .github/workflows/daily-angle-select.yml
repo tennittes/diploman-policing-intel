@@ -3,15 +3,15 @@ name: Daily 25-Angle Selection & Queue — Policing Intel
 on:
   push:
     paths:
-      - "nov2026/master-data.json"
+      - "dec2026/master-data.json"
       - "*/master-data.json"
       - "data/*-matches.json"
   schedule:
-    - cron: "0 1 * * *" # 01:00 UTC daily
+    - cron: "0 4 * * *" # 04:00 UTC (05:00 WAT) daily prep ahead of 12pm-2pm WAT publish window
   workflow_dispatch:
     inputs:
       run_date_utc:
-        description: "Optional UTC date override (YYYY-MM-DD); defaults to payload or today UTC"
+        description: "Optional UTC date override (YYYY-MM-DD); defaults to today UTC"
         required: false
         default: ""
 
@@ -35,9 +35,10 @@ jobs:
         run: |
           VERTICAL="policingintel"
           EXPLICIT_DATE="${{ github.event.inputs.run_date_utc }}"
+          TODAY_UTC=$(date -u +%F)
           RUN_DATE="$EXPLICIT_DATE"
           if [ -z "$RUN_DATE" ]; then
-            RUN_DATE=$(date -u +%F)
+            RUN_DATE="$TODAY_UTC"
           fi
 
           YEAR=$(echo "$RUN_DATE" | cut -d'-' -f1)
@@ -83,6 +84,7 @@ jobs:
 
           echo "vertical=$VERTICAL" >> "$GITHUB_OUTPUT"
           echo "explicit_date=$EXPLICIT_DATE" >> "$GITHUB_OUTPUT"
+          echo "today_utc=$TODAY_UTC" >> "$GITHUB_OUTPUT"
           echo "run_date_utc=$RUN_DATE" >> "$GITHUB_OUTPUT"
           echo "master_file=$MASTER_FILE" >> "$GITHUB_OUTPUT"
 
@@ -107,10 +109,12 @@ jobs:
             --data-dir "data" \
             --out "$SUMMARY_PATH"
 
-          EFFECTIVE_DATE="${{ steps.run_meta.outputs.explicit_date }}"
+          EXPLICIT_DATE="${{ steps.run_meta.outputs.explicit_date }}"
+          TODAY_UTC="${{ steps.run_meta.outputs.today_utc }}"
+          EFFECTIVE_DATE="$EXPLICIT_DATE"
           if [ -z "$EFFECTIVE_DATE" ] && [ -f "$SUMMARY_PATH" ]; then
             PAYLOAD_DATE=$(node -e 'const fs=require("fs"); const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); process.stdout.write(d.run_date_utc || "");' "$SUMMARY_PATH")
-            if [ -n "$PAYLOAD_DATE" ]; then
+            if [ -n "$PAYLOAD_DATE" ] && [[ "$PAYLOAD_DATE" < "$TODAY_UTC" || "$PAYLOAD_DATE" == "$TODAY_UTC" ]]; then
               EFFECTIVE_DATE="$PAYLOAD_DATE"
             fi
           fi
@@ -155,11 +159,17 @@ jobs:
           RUN_DATE="${{ steps.extract_meta.outputs.effective_date }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add \
+
+          for f in \
             "state/${VERTICAL}/daily_metrics_summary.json" \
             "state/${VERTICAL}/angle_history.json" \
             "state/${VERTICAL}/latest_selection.json" \
-            "news-queue.json"
+            "news-queue.json"; do
+            if [ -f "$f" ]; then
+              git add "$f"
+            fi
+          done
+
           if ! git diff --staged --quiet; then
             git commit -m "chore(${VERTICAL}): extract, select angle & queue Diploman Times brief for ${RUN_DATE}"
             git pull --rebase --autostash
