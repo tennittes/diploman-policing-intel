@@ -11,6 +11,31 @@ const FOOTBALL_FALLBACK_BANNER =
 const CARD_WIDTH = 1200;
 const CARD_HEIGHT = 600;
 
+// WAT (UTC+1) target windows:
+// footballtally:   06:00–08:00 WAT => 05:00–07:00 UTC (default publish_after: 06:00 UTC)
+// policingintel:   12:00–14:00 WAT => 11:00–13:00 UTC (default publish_after: 12:00 UTC)
+// governancescore: 16:00–18:00 WAT => 15:00–17:00 UTC (default publish_after: 16:00 UTC)
+const VERTICAL_SCHEDULE_CONFIG = {
+  footballtally: {
+    prefix: "scored-ftb",
+    publishAfterTimeUtc: "06:00:00.000Z",
+    windowUtc: "05:00-07:00 UTC",
+    windowWat: "06:00-08:00 WAT"
+  },
+  policingintel: {
+    prefix: "scored-pol",
+    publishAfterTimeUtc: "12:00:00.000Z",
+    windowUtc: "11:00-13:00 UTC",
+    windowWat: "12:00-14:00 WAT"
+  },
+  governancescore: {
+    prefix: "scored-gov",
+    publishAfterTimeUtc: "16:00:00.000Z",
+    windowUtc: "15:00-17:00 UTC",
+    windowWat: "16:00-18:00 WAT"
+  }
+};
+
 const SOCIAL_EXCERPT_CTA = {
   governancescore: "Read the full 37-jurisdiction brief:",
   policingintel: "Read the full 37-jurisdiction brief:",
@@ -72,16 +97,31 @@ function normalizeUtcDate(dateStr, fallbackDate) {
   return fallbackDate;
 }
 
-function resolveScheduleFields(runDateUtc, nowIso = new Date().toISOString()) {
+function getVerticalSchedule(vertical) {
+  const key = String(vertical || "").toLowerCase();
+  return (
+    VERTICAL_SCHEDULE_CONFIG[key] || {
+      prefix: `scored-${key || "item"}`,
+      publishAfterTimeUtc: "00:00:00.000Z",
+      windowUtc: "00:00-23:59 UTC",
+      windowWat: "01:00-00:59 WAT"
+    }
+  );
+}
+
+function resolveScheduleFields(runDateUtc, vertical, nowIso = new Date().toISOString()) {
   const todayUtc = nowIso.slice(0, 10);
   const targetDate = normalizeUtcDate(runDateUtc, todayUtc);
   const isDue = targetDate <= todayUtc;
+  const sched = getVerticalSchedule(vertical);
 
   return {
     run_date_utc: targetDate,
     status: isDue ? "queued" : "scheduled_future",
     queued_at_utc: isDue ? nowIso : null,
-    publish_after_utc: `${targetDate}T00:00:00.000Z`,
+    publish_after_utc: `${targetDate}T${sched.publishAfterTimeUtc}`,
+    publish_window_utc: sched.windowUtc,
+    publish_window_wat: sched.windowWat,
     prepared_at_utc: nowIso
   };
 }
@@ -92,12 +132,15 @@ function promoteDueScheduledItems(items, nowIso = new Date().toISOString()) {
     if (!item || item.published === true) return item;
     const itemRunDate = normalizeUtcDate(item.run_date_utc, todayUtc);
     const isDue = itemRunDate <= todayUtc;
+    const sched = getVerticalSchedule(item.vertical);
     if (isDue && (item.status === "scheduled_future" || !item.queued_at_utc)) {
       return {
         ...item,
         status: "queued",
         queued_at_utc: nowIso,
-        publish_after_utc: item.publish_after_utc || `${itemRunDate}T00:00:00.000Z`
+        publish_after_utc: item.publish_after_utc || `${itemRunDate}T${sched.publishAfterTimeUtc}`,
+        publish_window_utc: item.publish_window_utc || sched.windowUtc,
+        publish_window_wat: item.publish_window_wat || sched.windowWat
       };
     }
     return item;
@@ -1508,12 +1551,8 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
   const nowIso = new Date().toISOString();
   const todayUtc = nowIso.slice(0, 10);
 
-  const prefixMap = {
-    governancescore: "scored-gov",
-    footballtally: "scored-ftb",
-    policingintel: "scored-pol"
-  };
-  const prefix = prefixMap[vertical] || `scored-${vertical}`;
+  const sched = getVerticalSchedule(vertical);
+  const prefix = sched.prefix;
   const runDate = normalizeUtcDate(selection.run_date_utc || metrics.run_date_utc, todayUtc);
   const angleId = selection.selected_angle_id || "01";
   const dailySlotId = `${prefix}-${runDate}`;
@@ -1540,8 +1579,16 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
         item.published_utc_date === runDate)
   );
 
+  const writeQueue = (reports) => {
+    if (existingQueue && typeof existingQueue === "object" && !Array.isArray(existingQueue)) {
+      saveJson(queuePath, { ...existingQueue, newsReports: reports });
+    } else {
+      saveJson(queuePath, { newsReports: reports });
+    }
+  };
+
   if (alreadyPublishedForDate) {
-    saveJson(queuePath, { newsReports: existingList });
+    writeQueue(existingList);
     return {
       status: "SKIPPED_ALREADY_PUBLISHED_FOR_DATE",
       run_date_utc: runDate,
@@ -1558,7 +1605,7 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     url: DIPLOMAN_TIMES_URL
   });
 
-  const scheduleMeta = resolveScheduleFields(runDate, nowIso);
+  const scheduleMeta = resolveScheduleFields(runDate, vertical, nowIso);
 
   const entry = {
     type: "scored_brief",
@@ -1567,6 +1614,8 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
     status: scheduleMeta.status,
     published: false,
     publish_after_utc: scheduleMeta.publish_after_utc,
+    publish_window_utc: scheduleMeta.publish_window_utc,
+    publish_window_wat: scheduleMeta.publish_window_wat,
     prepared_at_utc: scheduleMeta.prepared_at_utc,
     queued_at_utc: scheduleMeta.queued_at_utc,
     target_url: DIPLOMAN_TIMES_URL,
@@ -1602,7 +1651,7 @@ function queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath }) {
   });
 
   const updatedReports = [entry, ...filteredList];
-  saveJson(queuePath, { newsReports: updatedReports });
+  writeQueue(updatedReports);
 
   return {
     status: scheduleMeta.status === "queued" ? "QUEUED" : "SCHEDULED_FOR_RUN_DATE",
