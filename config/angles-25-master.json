@@ -313,11 +313,11 @@
     {
       "id": "23",
       "family": "temporal_rollover_trajectory",
-      "name": "thursday_weekly_rollover_anchor",
+      "name": "friday_weekly_rollover_anchor",
       "cooldown_days": 7,
       "opening_class": "rollover_first",
       "base_weight": 52,
-      "lede_rule": "Sentence 1 summarizes the 7-day window close or Thursday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+      "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
       "syntax": {
         "governancescore": "Weekly Governance Rollover: [State] Closes Window at [Score] PSI as [State B] Leads Stability",
         "policingintel": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
