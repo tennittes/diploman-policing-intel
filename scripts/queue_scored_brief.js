@@ -986,9 +986,9 @@ function buildFootballDraft(selection, metrics, dateStr, repoRoot) {
       break;
     }
     case "23": {
-      focusTag = "Weekly Thursday Rollover Anchor";
+      focusTag = "Weekly Friday Rollover Anchor";
       title = `Weekly Football Rollover: ${topEntity} (${topScore} DFT) and ${stdLeader.club} (${stdLeader.std_pts} STD) Lead ${leagueName}`;
-      summary = `Weekly Thursday rollover confirms ${topEntity} atop ${leagueName} DFT (${topScore} pts) and ${stdLeader.club} atop STD (${stdLeader.std_pts} pts).`;
+      summary = `Weekly Friday rollover confirms ${topEntity} atop ${leagueName} DFT (${topScore} pts) and ${stdLeader.club} atop STD (${stdLeader.std_pts} pts).`;
       leadNarrative = `Closing the weekly rollover window on ${dateStr}, ${topEntity} anchors the ${leagueName} (${leagueCode}) two-half standings on ${topScore} DFT points while ${stdLeader.club} leads the standard full-time table on ${stdLeader.std_pts} points.`;
       break;
     }
@@ -1424,7 +1424,7 @@ function buildJurisdictionDraft(vertical, selection, metrics, dateStr) {
     case "22": {
       title = isPolicing
         ? `Midweek Tactical Operations Shift Command Baselines Across ${topZoneObj.zone} Jurisdictions`
-        : `Midweek Policy Filings Reshape Subnational Rankings Ahead of Thursday Rollover`;
+        : `Midweek Policy Filings Reshape Subnational Rankings Ahead of Friday Rollover`;
       summary = `Midweek ${primaryKey} shifts span ${maxNeg} to ${maxPos} behind leader ${topEntity} (${topScoreFmt} ${primaryKey}).`;
       leadNarrative = `Midweek telemetry across all 37 jurisdictions on ${dateStr} records ${primaryKey} deltas ranging from ${maxNeg} to ${maxPos}, with ${leadMover.entity} (${moverDelta}) posting the sharpest gain behind ${topEntity} (${topScoreFmt} ${primaryKey}).`;
       break;
@@ -1433,8 +1433,8 @@ function buildJurisdictionDraft(vertical, selection, metrics, dateStr) {
       title = isPolicing
         ? `Weekly Policing Rollover: ${topEntity} Tops 7-Day Enforcement at ${topScoreFmt} SPS`
         : `Weekly Governance Rollover: ${topEntity} Closes Window at ${topScoreFmt} PSI as ${lowSecEntity.entity} Leads Stability`;
-      summary = `Thursday weekly rollover confirms ${topEntity} at ${topScoreFmt} ${primaryKey} across the 37 jurisdictions.`;
-      leadNarrative = `Closing the Thursday weekly rollover window on ${dateStr}, ${topEntity} finishes atop the 37-jurisdiction ${metricLabel} standings at ${topScoreFmt} ${primaryKey}, while ${lowSecEntity.entity} anchors stability at ${lowSecScoreFmt} ${secondaryKey}.`;
+      summary = `Friday weekly rollover confirms ${topEntity} at ${topScoreFmt} ${primaryKey} across the 37 jurisdictions.`;
+      leadNarrative = `Closing the Friday weekly rollover window on ${dateStr}, ${topEntity} finishes atop the 37-jurisdiction ${metricLabel} standings at ${topScoreFmt} ${primaryKey}, while ${lowSecEntity.entity} anchors stability at ${lowSecScoreFmt} ${secondaryKey}.`;
       break;
     }
     case "24": {
