@@ -13,9 +13,9 @@ function saveJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
-function isThursdayUtc(dateStr) {
+function isFridayUtc(dateStr) {
   const d = new Date(`${dateStr}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.getUTCDay() === 4;
+  return !Number.isNaN(d.getTime()) && d.getUTCDay() === 5;
 }
 
 function evaluateCondition(cond, m) {
@@ -53,7 +53,7 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
   const historyDoc = loadJson(historyPath, { entries: [] });
   const historyEntries = Array.isArray(historyDoc.entries) ? historyDoc.entries : [];
 
-  const isThursday = isThursdayUtc(runDateUtc);
+  const isFriday = isFridayUtc(runDateUtc);
   const priorEntries = historyEntries.filter(
     (e) => !(e.run_date_utc === runDateUtc && e.vertical === vertical)
   );
@@ -69,8 +69,8 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
     const hasSyntax = a.syntax && typeof a.syntax === "object" && Boolean(a.syntax[vertical]);
     const hasVerticalArray = Array.isArray(a.verticals) && a.verticals.includes(vertical);
     if (!hasSyntax && !hasVerticalArray) return false;
-    // Reserve angle 23 (Thursday rollover anchor) strictly for Thursdays
-    if (String(a.id) === "23" && !isThursday) return false;
+    // Reserve angle 23 (Friday rollover anchor) strictly for Fridays
+    if (String(a.id) === "23" && !isFriday) return false;
     return true;
   });
 
@@ -80,8 +80,8 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
 
   let chosen = null;
 
-  // On Thursdays, anchor on angle 23 (thursday_weekly_rollover_anchor) if configured
-  if (isThursday) {
+  // On Fridays, anchor on angle 23 (friday_weekly_rollover_anchor) if configured
+  if (isFriday) {
     chosen = eligibleForVertical.find((a) => String(a.id) === "23") || null;
   }
 
@@ -144,7 +144,7 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
     run_date_utc: runDateUtc,
     vertical,
     domain: contract.domain || "https://www.diplomantimes.com/",
-    is_thursday_rollover: isThursday,
+    is_friday_rollover: isFriday,
     selected_angle_id: chosen.id,
     angle_name: chosen.name || "",
     family: chosen.family || "general",
