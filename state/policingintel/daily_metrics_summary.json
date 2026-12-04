@@ -17,7 +17,7 @@
   "hasDualTopTier": false,
   "maxZoneClusterCount": 2,
   "hasCorridorOrDerbyDriver": true,
-  "isTopMarginTight": false,
+  "isTopMarginTight": true,
   "hasBottomTierDrag": true,
   "hasTierCrossover": true,
   "hasFiscalOrFundingTrigger": false,
@@ -37,16 +37,16 @@
         "delta": 3
       },
       {
+        "entity": "Bauchi",
+        "zone": "NE",
+        "score": 6.9,
+        "delta": 2.9
+      },
+      {
         "entity": "Ogun",
         "zone": "SW",
         "score": 6.9,
         "delta": 0.5
-      },
-      {
-        "entity": "Imo",
-        "zone": "SE",
-        "score": 5.8,
-        "delta": 0
       }
     ],
     "secondary_top_watch": [
@@ -86,6 +86,20 @@
       "JTI_delta": 0
     },
     {
+      "entity": "Bauchi",
+      "zone": "NE",
+      "command": "Bauchi State Police Command - Alkaleri Division",
+      "headline": "Bauchi Police Rescue Two Kidnapped Victims Unhurt in Alkaleri Gun Battle, No Ransom Paid",
+      "PRI": 6.8,
+      "CDI": 7,
+      "RPI": 6.2,
+      "CCI": 7.6,
+      "SPS": 6.9,
+      "SPS_delta": 2.9,
+      "JTI": 2.5,
+      "JTI_delta": 0
+    },
+    {
       "entity": "Ogun",
       "zone": "SW",
       "command": "Ogun State Police Command - Special Weapons and Tactics (SWAT)",
@@ -100,31 +114,31 @@
       "JTI_delta": 0
     },
     {
-      "entity": "Imo",
-      "zone": "SE",
-      "command": "Imo State Police Command",
-      "headline": "",
-      "PRI": 5.8,
-      "CDI": 5.8,
-      "RPI": 5.8,
-      "CCI": 5.8,
-      "SPS": 5.8,
-      "SPS_delta": 0,
-      "JTI": 3.2,
+      "entity": "Borno",
+      "zone": "NE",
+      "command": "Borno State Police Command - SID & Bulumkutu Division",
+      "headline": "Borno Police Arrest Cattle Theft Suspects With Five Cows, Recover Two Stolen Tricycles in Maiduguri",
+      "PRI": 6.2,
+      "CDI": 6.8,
+      "RPI": 6,
+      "CCI": 5.9,
+      "SPS": 6.4,
+      "SPS_delta": 2.4,
+      "JTI": 4.9,
       "JTI_delta": 0
     },
     {
-      "entity": "Borno",
-      "zone": "NE",
-      "command": "Borno State Command",
-      "headline": "Borno Police Arrest Two Cattle Theft Suspects and Recover Two Stolen Tricycles in Maiduguri",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 5.9,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 4.9,
+      "entity": "Niger",
+      "zone": "NC",
+      "command": "Niger State Police Command",
+      "headline": "Niger CP Fago Reports 34 Suspects Arrested, 23 Firearms Recovered and Holds ICCES Meeting",
+      "PRI": 6,
+      "CDI": 6.6,
+      "RPI": 5.8,
+      "CCI": 3,
+      "SPS": 6.2,
+      "SPS_delta": 2.2,
+      "JTI": 4.3,
       "JTI_delta": 0
     },
     {
@@ -160,6 +174,20 @@
       "zone": "NE",
       "command": "Gombe State Command",
       "headline": "Gombe CP Chuso Hosts ICCES Election Security Session and Welcomes 27 Armoured Brigade Commander",
+      "PRI": 4,
+      "CDI": 4,
+      "RPI": 4,
+      "CCI": 7.8,
+      "SPS": 4,
+      "SPS_delta": 0,
+      "JTI": 2.4,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Kano",
+      "zone": "NW",
+      "command": "Kano State Command",
+      "headline": "Kano ICCES Holds Strategic Election Security Meeting Ahead of 2027 Polls",
       "PRI": 4,
       "CDI": 4,
       "RPI": 4,
@@ -251,20 +279,6 @@
       "SPS": 4,
       "SPS_delta": 0,
       "JTI": 3.4,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Bauchi",
-      "zone": "NE",
-      "command": "Bauchi State Command",
-      "headline": "Bauchi Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 7.6,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 2.5,
       "JTI_delta": 0
     },
     {
@@ -366,6 +380,20 @@
       "JTI_delta": 0
     },
     {
+      "entity": "Imo",
+      "zone": "SE",
+      "command": "Imo State Command",
+      "headline": "Imo Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
+      "PRI": 4,
+      "CDI": 4,
+      "RPI": 4,
+      "CCI": 4.5,
+      "SPS": 4,
+      "SPS_delta": 0,
+      "JTI": 3.7,
+      "JTI_delta": 0
+    },
+    {
       "entity": "Jigawa",
       "zone": "NW",
       "command": "Jigawa State Command",
@@ -391,20 +419,6 @@
       "SPS": 4,
       "SPS_delta": 0,
       "JTI": 4.1,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Kano",
-      "zone": "NW",
-      "command": "Kano State Command",
-      "headline": "Kano Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 7.8,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 2.4,
       "JTI_delta": 0
     },
     {
@@ -461,20 +475,6 @@
       "SPS": 4,
       "SPS_delta": 0,
       "JTI": 2.9,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Niger",
-      "zone": "NC",
-      "command": "Niger State Command",
-      "headline": "Niger Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 3,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 4.3,
       "JTI_delta": 0
     },
     {

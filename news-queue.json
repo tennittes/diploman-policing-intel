@@ -9,8 +9,8 @@
       "publish_after_utc": "2026-12-04T12:00:00.000Z",
       "publish_window_utc": "11:00-13:00 UTC",
       "publish_window_wat": "12:00-14:00 WAT",
-      "prepared_at_utc": "2026-12-04T09:45:31.343Z",
-      "queued_at_utc": "2026-12-04T09:45:31.343Z",
+      "prepared_at_utc": "2026-12-04T09:59:21.231Z",
+      "queued_at_utc": "2026-12-04T09:59:21.231Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "policingintel",
       "state": "Oyo",
@@ -38,10 +38,10 @@
       },
       "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-04, Oyo finishes atop the 37-jurisdiction Security Performance Score standings at 7.0 SPS, while Lagos anchors stability at 1.5 JTI.",
       "story_body": [
-        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-04 stand at 1. Oyo (7.0 SPS, +3), 2. Ogun (6.9 SPS, +0.5), and 3. Imo (5.8 SPS, 0). Oyo holds a 0.1-point margin over Ogun in the primary ranking.",
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-04 stand at 1. Oyo (7.0 SPS, +3), 2. Bauchi (6.9 SPS, +2.9), and 3. Ogun (6.9 SPS, +0.5). Oyo holds a 0.1-point margin over Bauchi in the primary ranking.",
         "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary risk or instability indicators behave differently from top SPS totals.",
         "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing states as of 2026-12-04.",
-        "Regional distribution across geopolitical zones spans SW (6), SE (5), NE (6), SS (6), NC (7), NW (7), capturing broad subnational comparisons without relying on single-location snapshots."
+        "Regional distribution across geopolitical zones spans SW (6), NE (6), NC (7), SS (6), SE (5), NW (7), capturing broad subnational comparisons without relying on single-location snapshots."
       ]
     },
     {
