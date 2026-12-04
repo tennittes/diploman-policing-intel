@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "run_date_utc": "2026-12-03",
+  "run_date_utc": "2026-12-04",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
-  "is_thursday_rollover": true,
+  "is_friday_rollover": true,
   "selected_angle_id": "23",
-  "angle_name": "thursday_weekly_rollover_anchor",
+  "angle_name": "friday_weekly_rollover_anchor",
   "family": "temporal_rollover_trajectory",
   "opening_class": "rollover_first",
   "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
-  "lede_rule": "Sentence 1 summarizes the 7-day window close or Thursday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
   "weak_points_context": {
     "has_divergence": false,
     "top_club": null,
@@ -29,7 +29,7 @@
     "20"
   ],
   "excluded_recent_families": [
-    "baseline_deviations",
-    "operational_event_triggers"
+    "operational_event_triggers",
+    "temporal_rollover_trajectory"
   ]
 }
