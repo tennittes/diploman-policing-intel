@@ -6,9 +6,6 @@ on:
     paths:
       - '*202*/master-data.json'
       - 'scripts/update-ticker.js'
-    paths-ignore:
-      - 'data/live-ticker-feed.json'
-      - 'state/**'
   workflow_dispatch:
   schedule:
     - cron: '0 */6 * * *' # Runs every 6 hours
