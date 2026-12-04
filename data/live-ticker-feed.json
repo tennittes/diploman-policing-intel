@@ -1,124 +1,125 @@
 {
-  "lastUpdated": "2026-12-03T06:30:34.157Z",
+  "lastUpdated": "2026-12-04T20:03:24.632Z",
+  "sourceFile": "dec2026/master-data.json",
   "items": [
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "2026-12-04",
       "category": "POLICING INTELLIGENCE",
-      "text": "Adamawa Command (BASIC CONTROL - SPS: 4.0): Adamawa Police Dismiss Inspector Isaac Luka After Orderly Room Trial Over Underage Rape",
+      "text": "Niger Command (MODERATE CONTROL - SPS: 6.2): Niger CP Fago Reports 34 Suspects Arrested, 23 Firearms Recovered and Holds ICCES Meeting",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Borno Command (BASIC CONTROL - SPS: 4.0): Borno Police Conclude Child Protection and Reintegration Workshop With Dallaire Institute",
+      "text": "Cross River Command (BASIC CONTROL - SPS: 4.0): Cross River CP Ajo Ordue Announces Senatorial Show-of-Force Drills at INEC Meeting in Calabar",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Delta Command (BASIC CONTROL - SPS: 4.0): DIG Margaret Ochalla Visits Delta Command, Urges Election Restraint and Discipline",
+      "text": "Enugu Command (BASIC CONTROL - SPS: 4.0): Enugu CP Ogarabe Convenes ICCES Election Security Meeting With INEC and Agencies",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Edo Command (BASIC CONTROL - SPS: 4.0): DIG Ochalla Tours Edo Command as CP Daaor Meets Traffic Agencies on Yuletide Gridlock",
+      "text": "Gombe Command (BASIC CONTROL - SPS: 4.0): Gombe CP Chuso Hosts ICCES Election Security Session and Welcomes 27 Armoured Brigade Commander",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Kano Command (BASIC CONTROL - SPS: 4.0): Kano CP Bakori Hosts New NYSC Coordinator Ali Madaki on Camp Security",
+      "text": "Kano Command (BASIC CONTROL - SPS: 4.0): Kano ICCES Holds Strategic Election Security Meeting Ahead of 2027 Polls",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Lagos Command (BASIC CONTROL - SPS: 4.0): Lagos CP Fatai Convenes Election Security Consultative Meeting With INEC and Agencies",
+      "text": "Kogi Command (BASIC CONTROL - SPS: 4.0): Kogi CP Kankarofi Receives 13 Operational Vehicles From State Government",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Niger Command (BASIC CONTROL - SPS: 4.0): Niger CP Fago Meets State PCRC and INEC REC Dr. Oliver Agundu on Security",
+      "text": "Kwara Command (BASIC CONTROL - SPS: 4.0): Kwara Command Convenes ICCES Election Security Meeting Ahead of 2027 Polls",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Oyo Command (BASIC CONTROL - SPS: 4.0): Oyo Police Warn Against Destruction of Political Billboards and Campaign Posters",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Abia Command (BASIC CONTROL - SPS: 4.0): Abia Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Adamawa Command (BASIC CONTROL - SPS: 4.0): Adamawa Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Akwa Ibom Command (BASIC CONTROL - SPS: 4.0): Akwa Ibom Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Anambra Command (BASIC CONTROL - SPS: 4.0): Anambra Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Bauchi Command (BASIC CONTROL - SPS: 4.0): Bauchi Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Bayelsa Command (BASIC CONTROL - SPS: 4.0): Bayelsa Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Benue Command (BASIC CONTROL - SPS: 4.0): Benue Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Cross River Command (BASIC CONTROL - SPS: 4.0): Cross River Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
+      "text": "Delta Command (BASIC CONTROL - SPS: 4.0): Delta Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Ebonyi Command (BASIC CONTROL - SPS: 4.0): Ebonyi Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Edo Command (BASIC CONTROL - SPS: 4.0): Edo Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "Ekiti Command (BASIC CONTROL - SPS: 4.0): Ekiti Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Enugu Command (BASIC CONTROL - SPS: 4.0): Enugu Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
       "text": "FCT Abuja Command (BASIC CONTROL - SPS: 4.0): FCT Abuja Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     },
     {
-      "date": "Thursday, December 3, 2026",
+      "date": "Friday, December 4, 2026",
       "category": "POLICING INTELLIGENCE",
-      "text": "Gombe Command (BASIC CONTROL - SPS: 4.0): Gombe Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
+      "text": "Imo Command (BASIC CONTROL - SPS: 4.0): Imo Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "Friday, December 4, 2026",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Jigawa Command (BASIC CONTROL - SPS: 4.0): Jigawa Remains Under Preventive Containment With Registered Baseline Telemetry Applied",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
