@@ -2,6 +2,62 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-pol-2026-12-06",
+      "run_date_utc": "2026-12-06",
+      "effective_data_date": "2026-12-04",
+      "weekend_carryover_from_friday": true,
+      "cadence_mode": "weekend_friday_carryover_shift",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-06T12:00:00.000Z",
+      "publish_window_utc": "11:00-13:00 UTC",
+      "publish_window_wat": "12:00-14:00 WAT",
+      "prepared_at_utc": "2026-12-06T11:35:16.236Z",
+      "queued_at_utc": "2026-12-06T11:35:16.236Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Oyo",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "29",
+      "angle_name": "weekly_balance_synthesis",
+      "angle_family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "qualifier_first",
+      "headline_skeleton": "Weekly Synthesis: [Command] ([Score] SPS) Leads 37-Jurisdiction Security Board",
+      "lede_rule": "Sentence 1 synthesizes the full-week standing balance across primary and secondary indicators; Sentence 2 highlights the net leader and runner-up margin.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Oyo",
+        "top_sps": 7,
+        "max_positive_delta": 3,
+        "max_negative_delta": 0,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "title": "Weekly Synthesis: Oyo (7.0 SPS) Leads 37-Jurisdiction Security Board",
+      "summary": "Sunday weekly synthesis reviews Oyo (7.0 SPS) and top-three standings on 2026-12-06 (Friday data baseline 2026-12-04).",
+      "social_excerpt": "Weekly Synthesis: Oyo (7.0 SPS) Leads 37-Jurisdiction Security Board\n\nSunday weekly synthesis reviews Oyo (7.0 SPS) and top-three standings on 2026-12-06 (Friday data baseline 2026-12-04).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Oyo",
+        "Angle 29"
+      ],
+      "featured_image": {
+        "src": "",
+        "alt": "Oyo Policing Intel Telemetry",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Synthesizing the weekly security board on 2026-12-06 (Friday data baseline 2026-12-04), Oyo leads all 37 jurisdictions at 7.0 SPS ahead of Bauchi (6.9 SPS) and Ogun (6.9 SPS).",
+      "story_body": [
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-06 (Friday data baseline 2026-12-04) stand at 1. Oyo (7.0 SPS, +3), 2. Bauchi (6.9 SPS, +2.9), and 3. Ogun (6.9 SPS, +0.5). Oyo holds a 0.1-point margin over Bauchi in the primary ranking.",
+        "On the Jurisdiction Threat Index side, notable readings include Zamfara (5.1 JTI, 0), Borno (4.9 JTI, 0), and Yobe (4.6 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS totals.",
+        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-06 (Friday data baseline 2026-12-04).",
+        "Regional distribution across geopolitical zones spans SW (6), NE (6), NC (7), SS (6), SE (5), NW (7), capturing broad subnational comparisons across all 37 commands."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-pol-2026-12-04",
       "run_date_utc": "2026-12-04",
       "status": "queued",

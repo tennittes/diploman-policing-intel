@@ -1,21 +1,30 @@
 {
-  "schema_version": "1.0.0",
-  "run_date_utc": "2026-12-04",
+  "schema_version": "2.0.0",
+  "angle_bank_size": 31,
+  "run_date_utc": "2026-12-06",
+  "effective_data_date": "2026-12-04",
+  "friday_anchor_date": "2026-12-04",
+  "cadence_mode": "weekend_friday_carryover_shift",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
-  "is_friday_rollover": true,
-  "selected_angle_id": "23",
-  "angle_name": "friday_weekly_rollover_anchor",
-  "family": "temporal_rollover_trajectory",
-  "opening_class": "rollover_first",
-  "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
-  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
-  "weak_points_context": {
-    "has_divergence": false,
-    "top_club": null,
-    "max_weak_points": 0,
-    "lowest_club": null,
-    "min_weak_points": 0
+  "is_friday_rollover": false,
+  "weekend_carryover_from_friday": true,
+  "is_weekend": true,
+  "selected_angle_id": "29",
+  "angle_name": "weekly_balance_synthesis",
+  "family": "weekend_and_quiet_cycle_synthesis",
+  "role": "sunday_synthesis",
+  "opening_class": "qualifier_first",
+  "headline_skeleton": "Weekly Synthesis: [Command] ([Score] SPS) Leads 37-Jurisdiction Security Board",
+  "lede_rule": "Sentence 1 synthesizes the full-week standing balance across primary and secondary indicators; Sentence 2 highlights the net leader and runner-up margin.",
+  "policing_context": {
+    "jurisdiction_count": 37,
+    "top_command": "Oyo",
+    "top_sps": 7,
+    "max_positive_delta": 3,
+    "max_negative_delta": 0,
+    "flat_top_watch_count": 3,
+    "threat_watch_count": 3
   },
   "excluded_recent_ids": [
     "01",
@@ -29,7 +38,7 @@
     "20"
   ],
   "excluded_recent_families": [
-    "operational_event_triggers",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "operational_event_triggers"
   ]
 }

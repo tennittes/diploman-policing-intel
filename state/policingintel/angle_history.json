@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "vertical": "policingintel",
   "entries": [
     {
@@ -85,6 +85,15 @@
       "angle_name": "friday_weekly_rollover_anchor",
       "family": "temporal_rollover_trajectory",
       "opening_class": "rollover_first"
+    },
+    {
+      "run_date_utc": "2026-12-06",
+      "effective_data_date": "2026-12-04",
+      "vertical": "policingintel",
+      "angle_id": "29",
+      "angle_name": "weekly_balance_synthesis",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "qualifier_first"
     }
   ]
 }

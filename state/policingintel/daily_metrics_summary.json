@@ -1,6 +1,8 @@
 {
-  "schema_version": "1.0.0",
-  "run_date_utc": "2026-12-04",
+  "schema_version": "2.0.0",
+  "run_date_utc": "2026-12-06",
+  "effective_data_date": "2026-12-04",
+  "weekend_carryover_from_friday": true,
   "vertical": "policingintel",
   "jurisdiction_count": 37,
   "top_primary_entity": "Oyo",
