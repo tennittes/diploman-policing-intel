@@ -1,10 +1,10 @@
-// scripts/select_angle.js — Selects Daily Angle From 25-Angle Matrix With Anti-Repetition
+// scripts/select_angle.js — Selects Policing Intel Angle From 31-Angle Matrix With 7-Day Cadence
 const fs = require("fs");
 const path = require("path");
 const { resolveContractPath } = require("./validate_inputs");
 
 function loadJson(filePath, fallback) {
-  if (!fs.existsSync(filePath)) return fallback;
+  if (!filePath || !fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
@@ -13,9 +13,55 @@ function saveJson(filePath, data) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
 }
 
-function isFridayUtc(dateStr) {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  return !Number.isNaN(d.getTime()) && d.getUTCDay() === 5;
+function parseUtcDate(dateStr) {
+  const clean = String(dateStr || "").slice(0, 10);
+  const d = new Date(`${clean}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function shiftUtcDays(dateStr, deltaDays) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return String(dateStr || "").slice(0, 10);
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
+}
+
+function getUtcDayOfWeek(dateStr) {
+  const d = parseUtcDate(dateStr);
+  return d ? d.getUTCDay() : 1; // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
+}
+
+function resolvePolicingCadence(runDateUtc, metrics) {
+  const dow = getUtcDayOfWeek(runDateUtc);
+  const isFriday = dow === 5;
+  const isSaturday = dow === 6;
+  const isSunday = dow === 0;
+  const isWeekend = isSaturday || isSunday;
+
+  const fridayDate = isSaturday
+    ? shiftUtcDays(runDateUtc, -1)
+    : isSunday
+      ? shiftUtcDays(runDateUtc, -2)
+      : runDateUtc;
+
+  const effectiveDataDate = isWeekend
+    ? metrics.effective_data_date || fridayDate
+    : metrics.run_date_utc || runDateUtc;
+
+  return {
+    mode: isWeekend
+      ? "weekend_friday_carryover_shift"
+      : isFriday
+        ? "friday_rollover_anchor"
+        : "weekday_active",
+    effective_data_date: effectiveDataDate,
+    friday_anchor_date: fridayDate,
+    is_friday_rollover: isFriday,
+    weekend_carryover_from_friday: isWeekend,
+    is_weekend: isWeekend,
+    is_saturday: isSaturday,
+    is_sunday: isSunday
+  };
 }
 
 function evaluateCondition(cond, m) {
@@ -34,10 +80,6 @@ function evaluateCondition(cond, m) {
       if (Number(m.maxZoneClusterCount || 0) < Number(expected)) return false;
     } else if (key === "leaderStreakRuns_gte") {
       if (Number(m.leaderStreakRuns || 0) < Number(expected)) return false;
-    } else if (key === "maxWeakPoints_gte") {
-      if (Number(m.maxWeakPoints || 0) < Number(expected)) return false;
-    } else if (key === "minWeakPoints_lte") {
-      if (Number(m.minWeakPoints || 0) > Number(expected)) return false;
     } else {
       if (Boolean(m[key]) !== Boolean(expected)) return false;
     }
@@ -45,7 +87,33 @@ function evaluateCondition(cond, m) {
   return true;
 }
 
+function getAngleRole(angle) {
+  const numId = parseInt(String(angle.id || ""), 10);
+  if (angle.role) return String(angle.role);
+  if (numId === 23) return "friday_anchor";
+  if (numId >= 26 && numId <= 28) return "saturday_deep_dive";
+  if (numId >= 29 && numId <= 31) return "sunday_synthesis";
+  return "standard";
+}
+
+function isAngleEligibleForPolicing(angle, cadence) {
+  const numId = parseInt(String(angle.id || ""), 10);
+  const role = getAngleRole(angle);
+
+  if (numId === 23 || role === "friday_anchor") {
+    return cadence.is_friday_rollover;
+  }
+  if (cadence.is_saturday && Array.isArray(angle.weekend_days) && angle.weekend_days.length) {
+    return angle.weekend_days.includes("saturday");
+  }
+  if (cadence.is_sunday && Array.isArray(angle.weekend_days) && angle.weekend_days.length) {
+    return angle.weekend_days.includes("sunday");
+  }
+  return true;
+}
+
 function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, historyPath, contractPath }) {
+  const activeVertical = vertical || "policingintel";
   const contract = loadJson(contractPath, { domain: "https://www.diplomantimes.com/" });
   const anglesDoc = loadJson(anglesPath, { angles: [] });
   const allAngles = Array.isArray(anglesDoc.angles) ? anglesDoc.angles : [];
@@ -53,82 +121,90 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
   const historyDoc = loadJson(historyPath, { entries: [] });
   const historyEntries = Array.isArray(historyDoc.entries) ? historyDoc.entries : [];
 
-  const isFriday = isFridayUtc(runDateUtc);
+  const cadence = resolvePolicingCadence(runDateUtc, metrics);
   const priorEntries = historyEntries.filter(
-    (e) => !(e.run_date_utc === runDateUtc && e.vertical === vertical)
+    (e) => !(e.run_date_utc === runDateUtc && e.vertical === activeVertical)
   );
 
-  // Enforce 12-run angle_id cooldown and 2-run family cooldown so consecutive days shift analytical focus
-  const recentIds = new Set(priorEntries.slice(-12).map((e) => e.angle_id));
+  // Cooldown across 31 angles + weekend family separation (Fri -> Sat -> Sun)
+  const recentIds = new Set(priorEntries.slice(-25).map((e) => String(e.angle_id)));
   const recentFamilies = new Set(priorEntries.slice(-2).map((e) => e.family).filter(Boolean));
   const lastEntry = priorEntries.length ? priorEntries[priorEntries.length - 1] : null;
   const lastOpeningClass = lastEntry ? lastEntry.opening_class : null;
 
-  // Support both schema formats: a.syntax[vertical] or a.verticals.includes(vertical)
-  const eligibleForVertical = allAngles.filter((a) => {
-    const hasSyntax = a.syntax && typeof a.syntax === "object" && Boolean(a.syntax[vertical]);
-    const hasVerticalArray = Array.isArray(a.verticals) && a.verticals.includes(vertical);
-    if (!hasSyntax && !hasVerticalArray) return false;
-    // Reserve angle 23 (Friday rollover anchor) strictly for Fridays
-    if (String(a.id) === "23" && !isFriday) return false;
-    return true;
+  const blockedFamilies = new Set(recentFamilies);
+  if (cadence.is_weekend) {
+    priorEntries.slice(-3).forEach((e) => {
+      if (e.family) blockedFamilies.add(e.family);
+    });
+  }
+
+  const basePolicingAngles = allAngles.filter((a) => {
+    const hasSyntax = a.syntax && typeof a.syntax === "object" && Boolean(a.syntax[activeVertical]);
+    const hasVerticalArray = Array.isArray(a.verticals) && a.verticals.includes(activeVertical);
+    return hasSyntax || hasVerticalArray;
   });
 
-  if (eligibleForVertical.length === 0) {
-    throw new Error(`No angles configured for vertical "${vertical}" in ${anglesPath}`);
+  if (basePolicingAngles.length === 0) {
+    throw new Error(`No angles configured for vertical "${activeVertical}" in ${anglesPath}`);
+  }
+
+  let eligibleAngles = basePolicingAngles.filter((a) => isAngleEligibleForPolicing(a, cadence));
+  if (eligibleAngles.length === 0) {
+    eligibleAngles = basePolicingAngles.filter((a) => {
+      const numId = parseInt(String(a.id || ""), 10);
+      return !(numId === 23 && !cadence.is_friday_rollover);
+    });
+  }
+  if (eligibleAngles.length === 0) {
+    eligibleAngles = basePolicingAngles;
   }
 
   let chosen = null;
 
-  // On Fridays, anchor on angle 23 (friday_weekly_rollover_anchor) if configured
-  if (isFriday) {
-    chosen = eligibleForVertical.find((a) => String(a.id) === "23") || null;
+  if (cadence.is_friday_rollover) {
+    chosen = eligibleAngles.find((a) => String(a.id) === "23") || null;
+  } else if (cadence.is_saturday) {
+    const satPool = eligibleAngles.filter((a) => {
+      const n = parseInt(String(a.id || ""), 10);
+      return (n >= 26 && n <= 28) || a.weekend_slot === "saturday";
+    });
+    if (satPool.length > 0) eligibleAngles = satPool;
+  } else if (cadence.is_sunday) {
+    const sunPool = eligibleAngles.filter((a) => {
+      const n = parseInt(String(a.id || ""), 10);
+      return (n >= 29 && n <= 31) || a.weekend_slot === "sunday";
+    });
+    if (sunPool.length > 0) eligibleAngles = sunPool;
   }
 
   if (!chosen) {
-    // 1. Strictest: condition match + not in last 12 IDs + not in last 2 families + new opening_class
-    let candidates = eligibleForVertical.filter(
+    const tiers = [
       (a) =>
-        !recentIds.has(a.id) &&
-        (!a.family || !recentFamilies.has(a.family)) &&
+        !recentIds.has(String(a.id)) &&
+        (!a.family || !blockedFamilies.has(a.family)) &&
         (!lastOpeningClass || a.opening_class !== lastOpeningClass) &&
-        evaluateCondition(a.condition, metrics)
-    );
+        evaluateCondition(a.condition, metrics),
+      (a) =>
+        !recentIds.has(String(a.id)) &&
+        (!a.family || !blockedFamilies.has(a.family)) &&
+        evaluateCondition(a.condition, metrics),
+      (a) => !recentIds.has(String(a.id)) && evaluateCondition(a.condition, metrics),
+      (a) => !recentIds.has(String(a.id)),
+      (a) => {
+        const last7 = new Set(priorEntries.slice(-7).map((e) => String(e.angle_id)));
+        return !last7.has(String(a.id));
+      },
+      () => true
+    ];
 
-    // 2. Relax opening_class while preserving 12-run ID cooldown & 2-run family cooldown
-    if (candidates.length === 0) {
-      candidates = eligibleForVertical.filter(
-        (a) =>
-          !recentIds.has(a.id) &&
-          (!a.family || !recentFamilies.has(a.family)) &&
-          evaluateCondition(a.condition, metrics)
-      );
+    let candidates = [];
+    for (const pred of tiers) {
+      candidates = eligibleAngles.filter(pred);
+      if (candidates.length > 0) break;
     }
 
-    // 3. Relax family cooldown while preserving 12-run ID cooldown
-    if (candidates.length === 0) {
-      candidates = eligibleForVertical.filter(
-        (a) => !recentIds.has(a.id) && evaluateCondition(a.condition, metrics)
-      );
-    }
-
-    // 4. Relax condition match while preserving 12-run ID cooldown
-    if (candidates.length === 0) {
-      candidates = eligibleForVertical.filter((a) => !recentIds.has(a.id));
-    }
-
-    // 5. Fallback to last-7 ID cooldown
-    if (candidates.length === 0) {
-      const last7 = new Set(priorEntries.slice(-7).map((e) => e.angle_id));
-      candidates = eligibleForVertical.filter((a) => !last7.has(a.id));
-    }
-
-    if (candidates.length === 0) {
-      candidates = eligibleForVertical;
-    }
-
-    // Deterministic weighted pick seeded by date + vertical
-    const seedStr = `${runDateUtc}:${vertical}`;
+    const seedStr = `${runDateUtc}:${cadence.effective_data_date}:${activeVertical}:${priorEntries.length}`;
     let hash = 0;
     for (let i = 0; i < seedStr.length; i++) {
       hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
@@ -137,47 +213,61 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
   }
 
   const resolvedSkeleton =
-    (chosen.syntax && chosen.syntax[vertical]) || chosen.headline_skeleton || "";
+    (chosen.syntax && chosen.syntax[activeVertical]) || chosen.headline_skeleton || "";
+
+  const secondaryWatchList = Array.isArray(metrics.leaders && metrics.leaders.secondary_top_watch)
+    ? metrics.leaders.secondary_top_watch
+    : [];
 
   const selection = {
-    schema_version: "1.0.0",
+    schema_version: "2.0.0",
+    angle_bank_size: 31,
     run_date_utc: runDateUtc,
-    vertical,
+    effective_data_date: cadence.effective_data_date,
+    friday_anchor_date: cadence.friday_anchor_date,
+    cadence_mode: cadence.mode,
+    vertical: activeVertical,
     domain: contract.domain || "https://www.diplomantimes.com/",
-    is_friday_rollover: isFriday,
-    selected_angle_id: chosen.id,
+    is_friday_rollover: cadence.is_friday_rollover,
+    weekend_carryover_from_friday: cadence.weekend_carryover_from_friday,
+    is_weekend: cadence.is_weekend,
+    selected_angle_id: String(chosen.id),
     angle_name: chosen.name || "",
     family: chosen.family || "general",
+    role: getAngleRole(chosen),
     opening_class: chosen.opening_class || "entity_first",
     headline_skeleton: resolvedSkeleton,
     lede_rule: chosen.lede_rule || "",
-    weak_points_context: {
-      has_divergence: Boolean(metrics.hasWeakPointsDivergence),
-      top_club: metrics.top_weak_points_club || null,
-      max_weak_points: Number(metrics.maxWeakPoints || 0),
-      lowest_club: metrics.lowest_weak_points_club || null,
-      min_weak_points: Number(metrics.minWeakPoints || 0)
+    policing_context: {
+      jurisdiction_count: Number(metrics.jurisdiction_count || 37),
+      top_command: metrics.top_primary_entity || null,
+      top_sps: Number(metrics.top_primary_score || 0),
+      max_positive_delta: Number(metrics.maxPositiveDelta || 0),
+      max_negative_delta: Number(metrics.maxNegativeDelta || 0),
+      flat_top_watch_count: Number(metrics.flatTopWatchCount || 0),
+      threat_watch_count: secondaryWatchList.length
     },
     excluded_recent_ids: Array.from(recentIds),
-    excluded_recent_families: Array.from(recentFamilies)
+    excluded_recent_families: Array.from(blockedFamilies)
   };
 
   const nextEntries = priorEntries
     .concat({
       run_date_utc: runDateUtc,
-      vertical,
-      angle_id: chosen.id,
+      effective_data_date: cadence.effective_data_date,
+      vertical: activeVertical,
+      angle_id: String(chosen.id),
       angle_name: chosen.name || "",
       family: chosen.family || "general",
       opening_class: chosen.opening_class || "entity_first"
     })
-    .slice(-30);
+    .slice(-45);
 
   return {
     selection,
     updatedHistory: {
-      schema_version: "1.0.0",
-      vertical,
+      schema_version: "2.0.0",
+      vertical: activeVertical,
       entries: nextEntries
     }
   };
@@ -191,9 +281,12 @@ if (require.main === module) {
   };
 
   try {
-    const vertical = getArg("--vertical", "footballtally");
+    const vertical = getArg("--vertical", "policingintel");
     const runDateUtc = getArg("--date", new Date().toISOString().slice(0, 10));
-    const anglesPath = getArg("--angles", path.join("config", "angles-25-master.json"));
+    const defaultAnglesFile = fs.existsSync(path.join("config", "angles-31-master.json"))
+      ? path.join("config", "angles-31-master.json")
+      : path.join("config", "angles-25-master.json");
+    const anglesPath = getArg("--angles", defaultAnglesFile);
     const metricsPath = getArg("--metrics", path.join("state", vertical, "daily_metrics_summary.json"));
     const historyPath = getArg("--history", path.join("state", vertical, "angle_history.json"));
     const outPath = getArg("--out", path.join("state", vertical, "latest_selection.json"));
@@ -218,4 +311,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { selectDailyAngle };
+module.exports = { selectDailyAngle, resolvePolicingCadence };
