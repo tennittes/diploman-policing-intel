@@ -1,5 +1,6 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
+  "angle_bank_size": 31,
   "default_cooldown_days": 7,
   "angles": [
     {
@@ -314,6 +315,7 @@
       "id": "23",
       "family": "temporal_rollover_trajectory",
       "name": "friday_weekly_rollover_anchor",
+      "role": "friday_anchor",
       "cooldown_days": 7,
       "opening_class": "rollover_first",
       "base_weight": 52,
@@ -347,9 +349,111 @@
       "base_weight": 52,
       "lede_rule": "Sentence 1 presents the month-to-date cumulative leader and net monthly movement; Sentence 2 notes the baseline recalibration or secondary metric standing.",
       "syntax": {
-        "governancescore": "Month-to-Date Telemetry: [State] Leads November Policy Gains With +[Δ] Net Surge",
+        "governancescore": "Month-to-Date Telemetry: [State] Leads Policy Gains With +[Δ] Net Surge",
         "policingintel": "Month-to-Date Command Telemetry: [Command] Leads Net SPS Gains Across 37 Jurisdictions",
-        "footballtally": "Cumulative Two-Half Index: [Club] Sets Pace Across [League] First-Quarter Schedule"
+        "footballtally": "Cumulative Two-Half Index: [Club] Sets Pace Across [League] Schedule"
+      }
+    },
+    {
+      "id": "26",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "name": "structural_asymmetry_deep_dive",
+      "role": "saturday_deep_dive",
+      "weekend_slot": "saturday",
+      "weekend_days": ["saturday"],
+      "cooldown_days": 7,
+      "opening_class": "contrast_first",
+      "base_weight": 54,
+      "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
+      "syntax": {
+        "governancescore": "Weekend Deep-Dive: [State] ([Score] PSI) vs. [State B] ([Score] SIS) Structural Split",
+        "policingintel": "Weekend Deep-Dive: [Command] ([Score] SPS) vs. [Command B] ([Score] JTI) Asymmetry",
+        "footballtally": "Deep Lens: How [Club] Builds +[WP] WP Margin in [League] Standings"
+      }
+    },
+    {
+      "id": "27",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "name": "lower_tier_vulnerability_audit",
+      "role": "saturday_deep_dive",
+      "weekend_slot": "saturday",
+      "weekend_days": ["saturday"],
+      "cooldown_days": 7,
+      "opening_class": "entity_first",
+      "base_weight": 52,
+      "lede_rule": "Sentence 1 shifts focus to trailing or efficiency-leaking entities in the held dataset; Sentence 2 contrasts them against the top-tier benchmark.",
+      "syntax": {
+        "governancescore": "Weekend Deep-Dive: Lower-Tier & High-Friction States Around [State] ([Score] PSI)",
+        "policingintel": "Weekend Deep-Dive: Lower-Tier & High-Watch Commands Around [Command] ([Score] SPS)",
+        "footballtally": "Deep Lens: Half-Control vs. Full-Time Conversion Around [Club] ([WP] WP) in [League]"
+      }
+    },
+    {
+      "id": "28",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "name": "zonal_and_cross_league_benchmark",
+      "role": "saturday_deep_dive",
+      "weekend_slot": "saturday",
+      "weekend_days": ["saturday"],
+      "cooldown_days": 7,
+      "opening_class": "cluster_first",
+      "base_weight": 52,
+      "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
+      "syntax": {
+        "governancescore": "Weekend Deep-Dive: Zonal & Tier Concentration Behind [State] ([Score] PSI)",
+        "policingintel": "Weekend Deep-Dive: Regional & Tier Concentration Behind [Command] ([Score] SPS)",
+        "footballtally": "Cross-League Lens: [League] ([Club]) Benchmarked Against Peer Divisions"
+      }
+    },
+    {
+      "id": "29",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "name": "weekly_balance_synthesis",
+      "role": "sunday_synthesis",
+      "weekend_slot": "sunday",
+      "weekend_days": ["sunday"],
+      "cooldown_days": 7,
+      "opening_class": "qualifier_first",
+      "base_weight": 54,
+      "lede_rule": "Sentence 1 synthesizes the full-week standing balance across primary and secondary indicators; Sentence 2 highlights the net leader and runner-up margin.",
+      "syntax": {
+        "governancescore": "Weekly Synthesis: [State] ([Score] PSI) Leads 37-Jurisdiction Governance Board",
+        "policingintel": "Weekly Synthesis: [Command] ([Score] SPS) Leads 37-Jurisdiction Security Board",
+        "footballtally": "Weekly Telemetry Synthesis: [Club A] ([X] DFT) and [Club B] ([Y] STD) in [League]"
+      }
+    },
+    {
+      "id": "30",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "name": "delivery_and_pressure_audit",
+      "role": "sunday_synthesis",
+      "weekend_slot": "sunday",
+      "weekend_days": ["sunday"],
+      "cooldown_days": 7,
+      "opening_class": "process_first",
+      "base_weight": 52,
+      "lede_rule": "Sentence 1 evaluates secondary risk, accountability, or lower-table pressure across the week's baseline; Sentence 2 names the contrasting outlier entities.",
+      "syntax": {
+        "governancescore": "Weekly Synthesis: Delivery & Stability Gaps Around [State] ([Score] SIS)",
+        "policingintel": "Weekly Synthesis: Secondary Risk & Accountability Gaps Around [Command] ([Score] JTI)",
+        "footballtally": "Lower-Table Audit: [Club A] ([X] DFT) and Trailing Pack in [League]"
+      }
+    },
+    {
+      "id": "31",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "name": "pre_cycle_threshold_benchmark",
+      "role": "sunday_synthesis",
+      "weekend_slot": "sunday",
+      "weekend_days": ["sunday"],
+      "cooldown_days": 7,
+      "opening_class": "metric_first",
+      "base_weight": 53,
+      "lede_rule": "Sentence 1 establishes the threshold scores and point margins heading into the next active data cycle; Sentence 2 lists the top three pacesetters.",
+      "syntax": {
+        "governancescore": "Pre-Monday Benchmark: [State] ([Score] PSI) Sets Threshold Across 37 Jurisdictions",
+        "policingintel": "Pre-Monday Benchmark: [Command] ([Score] SPS) Sets Threshold Across 37 Commands",
+        "footballtally": "Table Benchmark: [Club A] ([X] DFT) Ahead of [Club B] & [Club C] in [League]"
       }
     }
   ]
