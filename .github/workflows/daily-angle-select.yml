@@ -1,11 +1,11 @@
-name: Daily 25-Angle Selection & Queue — Policing Intel
+name: Daily 31-Angle Selection & Queue — Policing Intel
 
 on:
   push:
     paths:
+      - "nov2026/master-data.json"
       - "dec2026/master-data.json"
       - "*/master-data.json"
-      - "data/*-matches.json"
   schedule:
     - cron: "0 4 * * *" # 04:00 UTC (05:00 WAT) daily prep ahead of 12pm-2pm WAT publish window
   workflow_dispatch:
@@ -14,6 +14,10 @@ on:
         description: "Optional UTC date override (YYYY-MM-DD); defaults to today UTC"
         required: false
         default: ""
+
+concurrency:
+  group: policing-angle-select
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -41,8 +45,17 @@ jobs:
             RUN_DATE="$TODAY_UTC"
           fi
 
-          YEAR=$(echo "$RUN_DATE" | cut -d'-' -f1)
-          MONTH_NUM=$(echo "$RUN_DATE" | cut -d'-' -f2)
+          # On Sat/Sun, resolve master-data month from Friday's carryover date
+          DATA_DATE=$(node -e '
+            const d = new Date(`${process.argv[1]}T00:00:00Z`);
+            const dow = d.getUTCDay();
+            if (dow === 6) d.setUTCDate(d.getUTCDate() - 1);
+            else if (dow === 0) d.setUTCDate(d.getUTCDate() - 2);
+            process.stdout.write(d.toISOString().slice(0, 10));
+          ' "$RUN_DATE")
+
+          YEAR=$(echo "$DATA_DATE" | cut -d'-' -f1)
+          MONTH_NUM=$(echo "$DATA_DATE" | cut -d'-' -f2)
           case "$MONTH_NUM" in
             01) MON="jan" ;; 02) MON="feb" ;; 03) MON="mar" ;; 04) MON="apr" ;;
             05) MON="may" ;; 06) MON="jun" ;; 07) MON="jul" ;; 08) MON="aug" ;;
@@ -86,6 +99,7 @@ jobs:
           echo "explicit_date=$EXPLICIT_DATE" >> "$GITHUB_OUTPUT"
           echo "today_utc=$TODAY_UTC" >> "$GITHUB_OUTPUT"
           echo "run_date_utc=$RUN_DATE" >> "$GITHUB_OUTPUT"
+          echo "data_date_utc=$DATA_DATE" >> "$GITHUB_OUTPUT"
           echo "master_file=$MASTER_FILE" >> "$GITHUB_OUTPUT"
 
       - name: 1. Extract daily metrics summary
@@ -106,23 +120,9 @@ jobs:
             --vertical "$VERTICAL" \
             --date "${{ steps.run_meta.outputs.run_date_utc }}" \
             --master "${{ steps.run_meta.outputs.master_file }}" \
-            --data-dir "data" \
             --out "$SUMMARY_PATH"
 
-          EXPLICIT_DATE="${{ steps.run_meta.outputs.explicit_date }}"
-          TODAY_UTC="${{ steps.run_meta.outputs.today_utc }}"
-          EFFECTIVE_DATE="$EXPLICIT_DATE"
-          if [ -z "$EFFECTIVE_DATE" ] && [ -f "$SUMMARY_PATH" ]; then
-            PAYLOAD_DATE=$(node -e 'const fs=require("fs"); const d=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); process.stdout.write(d.run_date_utc || "");' "$SUMMARY_PATH")
-            if [ -n "$PAYLOAD_DATE" ] && [[ "$PAYLOAD_DATE" < "$TODAY_UTC" || "$PAYLOAD_DATE" == "$TODAY_UTC" ]]; then
-              EFFECTIVE_DATE="$PAYLOAD_DATE"
-            fi
-          fi
-          if [ -z "$EFFECTIVE_DATE" ]; then
-            EFFECTIVE_DATE="${{ steps.run_meta.outputs.run_date_utc }}"
-          fi
-
-          echo "effective_date=$EFFECTIVE_DATE" >> "$GITHUB_OUTPUT"
+          echo "effective_date=${{ steps.run_meta.outputs.run_date_utc }}" >> "$GITHUB_OUTPUT"
 
       - name: 2. Validate incoming daily metrics
         working-directory: ${{ github.workspace }}
@@ -132,16 +132,20 @@ jobs:
           --date "${{ steps.extract_meta.outputs.effective_date }}"
           --metrics "state/${{ steps.run_meta.outputs.vertical }}/daily_metrics_summary.json"
 
-      - name: 3. Select daily headline angle (25-Angle Matrix)
+      - name: 3. Select daily headline angle (31-Angle Matrix)
         working-directory: ${{ github.workspace }}
-        run: >
-          node scripts/select_angle.js
-          --vertical "${{ steps.run_meta.outputs.vertical }}"
-          --date "${{ steps.extract_meta.outputs.effective_date }}"
-          --angles "config/angles-25-master.json"
-          --metrics "state/${{ steps.run_meta.outputs.vertical }}/daily_metrics_summary.json"
-          --history "state/${{ steps.run_meta.outputs.vertical }}/angle_history.json"
-          --out "state/${{ steps.run_meta.outputs.vertical }}/latest_selection.json"
+        run: |
+          ANGLES_FILE="config/angles-31-master.json"
+          if [ ! -f "$ANGLES_FILE" ]; then
+            ANGLES_FILE="config/angles-25-master.json"
+          fi
+          node scripts/select_angle.js \
+            --vertical "${{ steps.run_meta.outputs.vertical }}" \
+            --date "${{ steps.extract_meta.outputs.effective_date }}" \
+            --angles "$ANGLES_FILE" \
+            --metrics "state/${{ steps.run_meta.outputs.vertical }}/daily_metrics_summary.json" \
+            --history "state/${{ steps.run_meta.outputs.vertical }}/angle_history.json" \
+            --out "state/${{ steps.run_meta.outputs.vertical }}/latest_selection.json"
 
       - name: 4. Queue scored brief for Diploman Times (news-queue.json)
         working-directory: ${{ github.workspace }}
