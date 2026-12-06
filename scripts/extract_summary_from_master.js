@@ -1,4 +1,4 @@
-// scripts/extract_summary_from_master.js — Normalizes Live Diploman Schemas Into state/<vertical>/daily_metrics_summary.json
+// scripts/extract_summary_from_master.js — Normalizes Policing Intel Schemas Into state/policingintel/daily_metrics_summary.json
 const fs = require("fs");
 const path = require("path");
 const { resolveContractPath } = require("./validate_inputs");
@@ -32,19 +32,10 @@ const ZONE_MAP = {
   Sokoto: "NW", Taraba: "NE", Yobe: "NE", Zamfara: "NW"
 };
 
-const LEAGUE_FILE_MAP = [
-  { code: "BL1", name: "Bundesliga", file: "bl1-matches.json" },
-  { code: "BSA", name: "Campeonato Brasileiro Serie A", file: "bsa-matches.json" },
-  { code: "DED", name: "Eredivisie", file: "ded-matches.json" },
-  { code: "FL1", name: "Ligue 1", file: "fl1-matches.json" },
-  { code: "PD", name: "La Liga", file: "pd-matches.json" },
-  { code: "PL", name: "Premier League", file: "pl-matches.json" },
-  { code: "PPL", name: "Primeira Liga", file: "ppl-matches.json" },
-  { code: "SA", name: "Serie A", file: "sa-matches.json" }
-];
+const MONTH_NAMES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 
 function loadJson(filePath, fallback) {
-  if (!fs.existsSync(filePath)) return fallback;
+  if (!filePath || !fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
 }
 
@@ -60,6 +51,44 @@ function toNum(val, fallback = 0) {
 
 function round2(n) {
   return Math.round(n * 100) / 100;
+}
+
+function parseUtcDate(dateStr) {
+  const clean = String(dateStr || "").slice(0, 10);
+  const d = new Date(`${clean}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function shiftUtcDays(dateStr, deltaDays) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return String(dateStr || "").slice(0, 10);
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
+}
+
+function getFridayCutoffDate(dateStr) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return String(dateStr || "").slice(0, 10);
+  const dow = d.getUTCDay(); // 0=Sun, ..., 5=Fri, 6=Sat
+  if (dow === 6) return shiftUtcDays(dateStr, -1);
+  if (dow === 0) return shiftUtcDays(dateStr, -2);
+  return dateStr;
+}
+
+function resolveMasterPathForDate(explicitMasterPath, dateStr) {
+  if (explicitMasterPath && fs.existsSync(explicitMasterPath)) {
+    return explicitMasterPath;
+  }
+  const d = parseUtcDate(dateStr);
+  if (d) {
+    const folder = `${MONTH_NAMES[d.getUTCMonth()]}${d.getUTCFullYear()}`;
+    const candidate = path.join(folder, "master-data.json");
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  if (fs.existsSync(path.join("dec2026", "master-data.json"))) {
+    return path.join("dec2026", "master-data.json");
+  }
+  return path.join("nov2026", "master-data.json");
 }
 
 function cleanEntityName(raw) {
@@ -102,21 +131,18 @@ function extractRecordsArray(master, vertical) {
       []
     );
   }
-  if (vertical === "policingintel") {
-    return (
-      master.globalCodeData_B4 ||
-      (master.policing && (master.policing.jurisdictions || master.policing.commands)) ||
-      master.jurisdictions ||
-      master.commands ||
-      []
-    );
-  }
-  return master.leagues || master.standings || [];
+  return (
+    master.globalCodeData_B4 ||
+    (master.policing && (master.policing.jurisdictions || master.policing.commands)) ||
+    master.jurisdictions ||
+    master.commands ||
+    []
+  );
 }
 
 function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const rawList = extractRecordsArray(master, vertical);
-  const isPolicing = vertical === "policingintel";
+  const isPolicing = vertical !== "governancescore";
   const primaryKey = isPolicing ? "SPS" : "PSI";
   const secondaryKey = isPolicing ? "JTI" : "SIS";
   const breakoutThresh =
@@ -124,7 +150,9 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const deficitThresh =
     (contract.metrics && contract.metrics.primary && contract.metrics.primary.deficit_delta_threshold) || -1.0;
 
-  // Determine latest dayNumber present in rawList so we build a clean 37-jurisdiction snapshot
+  const fridayCutoffDate = getFridayCutoffDate(runDateUtc);
+  const isWeekendCarryover = fridayCutoffDate !== runDateUtc;
+
   const maxDayNum = rawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
   const latestRows = maxDayNum > 0 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum) : rawList;
   const priorRows = maxDayNum > 1 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum - 1) : [];
@@ -142,7 +170,6 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     priorByEntity.set(pName, { primary: pScore, secondary: pSec });
   }
 
-  // Deduplicate by canonical entity (keeping highest primary score if duplicate aliases appear)
   const dedupMap = new Map();
   for (const item of latestRows) {
     const rawCandidate = item.stateName || item.state || item.stateKey || item.command;
@@ -211,9 +238,8 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     }
   }
 
-  // Ensure all 37 canonical jurisdictions from contract/master set are present
   const expectedEntities =
-    (contract.coverage && Array.isArray(contract.coverage.entities) && contract.coverage.entities.length === 37)
+    contract.coverage && Array.isArray(contract.coverage.entities) && contract.coverage.entities.length === 37
       ? contract.coverage.entities
       : CANONICAL_ENTITIES;
 
@@ -250,7 +276,6 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     }
   }
 
-  // Strictly retain only the 37 canonical entities
   const canonicalSet = new Set(expectedEntities.map((e) => cleanEntityName(e) || e));
   const normalized = Array.from(dedupMap.values()).filter((r) => canonicalSet.has(r.entity));
 
@@ -285,11 +310,14 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const hasDualTopTier = !isPolicing && Array.from(top3PrimaryNames).some((e) => top3SecondaryNames.has(e));
 
   const latestDisplayDate = latestRows[0] && latestRows[0].displayDate;
-  const resolvedDate = master.run_date_utc || parseDisplayDateToIso(latestDisplayDate, runDateUtc);
+  const masterDate = master.run_date_utc || parseDisplayDateToIso(latestDisplayDate, fridayCutoffDate);
+  const effectiveDataDate = isWeekendCarryover ? fridayCutoffDate : masterDate;
 
   return {
-    schema_version: "1.0.0",
-    run_date_utc: resolvedDate,
+    schema_version: "2.0.0",
+    run_date_utc: runDateUtc,
+    effective_data_date: effectiveDataDate,
+    weekend_carryover_from_friday: isWeekendCarryover,
     vertical,
     jurisdiction_count: normalized.length,
     top_primary_entity: topPrimary.entity,
@@ -339,166 +367,15 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   };
 }
 
-function computeLeagueStandingsFromMatches(matches) {
-  const clubStats = new Map();
-
-  const ensureClub = (club) => {
-    if (!clubStats.has(club)) {
-      clubStats.set(club, { club, code: club.slice(0, 3).toUpperCase(), dft_pts: 0, std_pts: 0 });
-    }
-    return clubStats.get(club);
-  };
-
-  for (const m of matches) {
-    const home = m.home || "Home";
-    const away = m.away || "Away";
-    const hStat = ensureClub(home);
-    const aStat = ensureClub(away);
-
-    const hs = toNum(m.home_score, 0);
-    const as = toNum(m.away_score, 0);
-    const h1h = toNum(m.h1_home, 0);
-    const h1a = toNum(m.h1_away, 0);
-    const h2h = toNum(m.h2_home, 0);
-    const h2a = toNum(m.h2_away, 0);
-
-    // STD (3-1-0 full-time)
-    if (hs > as) hStat.std_pts += 3;
-    else if (as > hs) aStat.std_pts += 3;
-    else {
-      hStat.std_pts += 1;
-      aStat.std_pts += 1;
-    }
-
-    // DFT (1 pt per half won + 1 bonus pt for winning both halves)
-    let hWins = 0;
-    let aWins = 0;
-    if (h1h > h1a) { hStat.dft_pts += 1; hWins += 1; }
-    else if (h1a > h1h) { aStat.dft_pts += 1; aWins += 1; }
-
-    if (h2h > h2a) { hStat.dft_pts += 1; hWins += 1; }
-    else if (h2a > h2h) { aStat.dft_pts += 1; aWins += 1; }
-
-    if (hWins === 2) hStat.dft_pts += 1;
-    if (aWins === 2) aStat.dft_pts += 1;
-  }
-
-  return Array.from(clubStats.values());
-}
-
-function buildFootballSummary(runDateUtc, dataDir) {
-  const leagueSummaries = [];
-  let latestMatchIso = runDateUtc;
-
-  for (const lg of LEAGUE_FILE_MAP) {
-    const matchFile = path.join(dataDir, lg.file);
-    const matches = loadJson(matchFile, []);
-    if (Array.isArray(matches) && matches.length > 0) {
-      const lastMatch = matches[matches.length - 1];
-      if (lastMatch && lastMatch.utcDate && lastMatch.utcDate.slice(0, 10) > latestMatchIso) {
-        latestMatchIso = lastMatch.utcDate.slice(0, 10);
-      }
-    }
-
-    const clubs = computeLeagueStandingsFromMatches(Array.isArray(matches) ? matches : []);
-    const byDft = clubs.slice().sort((a, b) => b.dft_pts - a.dft_pts || b.std_pts - a.std_pts);
-    const byStd = clubs.slice().sort((a, b) => b.std_pts - a.std_pts || b.dft_pts - a.dft_pts);
-
-    const topDft = byDft[0] || { club: "Leader", dft_pts: 0 };
-    const topStd = byStd[0] || { club: "Leader", std_pts: 0 };
-
-    leagueSummaries.push({
-      code: lg.code,
-      name: lg.name,
-      dft_leader: topDft.club,
-      dft_leader_pts: topDft.dft_pts,
-      std_leader: topStd.club,
-      std_leader_pts: topStd.std_pts,
-      dft_top3: byDft.slice(0, 3),
-      dft_bottom3: byDft.slice(-3).reverse(),
-      std_top3: byStd.slice(0, 3),
-      std_bottom3: byStd.slice(-3).reverse()
-    });
-  }
-
-  const active = leagueSummaries.find((l) => l.code === "PL") || leagueSummaries[0] || {
-    code: "PL",
-    name: "Premier League",
-    dft_leader: "Leader",
-    dft_leader_pts: 0,
-    std_leader: "Leader",
-    std_leader_pts: 0,
-    dft_top3: [],
-    dft_bottom3: [],
-    std_top3: [],
-    std_bottom3: []
-  };
-
-  return {
-    schema_version: "1.0.0",
-    run_date_utc: runDateUtc,
-    latest_match_date_utc: latestMatchIso,
-    vertical: "footballtally",
-    tracked_league_count: leagueSummaries.length,
-    active_league_code: active.code,
-    active_league_name: active.name,
-    top_primary_entity: active.dft_leader,
-    top_primary_score: active.dft_leader_pts,
-    maxPositiveDelta: 3,
-    maxNegativeDelta: 0,
-    flatTopWatchCount: 0,
-    hasPostSpikeReversion: false,
-    creepStreakDays: 2,
-    hasPrimarySecondarySplit: active.dft_leader !== active.std_leader,
-    hasInverseDivergence: active.dft_leader !== active.std_leader,
-    hasThroughputGap: false,
-    hasStabilityLead: false,
-    hasDualTopTier: active.dft_leader === active.std_leader,
-    maxZoneClusterCount: 3,
-    hasCorridorOrDerbyDriver: false,
-    isTopMarginTight:
-      active.dft_top3.length >= 3 && active.dft_top3[0].dft_pts - active.dft_top3[2].dft_pts <= 2,
-    hasBottomTierDrag: active.dft_bottom3.length > 0 && active.dft_bottom3[0].dft_pts <= 3,
-    hasTierCrossover: true,
-    hasFiscalOrFundingTrigger: false,
-    hasLeadershipOrTacticalShift: false,
-    hasAccountabilityOrDisciplineEvent: false,
-    hasExecutionOrSweepMilestone: true,
-    hasFrictionOrLateShock: false,
-    hasFiveDayCrossover: false,
-    hasMidweekShift: false,
-    leaderStreakRuns: 1,
-    active_league_standings: {
-      dft_top3: active.dft_top3,
-      dft_bottom3: active.dft_bottom3,
-      std_top3: active.std_top3,
-      std_bottom3: active.std_bottom3
-    },
-    leagues: leagueSummaries.map((l) => ({
-      code: l.code,
-      name: l.name,
-      dft_leader: l.dft_leader,
-      dft_leader_pts: l.dft_leader_pts,
-      std_leader: l.std_leader,
-      std_leader_pts: l.std_leader_pts
-    }))
-  };
-}
-
-function extractSummaryFromMaster({ vertical, runDateUtc, masterPath, dataDir, contractPath, outputPath }) {
+function extractSummaryFromMaster({ vertical = "policingintel", runDateUtc, masterPath, contractPath, outputPath }) {
+  const activeVertical = vertical || "policingintel";
   const contract = loadJson(contractPath, {});
-  let summary;
-
-  if (vertical === "footballtally") {
-    summary = buildFootballSummary(runDateUtc, dataDir || "data");
-  } else {
-    const master = loadJson(masterPath, null);
-    if (!master) {
-      throw new Error(`Missing master data file at: ${masterPath}`);
-    }
-    summary = buildJurisdictionSummary(vertical, runDateUtc, master, contract);
+  const resolvedMasterPath = resolveMasterPathForDate(masterPath, getFridayCutoffDate(runDateUtc));
+  const master = loadJson(resolvedMasterPath, null);
+  if (!master) {
+    throw new Error(`Missing master data file at: ${resolvedMasterPath}`);
   }
-
+  const summary = buildJurisdictionSummary(activeVertical, runDateUtc, master, contract);
   saveJson(outputPath, summary);
   return summary;
 }
@@ -511,14 +388,10 @@ if (require.main === module) {
   };
 
   try {
-    const vertical = getArg("--vertical", "governancescore");
+    const vertical = getArg("--vertical", "policingintel");
     const runDateUtc = getArg("--date", new Date().toISOString().slice(0, 10));
-    const defaultMaster =
-      vertical === "policingintel"
-        ? path.join("nov2026", "master-data.json")
-        : path.join("nov2026", "master-data.json");
+    const defaultMaster = resolveMasterPathForDate("", getFridayCutoffDate(runDateUtc));
     const masterPath = getArg("--master", defaultMaster);
-    const dataDir = getArg("--data-dir", "data");
     const contractPath = resolveContractPath(vertical, getArg("--contract", ""));
     const outputPath = getArg("--out", path.join("state", vertical, "daily_metrics_summary.json"));
 
@@ -526,7 +399,6 @@ if (require.main === module) {
       vertical,
       runDateUtc,
       masterPath,
-      dataDir,
       contractPath,
       outputPath
     });
@@ -537,6 +409,7 @@ if (require.main === module) {
           status: "EXTRACTED",
           vertical: summary.vertical,
           run_date_utc: summary.run_date_utc,
+          effective_data_date: summary.effective_data_date,
           top_primary_entity: summary.top_primary_entity,
           top_primary_score: summary.top_primary_score
         },
@@ -550,4 +423,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { extractSummaryFromMaster };
+module.exports = { extractSummaryFromMaster, getFridayCutoffDate, resolveMasterPathForDate };
