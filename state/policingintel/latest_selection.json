@@ -1,27 +1,27 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-06",
-  "effective_data_date": "2026-12-04",
-  "friday_anchor_date": "2026-12-04",
-  "cadence_mode": "weekend_friday_carryover_shift",
+  "run_date_utc": "2026-12-07",
+  "effective_data_date": "2026-12-07",
+  "friday_anchor_date": "2026-12-07",
+  "cadence_mode": "weekday_active",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
-  "weekend_carryover_from_friday": true,
-  "is_weekend": true,
-  "selected_angle_id": "29",
-  "angle_name": "weekly_balance_synthesis",
-  "family": "weekend_and_quiet_cycle_synthesis",
-  "role": "sunday_synthesis",
-  "opening_class": "qualifier_first",
-  "headline_skeleton": "Weekly Synthesis: [Command] ([Score] SPS) Leads 37-Jurisdiction Security Board",
-  "lede_rule": "Sentence 1 synthesizes the full-week standing balance across primary and secondary indicators; Sentence 2 highlights the net leader and runner-up margin.",
+  "weekend_carryover_from_friday": false,
+  "is_weekend": false,
+  "selected_angle_id": "15",
+  "angle_name": "mid_table_tier_crossover",
+  "family": "zonal_tier_league_clusters",
+  "role": "standard",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[Command] Enters Top-Three Enforcement Tier Following [LGA/Unit] Breakthrough",
+  "lede_rule": "Sentence 1 names the entity crossing into a higher ranking tier and the driver behind it; Sentence 2 gives the updated score and prior position.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Oyo",
-    "top_sps": 7,
-    "max_positive_delta": 3,
+    "top_command": "Ogun",
+    "top_sps": 7.4,
+    "max_positive_delta": 0,
     "max_negative_delta": 0,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
@@ -35,10 +35,11 @@
     "09",
     "14",
     "02",
-    "20"
+    "20",
+    "29"
   ],
   "excluded_recent_families": [
     "temporal_rollover_trajectory",
-    "operational_event_triggers"
+    "weekend_and_quiet_cycle_synthesis"
   ]
 }
