@@ -19,10 +19,10 @@
   "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Niger",
-    "top_sps": 7.3,
-    "max_positive_delta": 4,
-    "max_negative_delta": -3.4,
+    "top_command": "Sokoto",
+    "top_sps": 6.7,
+    "max_positive_delta": 2.7,
+    "max_negative_delta": -3.1,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
