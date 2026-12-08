@@ -103,6 +103,15 @@
       "angle_name": "mid_table_tier_crossover",
       "family": "zonal_tier_league_clusters",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-08",
+      "effective_data_date": "2026-12-08",
+      "vertical": "policingintel",
+      "angle_id": "17",
+      "angle_name": "leadership_redeployment_or_tactical_shift",
+      "family": "operational_event_triggers",
+      "opening_class": "process_first"
     }
   ]
 }

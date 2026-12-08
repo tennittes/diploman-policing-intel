@@ -1,22 +1,22 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-07",
-  "effective_data_date": "2026-12-07",
-  "friday_anchor_date": "2026-12-07",
+  "run_date_utc": "2026-12-08",
+  "effective_data_date": "2026-12-08",
+  "friday_anchor_date": "2026-12-08",
   "cadence_mode": "weekday_active",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": false,
   "is_weekend": false,
-  "selected_angle_id": "15",
-  "angle_name": "mid_table_tier_crossover",
-  "family": "zonal_tier_league_clusters",
+  "selected_angle_id": "17",
+  "angle_name": "leadership_redeployment_or_tactical_shift",
+  "family": "operational_event_triggers",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[Command] Enters Top-Three Enforcement Tier Following [LGA/Unit] Breakthrough",
-  "lede_rule": "Sentence 1 names the entity crossing into a higher ranking tier and the driver behind it; Sentence 2 gives the updated score and prior position.",
+  "opening_class": "process_first",
+  "headline_skeleton": "Command Redeployment Coincides With [Δ] SPS Shift Across [Command] Division",
+  "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Ogun",
@@ -36,10 +36,11 @@
     "14",
     "02",
     "20",
-    "29"
+    "29",
+    "15"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory",
-    "weekend_and_quiet_cycle_synthesis"
+    "weekend_and_quiet_cycle_synthesis",
+    "zonal_tier_league_clusters"
   ]
 }
