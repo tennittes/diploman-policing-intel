@@ -5405,7 +5405,7 @@
 },
  {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 1,
 "stateKey": "NIGER",
 "stateName": "Niger",
@@ -5435,7 +5435,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 2,
 "stateKey": "ONDO",
 "stateName": "Ondo",
@@ -5465,7 +5465,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 3,
 "stateKey": "KANO",
 "stateName": "Kano",
@@ -5495,7 +5495,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 4,
 "stateKey": "EBONYI",
 "stateName": "Ebonyi",
@@ -5525,7 +5525,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 5,
 "stateKey": "LAGOS",
 "stateName": "Lagos",
@@ -5555,7 +5555,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 6,
 "stateKey": "ABIA",
 "stateName": "Abia",
@@ -5585,7 +5585,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 7,
 "stateKey": "DELTA",
 "stateName": "Delta",
@@ -5615,7 +5615,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 8,
 "stateKey": "EDO",
 "stateName": "Edo",
@@ -5645,7 +5645,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 9,
 "stateKey": "ENUGU",
 "stateName": "Enugu",
@@ -5675,7 +5675,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 10,
 "stateKey": "GOMBE",
 "stateName": "Gombe",
@@ -5705,7 +5705,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 11,
 "stateKey": "IMO",
 "stateName": "Imo",
@@ -5735,7 +5735,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 12,
 "stateKey": "JIGAWA",
 "stateName": "Jigawa",
@@ -5765,7 +5765,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 13,
 "stateKey": "KOGI",
 "stateName": "Kogi",
@@ -5795,7 +5795,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 14,
 "stateKey": "OSUN",
 "stateName": "Osun",
@@ -5825,7 +5825,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 15,
 "stateKey": "OYO",
 "stateName": "Oyo",
@@ -5855,7 +5855,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 16,
 "stateKey": "PLATEAU",
 "stateName": "Plateau",
@@ -5885,7 +5885,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 17,
 "stateKey": "SOKOTO",
 "stateName": "Sokoto",
@@ -5915,7 +5915,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 18,
 "stateKey": "ZAMFARA",
 "stateName": "Zamfara",
@@ -5945,7 +5945,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 19,
 "stateKey": "ADAMAWA",
 "stateName": "Adamawa",
@@ -5975,7 +5975,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 20,
 "stateKey": "AKWA_IBOM",
 "stateName": "Akwa Ibom",
@@ -6005,7 +6005,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 21,
 "stateKey": "ANAMBRA",
 "stateName": "Anambra",
@@ -6035,7 +6035,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 22,
 "stateKey": "BAUCHI",
 "stateName": "Bauchi",
@@ -6065,7 +6065,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 23,
 "stateKey": "BAYELSA",
 "stateName": "Bayelsa",
@@ -6095,7 +6095,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 24,
 "stateKey": "BENUE",
 "stateName": "Benue",
@@ -6125,7 +6125,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 25,
 "stateKey": "BORNO",
 "stateName": "Borno",
@@ -6155,7 +6155,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 26,
 "stateKey": "CROSS_RIVER",
 "stateName": "Cross River",
@@ -6185,7 +6185,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 27,
 "stateKey": "EKITI",
 "stateName": "Ekiti",
@@ -6215,7 +6215,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 28,
 "stateKey": "FCT_ABUJA",
 "stateName": "FCT Abuja",
@@ -6245,7 +6245,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 29,
 "stateKey": "KADUNA",
 "stateName": "Kaduna",
@@ -6275,7 +6275,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 30,
 "stateKey": "KATSINA",
 "stateName": "Katsina",
@@ -6305,7 +6305,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 31,
 "stateKey": "KEBBI",
 "stateName": "Kebbi",
@@ -6335,7 +6335,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 32,
 "stateKey": "KWARA",
 "stateName": "Kwara",
@@ -6365,7 +6365,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 33,
 "stateKey": "NASARAWA",
 "stateName": "Nasarawa",
@@ -6395,7 +6395,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 34,
 "stateKey": "OGUN",
 "stateName": "Ogun",
@@ -6425,7 +6425,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 35,
 "stateKey": "RIVERS",
 "stateName": "Rivers",
@@ -6455,7 +6455,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 36,
 "stateKey": "TARABA",
 "stateName": "Taraba",
@@ -6485,7 +6485,7 @@
 },
 {
 "weekNumber": 50,
-"dayNumber": 1,
+"dayNumber": 8,
 "rankingNumber": 37,
 "stateKey": "YOBE",
 "stateName": "Yobe",
