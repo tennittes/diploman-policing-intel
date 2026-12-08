@@ -12,11 +12,11 @@
       "publish_after_utc": "2026-12-08T12:00:00.000Z",
       "publish_window_utc": "11:00-13:00 UTC",
       "publish_window_wat": "12:00-14:00 WAT",
-      "prepared_at_utc": "2026-12-08T14:52:44.799Z",
-      "queued_at_utc": "2026-12-08T14:52:44.799Z",
+      "prepared_at_utc": "2026-12-08T15:16:26.422Z",
+      "queued_at_utc": "2026-12-08T15:16:26.422Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "policingintel",
-      "state": "Ogun",
+      "state": "Bauchi",
       "source_domain": "https://policingintel.diplomantimes.com/",
       "angle_id": "17",
       "angle_name": "leadership_redeployment_or_tactical_shift",
@@ -26,34 +26,34 @@
       "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
       "policing_context": {
         "jurisdiction_count": 37,
-        "top_command": "Ogun",
-        "top_sps": 7.4,
-        "max_positive_delta": 0,
-        "max_negative_delta": 0,
+        "top_command": "Niger",
+        "top_sps": 7.3,
+        "max_positive_delta": 4,
+        "max_negative_delta": -3.4,
         "flat_top_watch_count": 3,
         "threat_watch_count": 3
       },
-      "title": "Command Tempo Coincides With 0 SPS Shift in Ogun Division",
-      "summary": "Ogun shifted 0 SPS to 7.4 as Ogun held 7.4 SPS.",
-      "social_excerpt": "Command Tempo Coincides With 0 SPS Shift in Ogun Division\n\nOgun shifted 0 SPS to 7.4 as Ogun held 7.4 SPS.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "title": "Command Tempo Coincides With +4 SPS Shift in Bauchi Division",
+      "summary": "Bauchi shifted +4 SPS to 4.0 as Niger held 7.3 SPS.",
+      "social_excerpt": "Command Tempo Coincides With +4 SPS Shift in Bauchi Division\n\nBauchi shifted +4 SPS to 4.0 as Niger held 7.3 SPS.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
         "Policing Intel",
-        "Ogun",
+        "Bauchi",
         "Angle 17"
       ],
       "featured_image": {
         "src": "",
-        "alt": "Ogun Policing Intel Telemetry",
+        "alt": "Bauchi Policing Intel Telemetry",
         "target_url": "https://www.diplomantimes.com"
       },
-      "lead_narrative": "Tactical and command adjustments coincided with a 0 SPS shift in Ogun (now 7.4 SPS) on 2026-12-08, while Ogun retained first place nationwide at 7.4 SPS.",
+      "lead_narrative": "Tactical and command adjustments coincided with a +4 SPS shift in Bauchi (now 4.0 SPS) on 2026-12-08, while Niger retained first place nationwide at 7.3 SPS.",
       "story_body": [
-        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-08 stand at 1. Ogun (7.4 SPS, 0), 2. Gombe (7.1 SPS, 0), and 3. Kogi (6.9 SPS, 0). Ogun holds a 0.3-point margin over Gombe in the primary ranking.",
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-08 stand at 1. Niger (7.3 SPS, +3.3), 2. Ondo (7.1 SPS, +3.1), and 3. Kano (7.0 SPS, +3). Niger holds a 0.2-point margin over Ondo in the primary ranking.",
         "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS totals.",
-        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Taraba (4.0 SPS, 0), and Sokoto (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-08.",
-        "Regional distribution across geopolitical zones spans SW (6), NE (6), NC (7), SS (6), SE (5), NW (7), capturing broad subnational comparisons across all 37 commands."
+        "Lower-ranked jurisdictions on the SPS board include Yobe (4.0 SPS, 0), Taraba (4.0 SPS, 0), and Rivers (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-08.",
+        "Regional distribution across geopolitical zones spans NC (7), SW (6), NW (7), SE (5), SS (6), NE (6), capturing broad subnational comparisons across all 37 commands."
       ]
     },
     {
