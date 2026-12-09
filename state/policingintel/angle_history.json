@@ -112,6 +112,15 @@
       "angle_name": "leadership_redeployment_or_tactical_shift",
       "family": "operational_event_triggers",
       "opening_class": "process_first"
+    },
+    {
+      "run_date_utc": "2026-12-09",
+      "effective_data_date": "2026-12-09",
+      "vertical": "policingintel",
+      "angle_id": "24",
+      "angle_name": "consecutive_session_streak_defense",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "entity_first"
     }
   ]
 }

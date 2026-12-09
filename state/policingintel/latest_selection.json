@@ -1,22 +1,22 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-08",
-  "effective_data_date": "2026-12-08",
-  "friday_anchor_date": "2026-12-08",
+  "run_date_utc": "2026-12-09",
+  "effective_data_date": "2026-12-09",
+  "friday_anchor_date": "2026-12-09",
   "cadence_mode": "weekday_active",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": false,
   "is_weekend": false,
-  "selected_angle_id": "17",
-  "angle_name": "leadership_redeployment_or_tactical_shift",
-  "family": "operational_event_triggers",
+  "selected_angle_id": "24",
+  "angle_name": "consecutive_session_streak_defense",
+  "family": "temporal_rollover_trajectory",
   "role": "standard",
-  "opening_class": "process_first",
-  "headline_skeleton": "Command Redeployment Coincides With [Δ] SPS Shift Across [Command] Division",
-  "lede_rule": "Sentence 1 states the command redeployment, cabinet/leadership move, or tactical adjustment; Sentence 2 reports the resulting metric reading or delta.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[Command] Holds Top Enforcement Ranking for [N] Consecutive Cycles at [Score] SPS",
+  "lede_rule": "Sentence 1 states how many consecutive scored sessions or matchdays the leader has held top spot; Sentence 2 cites the current score and closest challenger.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Sokoto",
@@ -37,10 +37,11 @@
     "02",
     "20",
     "29",
-    "15"
+    "15",
+    "17"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis",
-    "zonal_tier_league_clusters"
+    "zonal_tier_league_clusters",
+    "operational_event_triggers"
   ]
 }
