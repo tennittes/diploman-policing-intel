@@ -121,6 +121,15 @@
       "angle_name": "consecutive_session_streak_defense",
       "family": "temporal_rollover_trajectory",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-10",
+      "effective_data_date": "2026-12-10",
+      "vertical": "policingintel",
+      "angle_id": "08",
+      "angle_name": "enforcement_to_justice_throughput_gap",
+      "family": "paired_metric_tension",
+      "opening_class": "process_first"
     }
   ]
 }

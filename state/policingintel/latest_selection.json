@@ -1,22 +1,22 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-09",
-  "effective_data_date": "2026-12-09",
-  "friday_anchor_date": "2026-12-09",
+  "run_date_utc": "2026-12-10",
+  "effective_data_date": "2026-12-10",
+  "friday_anchor_date": "2026-12-10",
   "cadence_mode": "weekday_active",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": false,
   "is_weekend": false,
-  "selected_angle_id": "24",
-  "angle_name": "consecutive_session_streak_defense",
-  "family": "temporal_rollover_trajectory",
+  "selected_angle_id": "08",
+  "angle_name": "enforcement_to_justice_throughput_gap",
+  "family": "paired_metric_tension",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[Command] Holds Top Enforcement Ranking for [N] Consecutive Cycles at [Score] SPS",
-  "lede_rule": "Sentence 1 states how many consecutive scored sessions or matchdays the leader has held top spot; Sentence 2 cites the current score and closest challenger.",
+  "opening_class": "process_first",
+  "headline_skeleton": "Tactical Arrests Lift [Command] SPS to [Score] While Judicial Throughput Lags on JTI",
+  "lede_rule": "Sentence 1 details the operational or executive output count; Sentence 2 contrasts the follow-through or secondary index standing.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Bauchi",
@@ -38,10 +38,11 @@
     "20",
     "29",
     "15",
-    "17"
+    "17",
+    "24"
   ],
   "excluded_recent_families": [
-    "zonal_tier_league_clusters",
-    "operational_event_triggers"
+    "operational_event_triggers",
+    "temporal_rollover_trajectory"
   ]
 }
