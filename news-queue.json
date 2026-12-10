@@ -8,7 +8,7 @@
       "weekend_carryover_from_friday": false,
       "cadence_mode": "weekday_active",
       "status": "queued",
-      "published": false,
+      "published": true,
       "publish_after_utc": "2026-12-10T12:00:00.000Z",
       "publish_window_utc": "11:00-13:00 UTC",
       "publish_window_wat": "12:00-14:00 WAT",
