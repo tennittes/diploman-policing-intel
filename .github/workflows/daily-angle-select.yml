@@ -34,6 +34,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Ensure PNG card renderer (@resvg/resvg-js) is available
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -f package.json ]; then
+            npm install --no-audit --no-fund
+          fi
+          node -e 'require("@resvg/resvg-js")' 2>/dev/null || npm install --no-save --no-audit --no-fund @resvg/resvg-js
+
       - name: Resolve data source and UTC run date
         id: run_meta
         run: |
@@ -140,14 +148,14 @@ jobs:
             ANGLES_FILE="config/angles-25-master.json"
           fi
           node scripts/select_angle.js \
-            --vertical "${{ steps.run_meta.outputs.vertical }}" \
+            --vertical "${{ steps.run_meta.outputs.vertical }}"
             --date "${{ steps.extract_meta.outputs.effective_date }}" \
             --angles "$ANGLES_FILE" \
             --metrics "state/${{ steps.run_meta.outputs.vertical }}/daily_metrics_summary.json" \
             --history "state/${{ steps.run_meta.outputs.vertical }}/angle_history.json" \
             --out "state/${{ steps.run_meta.outputs.vertical }}/latest_selection.json"
 
-      - name: 4. Queue scored brief for Diploman Times (news-queue.json)
+      - name: 4. Queue scored brief (news-queue.json & subdomain-queue.json)
         working-directory: ${{ github.workspace }}
         run: >
           node scripts/queue_scored_brief.js
@@ -155,8 +163,9 @@ jobs:
           --selection "state/${{ steps.run_meta.outputs.vertical }}/latest_selection.json"
           --metrics "state/${{ steps.run_meta.outputs.vertical }}/daily_metrics_summary.json"
           --queue "news-queue.json"
+          --subdomain-queue "subdomain-queue.json"
 
-      - name: Commit updated summary, angle state, and news-queue.json
+      - name: Commit updated summary, angle state, queues, and PNG cards
         working-directory: ${{ github.workspace }}
         run: |
           VERTICAL="${{ steps.run_meta.outputs.vertical }}"
@@ -168,14 +177,19 @@ jobs:
             "state/${VERTICAL}/daily_metrics_summary.json" \
             "state/${VERTICAL}/angle_history.json" \
             "state/${VERTICAL}/latest_selection.json" \
-            "news-queue.json"; do
+            "news-queue.json" \
+            "subdomain-queue.json"; do
             if [ -f "$f" ]; then
               git add "$f"
             fi
           done
 
+          if [ -d "assets/cards" ]; then
+            git add "assets/cards"
+          fi
+
           if ! git diff --staged --quiet; then
-            git commit -m "chore(${VERTICAL}): extract, select angle & queue Diploman Times brief for ${RUN_DATE}"
+            git commit -m "chore(${VERTICAL}): extract, select angle & queue Diploman Times + Subdomain brief for ${RUN_DATE}"
             git pull --rebase --autostash
             git push
           fi
