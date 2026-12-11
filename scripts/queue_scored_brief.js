@@ -1,8 +1,22 @@
-// scripts/queue_scored_brief.js — Generates Dynamic, Boilerplate-Free Policing Intel Briefs Into news-queue.json
+// scripts/queue_scored_brief.js — Generates Dynamic, Boilerplate-Free Policing Intel Briefs Into news-queue.json & subdomain-queue.json
 const fs = require("fs");
 const path = require("path");
 
+let Resvg = null;
+try {
+  ({ Resvg } = require("@resvg/resvg-js"));
+} catch (_) {
+  Resvg = null;
+}
+
 const DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com";
+const POLICING_SUBDOMAIN_URL = "https://policingintel.diplomantimes.com";
+const POLICING_TRACKER_URL = "https://policingintel.diplomantimes.com/p/daily-policing-activities-tracker.html";
+const POLICING_MACRO_URL = "https://policingintel.diplomantimes.com/p/daily-policing-macro-intelligence.html";
+const POLICING_REPO_RAW_BASE = "https://raw.githubusercontent.com/tennittes/diploman-policing-intel/main";
+
+const CARD_WIDTH = 1200;
+const CARD_HEIGHT = 600;
 
 // WAT (UTC+1) target windows:
 // footballtally:   06:00–08:00 WAT => 05:00–07:00 UTC (default publish_after: 06:00 UTC)
@@ -11,21 +25,33 @@ const DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com";
 const VERTICAL_SCHEDULE_CONFIG = {
   footballtally: {
     prefix: "scored-ftb",
+    subdomainPrefix: "sub-ftb",
     publishAfterTimeUtc: "06:00:00.000Z",
+    subdomainPublishAfterTimeUtc: "08:30:00.000Z",
     windowUtc: "05:00-07:00 UTC",
-    windowWat: "06:00-08:00 WAT"
+    windowWat: "06:00-08:00 WAT",
+    subdomainWindowUtc: "08:00-10:00 UTC",
+    subdomainWindowWat: "09:00-11:00 WAT"
   },
   policingintel: {
     prefix: "scored-pol",
+    subdomainPrefix: "sub-pol",
     publishAfterTimeUtc: "12:00:00.000Z",
+    subdomainPublishAfterTimeUtc: "14:30:00.000Z",
     windowUtc: "11:00-13:00 UTC",
-    windowWat: "12:00-14:00 WAT"
+    windowWat: "12:00-14:00 WAT",
+    subdomainWindowUtc: "14:00-16:00 UTC",
+    subdomainWindowWat: "15:00-17:00 WAT"
   },
   governancescore: {
     prefix: "scored-gov",
+    subdomainPrefix: "sub-gov",
     publishAfterTimeUtc: "16:00:00.000Z",
+    subdomainPublishAfterTimeUtc: "18:30:00.000Z",
     windowUtc: "15:00-17:00 UTC",
-    windowWat: "16:00-18:00 WAT"
+    windowWat: "16:00-18:00 WAT",
+    subdomainWindowUtc: "18:00-20:00 UTC",
+    subdomainWindowWat: "19:00-21:00 WAT"
   }
 };
 
@@ -40,6 +66,15 @@ const ZONE_BY_STATE = {
   "ondo": "SW", "osun": "SW", "oyo": "SW", "plateau": "NC",
   "rivers": "SS", "sokoto": "NW", "taraba": "NE", "yobe": "NE",
   "zamfara": "NW"
+};
+
+const ZONE_LABELS = {
+  SW: "South-West",
+  SS: "South-South",
+  SE: "South-East",
+  NC: "North-Central",
+  NE: "North-East",
+  NW: "North-West"
 };
 
 const COMMISSIONERS_BY_COMMAND = {
@@ -98,14 +133,14 @@ function resolveCommissionerName(commandState) {
   return COMMISSIONERS_BY_COMMAND[key] || `${commandState} Command`;
 }
 
-function buildRegionalMeanBullet(records, opts) {
+function computeZoneStats(records, opts) {
   const buckets = {
-    SW: { primary: [], secondary: [] },
-    SS: { primary: [], secondary: [] },
-    SE: { primary: [], secondary: [] },
-    NC: { primary: [], secondary: [] },
-    NE: { primary: [], secondary: [] },
-    NW: { primary: [], secondary: [] }
+    SW: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    SS: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    SE: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    NC: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    NE: { primary: [], secondary: [], leader: null, leaderScore: -999 },
+    NW: { primary: [], secondary: [], leader: null, leaderScore: -999 }
   };
 
   for (const row of records || []) {
@@ -119,11 +154,17 @@ function buildRegionalMeanBullet(records, opts) {
       .map((k) => Number(row[k]))
       .find((v) => Number.isFinite(v));
 
-    if (Number.isFinite(pVal)) buckets[z].primary.push(pVal);
+    if (Number.isFinite(pVal)) {
+      buckets[z].primary.push(pVal);
+      if (pVal > buckets[z].leaderScore) {
+        buckets[z].leaderScore = pVal;
+        buckets[z].leader = row;
+      }
+    }
     if (Number.isFinite(sVal)) buckets[z].secondary.push(sVal);
   }
 
-  const zoneStats = Object.entries(buckets)
+  return Object.entries(buckets)
     .map(([zone, vals]) => {
       const pMean = vals.primary.length
         ? vals.primary.reduce((a, b) => a + b, 0) / vals.primary.length
@@ -133,12 +174,19 @@ function buildRegionalMeanBullet(records, opts) {
         : 0;
       return {
         zone,
+        zoneLabel: ZONE_LABELS[zone] || zone,
         count: vals.primary.length || vals.secondary.length,
         pMean: Number(pMean.toFixed(2)),
-        sMean: Number(sMean.toFixed(2))
+        sMean: Number(sMean.toFixed(2)),
+        leader: vals.leader,
+        leaderScore: vals.leaderScore > -999 ? vals.leaderScore : 0
       };
     })
     .filter((z) => z.count > 0);
+}
+
+function buildRegionalMeanBullet(records, opts) {
+  const zoneStats = computeZoneStats(records, opts);
 
   if (!zoneStats.length) {
     return `Subnational comparisons span all 37 ${opts.entityLabel} nationwide.`;
@@ -184,8 +232,8 @@ function saveJson(filePath, data) {
 function formatDelta(val) {
   const n = Number(val ?? 0);
   if (!Number.isFinite(n)) return "0";
-  if (n > 0) return `+${n}`;
-  return `${n}`;
+  if (n > 0) return `+${Number(n.toFixed(2))}`;
+  return `${Number(n.toFixed(2))}`;
 }
 
 function formatNum(val, decimals = 1) {
@@ -214,49 +262,445 @@ function getVerticalSchedule(vertical) {
   return (
     VERTICAL_SCHEDULE_CONFIG[key] || {
       prefix: `scored-${key || "pol"}`,
+      subdomainPrefix: `sub-${key || "pol"}`,
       publishAfterTimeUtc: "12:00:00.000Z",
+      subdomainPublishAfterTimeUtc: "14:30:00.000Z",
       windowUtc: "11:00-13:00 UTC",
-      windowWat: "12:00-14:00 WAT"
+      windowWat: "12:00-14:00 WAT",
+      subdomainWindowUtc: "14:00-16:00 UTC",
+      subdomainWindowWat: "15:00-17:00 WAT"
     }
   );
 }
 
-function resolveScheduleFields(runDateUtc, vertical, nowIso = new Date().toISOString()) {
+function resolveScheduleFields(runDateUtc, vertical, nowIso = new Date().toISOString(), isSubdomain = false) {
   const todayUtc = nowIso.slice(0, 10);
   const targetDate = normalizeUtcDate(runDateUtc, todayUtc);
   const isDue = targetDate <= todayUtc;
   const sched = getVerticalSchedule(vertical);
+  const afterTime = isSubdomain ? sched.subdomainPublishAfterTimeUtc : sched.publishAfterTimeUtc;
+  const winUtc = isSubdomain ? sched.subdomainWindowUtc : sched.windowUtc;
+  const winWat = isSubdomain ? sched.subdomainWindowWat : sched.windowWat;
 
   return {
     run_date_utc: targetDate,
     status: isDue ? "queued" : "scheduled_future",
     queued_at_utc: isDue ? nowIso : null,
-    publish_after_utc: `${targetDate}T${sched.publishAfterTimeUtc}`,
-    publish_window_utc: sched.windowUtc,
-    publish_window_wat: sched.windowWat,
+    publish_after_utc: `${targetDate}T${afterTime}`,
+    publish_window_utc: winUtc,
+    publish_window_wat: winWat,
     prepared_at_utc: nowIso
   };
 }
 
-function promoteDueScheduledItems(items, nowIso = new Date().toISOString()) {
+function promoteDueScheduledItems(items, nowIso = new Date().toISOString(), isSubdomain = false) {
   const todayUtc = nowIso.slice(0, 10);
   return items.map((item) => {
     if (!item || item.published === true) return item;
     const itemRunDate = normalizeUtcDate(item.run_date_utc, todayUtc);
     const isDue = itemRunDate <= todayUtc;
     const sched = getVerticalSchedule(item.vertical);
+    const afterTime = isSubdomain ? sched.subdomainPublishAfterTimeUtc : sched.publishAfterTimeUtc;
+    const winUtc = isSubdomain ? sched.subdomainWindowUtc : sched.windowUtc;
+    const winWat = isSubdomain ? sched.subdomainWindowWat : sched.windowWat;
+
     if (isDue && (item.status === "scheduled_future" || !item.queued_at_utc)) {
       return {
         ...item,
         status: "queued",
         queued_at_utc: nowIso,
-        publish_after_utc: item.publish_after_utc || `${itemRunDate}T${sched.publishAfterTimeUtc}`,
-        publish_window_utc: item.publish_window_utc || sched.windowUtc,
-        publish_window_wat: item.publish_window_wat || sched.windowWat
+        publish_after_utc: item.publish_after_utc || `${itemRunDate}T${afterTime}`,
+        publish_window_utc: item.publish_window_utc || winUtc,
+        publish_window_wat: item.publish_window_wat || winWat
       };
     }
     return item;
   });
+}
+
+/* ===========================
+   SVG-FIRST -> @resvg/resvg-js 1200x600 PNG RENDERER (OPTIONAL IF INSTALLED)
+   =========================== */
+function escapeXml(str) {
+  const amp = String.fromCharCode(38);
+  const lt = String.fromCharCode(60);
+  const gt = String.fromCharCode(62);
+  const quot = String.fromCharCode(34);
+  const apos = String.fromCharCode(39);
+  return String(str ?? "")
+    .split(amp).join(amp + "amp;")
+    .split(lt).join(amp + "lt;")
+    .split(gt).join(amp + "gt;")
+    .split(quot).join(amp + "quot;")
+    .split(apos).join(amp + "apos;");
+}
+
+function wrapSvgLines(text, maxCharsPerLine = 66, maxLines = 2) {
+  const words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [""];
+  const lines = [];
+  let current = "";
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxCharsPerLine) {
+      current = candidate;
+    } else {
+      if (current) lines.push(current);
+      current = word;
+      if (lines.length === maxLines) break;
+    }
+  }
+  if (lines.length < maxLines && current) {
+    lines.push(current);
+  }
+  if (lines.length === maxLines) {
+    const usedWords = lines.join(" ").split(/\s+/).filter(Boolean).length;
+    if (usedWords < words.length) {
+      let last = lines[maxLines - 1];
+      while (last.length > 3 && last.length + 3 > maxCharsPerLine) {
+        last = last.slice(0, -1).trimEnd();
+      }
+      lines[maxLines - 1] = `${last}...`;
+    }
+  }
+  return lines;
+}
+
+function buildPolicingTelemetryCardSvg({ dateStr, badgeText, focusTag, headline, rows }) {
+  const safeRows = (Array.isArray(rows) ? rows : []).slice(0, 5);
+  const fontStack = "Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif";
+
+  const cleanBadge = String(badgeText || "37-JURISDICTION TELEMETRY").toUpperCase();
+  const badgeWidth = Math.min(540, Math.max(240, cleanBadge.length * 8.5 + 36));
+  const badgeCenterX = 338 + badgeWidth / 2;
+
+  const headlineLines = wrapSvgLines(headline, 66, 2);
+  const headlineFontSize = headlineLines.length > 1 ? 24 : 27;
+  const headlineYStart = headlineLines.length > 1 ? 114 : 122;
+  const headlineTspans = headlineLines
+    .map((line, idx) => `<tspan x="56" dy="${idx === 0 ? 0 : 30}">${escapeXml(line)}</tspan>`)
+    .join("");
+
+  const headerSvg = `
+    <defs>
+      <linearGradient id="polGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#091326"/>
+        <stop offset="100%" stop-color="#10203F"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" rx="14" fill="url(#polGrad)"/>
+    <rect x="0" y="0" width="${CARD_WIDTH}" height="6" fill="#2563EB"/>
+
+    <rect x="56" y="24" width="268" height="30" rx="6" fill="#1D4ED8"/>
+    <text x="190" y="44" fill="#FFFFFF" font-family="${fontStack}" font-size="13" font-weight="700" letter-spacing="0.8" text-anchor="middle">DIPLOMAN POLICING INTEL</text>
+
+    <rect x="338" y="24" width="${badgeWidth}" height="30" rx="6" fill="#16224A" stroke="#3B82F6" stroke-width="1.2"/>
+    <text x="${badgeCenterX}" y="44" fill="#93C5FD" font-family="${fontStack}" font-size="12.5" font-weight="700" letter-spacing="0.5" text-anchor="middle">${escapeXml(cleanBadge)}</text>
+
+    <text x="1144" y="44" fill="#94A3B8" font-family="${fontStack}" font-size="13" font-weight="600" text-anchor="end">${escapeXml(dateStr)} UTC</text>
+
+    <text x="56" y="84" fill="#60A5FA" font-family="${fontStack}" font-size="13" font-weight="700" letter-spacing="1.1">${escapeXml(String(focusTag || "").toUpperCase())}</text>
+    <text x="56" y="${headlineYStart}" fill="#FFFFFF" font-family="${fontStack}" font-size="${headlineFontSize}" font-weight="700">${headlineTspans}</text>
+  `;
+
+  const footerSvg = `
+    <line x1="56" y1="548" x2="1144" y2="548" stroke="#1E293B" stroke-width="1.5"/>
+    <text x="56" y="573" fill="#64748B" font-family="${fontStack}" font-size="12" font-weight="600" letter-spacing="0.6">NATIONAL COMMAND TELEMETRY  •  POLICINGINTEL.DIPLOMANTIMES.COM</text>
+    <text x="1144" y="573" fill="#64748B" font-family="${fontStack}" font-size="12" font-weight="600" text-anchor="end">SPS = Security Performance Score  |  JTI = Jurisdiction Threat Index</text>
+  `;
+
+  const barMaxWidth = 490;
+  const startY = headlineLines.length > 1 ? 186 : 176;
+  const rowPitch = headlineLines.length > 1 ? 70 : 72;
+
+  const legendSvg = `
+    <rect x="56" y="${startY - 26}" width="14" height="14" rx="3" fill="#2563EB"/>
+    <text x="78" y="${startY - 14}" fill="#CBD5E1" font-family="${fontStack}" font-size="13" font-weight="600">SPS (Security Performance, 0–10)</text>
+    <rect x="315" y="${startY - 26}" width="14" height="14" rx="3" fill="#F59E0B"/>
+    <text x="337" y="${startY - 14}" fill="#CBD5E1" font-family="${fontStack}" font-size="13" font-weight="600">JTI (Jurisdiction Threat, 0–10)</text>
+  `;
+
+  const rowsSvg = safeRows
+    .map((r, i) => {
+      const y = startY + i * rowPitch;
+      const sps = Number(r.sps ?? 0);
+      const jti = Number(r.jti ?? 0);
+      const deltaStr = formatDelta(r.delta ?? 0);
+      const spsW = Math.max(12, Math.round((Math.min(10, Math.max(0, sps)) / 10) * barMaxWidth));
+      const jtiW = Math.max(12, Math.round((Math.min(10, Math.max(0, jti)) / 10) * barMaxWidth));
+      const deltaBorder = Number(r.delta ?? 0) >= 0 ? "#10B981" : "#F59E0B";
+
+      return `
+        <rect x="56" y="${y}" width="1088" height="60" rx="8" fill="#162038" stroke="#263554" stroke-width="1.2"/>
+        <text x="80" y="${y + 36}" fill="#60A5FA" font-family="${fontStack}" font-size="14" font-weight="700">#${i + 1}</text>
+        <text x="118" y="${y + 37}" fill="#F8FAFC" font-family="${fontStack}" font-size="18" font-weight="700">${escapeXml(r.label)}</text>
+
+        <rect x="355" y="${y + 12}" width="${spsW}" height="14" rx="4" fill="#2563EB"/>
+        <text x="${365 + spsW}" y="${y + 24}" fill="#93C5FD" font-family="${fontStack}" font-size="13" font-weight="700">${formatNum(sps, 2)} SPS</text>
+
+        <rect x="355" y="${y + 34}" width="${jtiW}" height="14" rx="4" fill="#F59E0B"/>
+        <text x="${365 + jtiW}" y="${y + 46}" fill="#FCD34D" font-family="${fontStack}" font-size="13" font-weight="700">${formatNum(jti, 2)} JTI</text>
+
+        <rect x="1020" y="${y + 13}" width="106" height="34" rx="6" fill="#0B132B" stroke="${deltaBorder}" stroke-width="1.4"/>
+        <text x="1073" y="${y + 35}" fill="#F8FAFC" font-family="${fontStack}" font-size="14" font-weight="700" text-anchor="middle">${escapeXml(deltaStr)} SPS</text>
+      `;
+    })
+    .join("");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}">
+  ${headerSvg}
+  ${legendSvg}
+  ${rowsSvg}
+  ${footerSvg}
+</svg>`;
+}
+
+function generatePolicingTelemetryCardPng(params) {
+  if (!Resvg) return null;
+  const svg = buildPolicingTelemetryCardSvg(params);
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: "width", value: CARD_WIDTH },
+    font: { loadSystemFonts: true }
+  });
+  return resvg.render().asPng();
+}
+
+function buildPolicingSubdomainTableHtml(jurisdictions, dateStr) {
+  const list = Array.isArray(jurisdictions) ? jurisdictions : [];
+  if (!list.length) return "";
+
+  const ranked = list
+    .slice()
+    .sort((a, b) => Number(b.SPS ?? b.sps ?? 0) - Number(a.SPS ?? a.sps ?? 0));
+
+  const rowsHtml = ranked
+    .map((row, idx) => {
+      const entity = String(row.entity || row.state || "—").trim();
+      const zone = escapeXml(resolveZone(row));
+      const cp = escapeXml(resolveCommissionerName(entity));
+      const spsVal = formatNum(row.SPS ?? row.sps ?? 0, 2);
+      const spsDelta = formatDelta(row.SPS_delta ?? row.sps_delta ?? 0);
+      const jtiVal = formatNum(row.JTI ?? row.jti ?? 0, 2);
+      const jtiDelta = formatDelta(row.JTI_delta ?? row.jti_delta ?? 0);
+      const deltaColor = Number(row.SPS_delta ?? 0) >= 0 ? "#047857" : "#b45309";
+
+      return `
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 9px 11px; font-size: 12.5px; color: #64748b; font-weight: 700;">#${idx + 1}</td>
+          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${escapeXml(entity)}</td>
+          <td style="padding: 9px 11px; font-size: 12px; color: #0369a1; font-weight: 700;">${zone}</td>
+          <td style="padding: 9px 11px; font-size: 12.5px; color: #334155;">CP ${cp}</td>
+          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${spsVal} <span style="color: ${deltaColor}; font-size: 11.5px;">(${spsDelta})</span></td>
+          <td style="padding: 9px 11px; font-size: 13px; color: #334155;">${jtiVal} <span style="color: #64748b; font-size: 11.5px;">(${jtiDelta})</span></td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  return `
+    <div style="margin: 24px 0; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
+      <div style="background: #091326; color: #ffffff; padding: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
+        DIPLOMAN POLICING INTEL: 37-JURISDICTION COMMAND & TELEMETRY LEDGER (${escapeXml(dateStr)} UTC)
+      </div>
+      <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <thead>
+          <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
+            <th style="padding: 10px 11px;">Rank</th>
+            <th style="padding: 10px 11px;">Jurisdiction</th>
+            <th style="padding: 10px 11px;">Zone</th>
+            <th style="padding: 10px 11px;">Commissioner of Police</th>
+            <th style="padding: 10px 11px;">SPS (Delta)</th>
+            <th style="padding: 10px 11px;">JTI (Delta)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+      <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
+        Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
+      </div>
+    </div>
+  `.trim();
+}
+
+function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
+  const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
+  const effectiveDataDate = normalizeUtcDate(
+    selection.effective_data_date || metrics.effective_data_date || dateStr,
+    dateStr
+  );
+  const isCarryover = effectiveDataDate !== dateStr;
+  const dataRefPhrase = isCarryover
+    ? `${dateStr} (Friday data baseline ${effectiveDataDate})`
+    : dateStr;
+
+  const jurisdictions = Array.isArray(metrics.jurisdictions) ? metrics.jurisdictions : [];
+  const rankedSps = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b.SPS ?? b.sps ?? 0) - Number(a.SPS ?? a.sps ?? 0));
+  const rankedJti = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b.JTI ?? b.jti ?? 0) - Number(a.JTI ?? a.jti ?? 0));
+  const lowestJti = jurisdictions
+    .slice()
+    .sort((a, b) => Number(a.JTI ?? a.jti ?? 0) - Number(b.JTI ?? b.jti ?? 0));
+
+  const topCmd = rankedSps[0] || {
+    entity: metrics.top_primary_entity || "Lagos",
+    SPS: metrics.top_primary_score ?? 7.1,
+    SPS_delta: 0,
+    JTI: 3.5,
+    JTI_delta: 0
+  };
+  const secondCmd = rankedSps[1] || topCmd;
+  const topThreatCmd = rankedJti[0] || topCmd;
+  const lowestThreatCmd = lowestJti[0] || topCmd;
+
+  const zoneStats = computeZoneStats(jurisdictions, {
+    primaryKeys: ["SPS", "sps", "sps_score", "score", "primary_score"],
+    secondaryKeys: ["JTI", "jti", "jti_score", "secondary_score"]
+  });
+  const zonesBySps = [...zoneStats].sort((a, b) => b.pMean - a.pMean);
+  const leadZone = zonesBySps[0] || {
+    zone: "SW",
+    zoneLabel: "South-West",
+    pMean: Number(topCmd.SPS ?? 7.0),
+    sMean: Number(topCmd.JTI ?? 3.5),
+    leader: topCmd,
+    leaderScore: Number(topCmd.SPS ?? 7.0)
+  };
+  const secondZone = zonesBySps[1] || leadZone;
+
+  const daySeed = String(dateStr || "")
+    .split("")
+    .reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, Number(angleId) || 11);
+
+  const modeSelector = daySeed % 3;
+  const topCmdName = topCmd.entity || "Lagos";
+  const topCmdCp = resolveCommissionerName(topCmdName);
+  const topSpsFmt = formatNum(topCmd.SPS ?? topCmd.sps ?? 0, 2);
+  const topJtiFmt = formatNum(topCmd.JTI ?? topCmd.jti ?? 0, 2);
+  const threatCmdName = topThreatCmd.entity || "Borno";
+  const threatCmdCp = resolveCommissionerName(threatCmdName);
+  const threatJtiFmt = formatNum(topThreatCmd.JTI ?? topThreatCmd.jti ?? 0, 2);
+  const lowThreatName = lowestThreatCmd.entity || "Osun";
+  const lowThreatJtiFmt = formatNum(lowestThreatCmd.JTI ?? lowestThreatCmd.jti ?? 0, 2);
+
+  let title;
+  let summary;
+  let leadNarrative;
+  let focusTag;
+  let badgeText;
+  let cardRows;
+
+  if (modeSelector === 0) {
+    focusTag = "Subdomain Ledger • 37-Command SPS & Commissioner Audit";
+    badgeText = "37-COMMAND TELEMETRY LEDGER";
+    title = `Policing Intel Ledger: ${topCmdName} (${topSpsFmt} SPS) & 37-Command Commissioner Telemetry`;
+    summary = `Full 37-jurisdiction Policing Intel ledger led by ${topCmdName} Command under CP ${topCmdCp} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
+    leadNarrative = `Updated on ${dataRefPhrase}, the <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> 37-jurisdiction ledger places ${topCmdName} Command—headed by Commissioner of Police ${topCmdCp}—at the top of the Security Performance Score table with ${topSpsFmt} SPS (${formatDelta(topCmd.SPS_delta ?? 0)}) and ${topJtiFmt} JTI, tracked live on the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>.`;
+    cardRows = rankedSps.slice(0, 5).map((r) => ({
+      label: `${r.entity} (${resolveZone(r)})`,
+      sps: Number(r.SPS ?? r.sps ?? 0),
+      jti: Number(r.JTI ?? r.jti ?? 0),
+      delta: Number(r.SPS_delta ?? r.sps_delta ?? 0)
+    }));
+  } else if (modeSelector === 1) {
+    focusTag = "Subdomain Macro • Geopolitical Zone SPS vs. JTI Matrix";
+    badgeText = `${leadZone.zone} & ${secondZone.zone} MACRO MATRIX`;
+    title = `Policing Macro Intel: ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) Leads 6-Zone Command Telemetry`;
+    summary = `Six-zone Policing Macro Intel matrix ranks ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) ahead of ${secondZone.zoneLabel} (${secondZone.pMean.toFixed(2)} SPS) on ${dataRefPhrase}.`;
+    leadNarrative = `Aggregating command-level Security Performance and threat exposure across all six geopolitical zones on ${dataRefPhrase}, <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} SPS mean (anchored by ${leadZone.leader ? leadZone.leader.entity : topCmdName} at ${formatNum(leadZone.leaderScore, 2)} SPS), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} SPS.`;
+    cardRows = zonesBySps.slice(0, 5).map((z) => ({
+      label: `${z.zoneLabel} (${z.zone})`,
+      sps: z.pMean,
+      jti: z.sMean,
+      delta: Number(z.leader ? z.leader.SPS_delta ?? 0 : 0)
+    }));
+  } else {
+    focusTag = "Subdomain Watch • Threat Index & Containment Spread";
+    badgeText = "THREAT & CONTAINMENT WATCH";
+    title = `Policing Activities Tracker: ${threatCmdName} (${threatJtiFmt} JTI) vs. ${lowThreatName} (${lowThreatJtiFmt} JTI) Watch`;
+    summary = `Command threat watch tracks ${threatCmdName} (${threatJtiFmt} JTI) against containment benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
+    leadNarrative = `Auditing threat pressure alongside operational enforcement on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> records ${threatCmdName} Command (CP ${threatCmdCp}) at ${threatJtiFmt} on the Jurisdiction Threat Index, contrasting with federation-low threat pressure in ${lowThreatName} (${lowThreatJtiFmt} JTI) while ${topCmdName} leads enforcement at ${topSpsFmt} SPS.`;
+    cardRows = rankedJti.slice(0, 5).map((r) => ({
+      label: `${r.entity} (${resolveZone(r)})`,
+      sps: Number(r.SPS ?? r.sps ?? 0),
+      jti: Number(r.JTI ?? r.jti ?? 0),
+      delta: Number(r.SPS_delta ?? r.sps_delta ?? 0)
+    }));
+  }
+
+  const regionalSentence = buildRegionalMeanBullet(jurisdictions, {
+    primaryKeys: ["SPS", "sps", "sps_score", "score", "primary_score"],
+    secondaryKeys: ["JTI", "jti", "jti_score", "secondary_score"],
+    primaryUnit: "SPS",
+    secondaryUnit: "JTI",
+    entityLabel: "state and FCT commands"
+  });
+
+  const subP1 =
+    `Across the <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> grid on ${dataRefPhrase}, ` +
+    `${regionalSentence} Second-placed ${secondCmd.entity} Command (CP ${resolveCommissionerName(secondCmd.entity)}) holds ${formatNum(secondCmd.SPS ?? secondCmd.sps ?? 0, 2)} SPS, keeping pressure on national pace-setter ${topCmdName} (${topSpsFmt} SPS).`;
+
+  const top3WatchText = rankedJti.slice(0, 3).length
+    ? formatList(
+        rankedJti.slice(0, 3),
+        (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity)}, ${formatNum(r.JTI ?? r.jti ?? 0, 2)} JTI)`
+      )
+    : `${threatCmdName} (${threatJtiFmt} JTI)`;
+
+  const subP2 =
+    `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top Jurisdiction Threat Index readings are logged in ${top3WatchText}. ` +
+    `Every state and FCT command is recalibrated daily against operational incident logs and deployment telemetry before updating the 37-jurisdiction sheet below.`;
+
+  let imageSrc = "";
+  try {
+    const relCardPath = path.posix.join("assets", "cards", `pol-sub-${dateStr}.png`);
+    const absCardPath = path.join(repoRoot || ".", "assets", "cards", `pol-sub-${dateStr}.png`);
+    const pngBuffer = generatePolicingTelemetryCardPng({
+      dateStr,
+      badgeText,
+      focusTag,
+      headline: title,
+      rows: cardRows
+    });
+    if (pngBuffer) {
+      fs.mkdirSync(path.dirname(absCardPath), { recursive: true });
+      fs.writeFileSync(absCardPath, pngBuffer);
+      imageSrc = `${POLICING_REPO_RAW_BASE}/${relCardPath}`;
+    }
+  } catch (err) {
+    console.warn(`Warning: Could not write Policing subdomain PNG card: ${err.message}`);
+  }
+
+  const tableHtml = buildPolicingSubdomainTableHtml(jurisdictions, effectiveDataDate);
+
+  return {
+    state: topCmdName,
+    commissioner: topCmdCp,
+    effectiveDataDate,
+    title,
+    summary,
+    leadNarrative,
+    storyBody: [subP1, subP2],
+    tableHtml,
+    labels: [
+      "Policing Intel",
+      "Diploman Policing Intel",
+      leadZone.zoneLabel,
+      topCmdName,
+      "37-Jurisdiction Telemetry"
+    ],
+    featuredImage: {
+      src: imageSrc,
+      alt: `Diploman Policing Intel 37-Jurisdiction Telemetry — ${dateStr}`,
+      target_url: POLICING_SUBDOMAIN_URL
+    }
+  };
 }
 
 function buildPolicingDraft(selection, metrics, dateStr) {
@@ -618,13 +1062,15 @@ function buildPolicingDraft(selection, metrics, dateStr) {
       `illustrating the spread between frontrunners and trailing commands as of ${dataRefPhrase}.`
     : `Rankings across all 37 jurisdictions remain updated for ${dataRefPhrase}.`;
 
-  const p4 = buildRegionalMeanBullet(jurisdictions, {
-    primaryKeys: [primaryKey, "sps", "sps_score", "score", "primary_score"],
-    secondaryKeys: [secondaryKey, "jti", "jti_score", "secondary_score"],
-    primaryUnit: primaryKey,
-    secondaryUnit: secondaryKey,
-    entityLabel: "commands"
-  });
+  const p4 =
+    buildRegionalMeanBullet(jurisdictions, {
+      primaryKeys: [primaryKey, "sps", "sps_score", "score", "primary_score"],
+      secondaryKeys: [secondaryKey, "jti", "jti_score", "secondary_score"],
+      primaryUnit: primaryKey,
+      secondaryUnit: secondaryKey,
+      entityLabel: "commands"
+    }) +
+    ` Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a>.`;
 
   return {
     state: featuredState,
@@ -645,12 +1091,12 @@ function buildPolicingDraft(selection, metrics, dateStr) {
     featuredImage: {
       src: "",
       alt: `${featuredState} ${verticalTag} Telemetry`,
-      target_url: DIPLOMAN_TIMES_URL
+      target_url: POLICING_SUBDOMAIN_URL
     }
   };
 }
 
-function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPath, queuePath }) {
+function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPath, queuePath, subdomainQueuePath }) {
   const activeVertical = vertical || "policingintel";
   const selection = loadJson(selectionPath, null);
   if (!selection) {
@@ -658,15 +1104,25 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   }
   const metrics = loadJson(metricsPath, {});
   const existingQueue = loadJson(queuePath, { newsReports: [] });
+  const resolvedQueueDir = path.dirname(path.resolve(queuePath));
+  const resolvedSubdomainQueuePath =
+    subdomainQueuePath || path.join(resolvedQueueDir, "subdomain-queue.json");
+  const existingSubdomainQueue = loadJson(resolvedSubdomainQueuePath, { newsReports: [] });
+
+  const repoRoot = /^[a-z]{3}\d{4}$/i.test(path.basename(resolvedQueueDir))
+    ? path.dirname(resolvedQueueDir)
+    : resolvedQueueDir;
 
   const nowIso = new Date().toISOString();
   const todayUtc = nowIso.slice(0, 10);
 
   const sched = getVerticalSchedule(activeVertical);
   const prefix = sched.prefix;
+  const subPrefix = sched.subdomainPrefix;
   const runDate = normalizeUtcDate(selection.run_date_utc || metrics.run_date_utc, todayUtc);
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
   const dailySlotId = `${prefix}-${runDate}`;
+  const subDailySlotId = `${subPrefix}-${runDate}`;
 
   const rawList = Array.isArray(existingQueue)
     ? existingQueue
@@ -676,8 +1132,100 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     ? existingQueue.items
     : [];
 
-  const existingList = promoteDueScheduledItems(rawList, nowIso);
+  const existingList = promoteDueScheduledItems(rawList, nowIso, false);
 
+  const writeQueue = (reports) => {
+    if (existingQueue && typeof existingQueue === "object" && !Array.isArray(existingQueue)) {
+      saveJson(queuePath, { ...existingQueue, newsReports: reports });
+    } else {
+      saveJson(queuePath, { newsReports: reports });
+    }
+  };
+
+  // --- 1. Queue Subdomain Dispatch (policingintel.diplomantimes.com) ---
+  const rawSubList = Array.isArray(existingSubdomainQueue)
+    ? existingSubdomainQueue
+    : Array.isArray(existingSubdomainQueue.newsReports)
+    ? existingSubdomainQueue.newsReports
+    : Array.isArray(existingSubdomainQueue.items)
+    ? existingSubdomainQueue.items
+    : [];
+
+  const existingSubList = promoteDueScheduledItems(rawSubList, nowIso, true);
+  const subAlreadyPublished = existingSubList.find(
+    (item) =>
+      item &&
+      String(item.vertical || "").toLowerCase() === activeVertical &&
+      item.published === true &&
+      (item.id === subDailySlotId ||
+        String(item.id || "").startsWith(`${subDailySlotId}-`) ||
+        item.run_date_utc === runDate ||
+        item.published_utc_date === runDate)
+  );
+
+  const writeSubdomainQueue = (reports) => {
+    if (existingSubdomainQueue && typeof existingSubdomainQueue === "object" && !Array.isArray(existingSubdomainQueue)) {
+      saveJson(resolvedSubdomainQueuePath, { ...existingSubdomainQueue, newsReports: reports });
+    } else {
+      saveJson(resolvedSubdomainQueuePath, { newsReports: reports });
+    }
+  };
+
+  let subdomainEntry = null;
+  if (subAlreadyPublished) {
+    writeSubdomainQueue(existingSubList);
+  } else {
+    const subDraft = buildPolicingSubdomainDispatch({ ...selection, run_date_utc: runDate }, metrics, runDate, repoRoot);
+    const subScheduleMeta = resolveScheduleFields(runDate, activeVertical, nowIso, true);
+    const subSocialExcerpt = buildSocialExcerpt({
+      vertical: activeVertical,
+      title: subDraft.title,
+      summary: subDraft.summary,
+      url: POLICING_SUBDOMAIN_URL
+    });
+
+    subdomainEntry = {
+      type: "subdomain_dispatch",
+      id: subDailySlotId,
+      run_date_utc: subScheduleMeta.run_date_utc,
+      effective_data_date: subDraft.effectiveDataDate,
+      status: subScheduleMeta.status,
+      published: false,
+      publish_after_utc: subScheduleMeta.publish_after_utc,
+      publish_window_utc: subScheduleMeta.publish_window_utc,
+      publish_window_wat: subScheduleMeta.publish_window_wat,
+      prepared_at_utc: subScheduleMeta.prepared_at_utc,
+      queued_at_utc: subScheduleMeta.queued_at_utc,
+      target_url: POLICING_SUBDOMAIN_URL,
+      vertical: activeVertical,
+      state: subDraft.state,
+      commissioner: subDraft.commissioner,
+      source_domain: POLICING_SUBDOMAIN_URL,
+      angle_id: angleId,
+      title: subDraft.title,
+      summary: subDraft.summary,
+      social_excerpt: subSocialExcerpt,
+      labels: subDraft.labels,
+      featured_image: subDraft.featuredImage,
+      lead_narrative: subDraft.leadNarrative,
+      story_body: subDraft.storyBody,
+      table_html: subDraft.tableHtml
+    };
+
+    const filteredSubList = existingSubList.filter((item) => {
+      if (!item) return false;
+      const sameVertical = String(item.vertical || "").toLowerCase() === activeVertical;
+      const sameDate =
+        item.id === subDailySlotId ||
+        String(item.id || "").startsWith(`${subDailySlotId}-`) ||
+        item.run_date_utc === runDate;
+      return !(sameVertical && sameDate && !item.published);
+    });
+
+    writeSubdomainQueue([subdomainEntry, ...filteredSubList]);
+  }
+
+  // --- 2. Queue Main Hub Brief (www.diplomantimes.com) ---
   const alreadyPublishedForDate = existingList.find(
     (item) =>
       item &&
@@ -689,21 +1237,14 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
         item.published_utc_date === runDate)
   );
 
-  const writeQueue = (reports) => {
-    if (existingQueue && typeof existingQueue === "object" && !Array.isArray(existingQueue)) {
-      saveJson(queuePath, { ...existingQueue, newsReports: reports });
-    } else {
-      saveJson(queuePath, { newsReports: reports });
-    }
-  };
-
   if (alreadyPublishedForDate) {
     writeQueue(existingList);
     return {
       status: "SKIPPED_ALREADY_PUBLISHED_FOR_DATE",
       run_date_utc: runDate,
       vertical: activeVertical,
-      existing_id: alreadyPublishedForDate.id
+      existing_id: alreadyPublishedForDate.id,
+      subdomain_status: subAlreadyPublished ? "SKIPPED_ALREADY_PUBLISHED" : "QUEUED"
     };
   }
 
@@ -715,7 +1256,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     url: DIPLOMAN_TIMES_URL
   });
 
-  const scheduleMeta = resolveScheduleFields(runDate, activeVertical, nowIso);
+  const scheduleMeta = resolveScheduleFields(runDate, activeVertical, nowIso, false);
 
   const entry = {
     type: "scored_brief",
@@ -768,7 +1309,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   return {
     status: scheduleMeta.status === "queued" ? "QUEUED" : "SCHEDULED_FOR_RUN_DATE",
     target_url: DIPLOMAN_TIMES_URL,
-    entry
+    entry,
+    subdomain_entry: subdomainEntry
   };
 }
 
@@ -784,8 +1326,9 @@ if (require.main === module) {
     const selectionPath = getArg("--selection", path.join("state", vertical, "latest_selection.json"));
     const metricsPath = getArg("--metrics", path.join("state", vertical, "daily_metrics_summary.json"));
     const queuePath = getArg("--queue", "news-queue.json");
+    const subdomainQueuePath = getArg("--subdomain-queue", "");
 
-    const result = queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath });
+    const result = queueScoredBrief({ vertical, selectionPath, metricsPath, queuePath, subdomainQueuePath });
     console.log(JSON.stringify(result, null, 2));
   } catch (err) {
     console.error(JSON.stringify({ status: "ERROR", message: err.message }, null, 2));
