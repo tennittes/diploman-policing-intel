@@ -1,28 +1,28 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-10",
-  "effective_data_date": "2026-12-10",
-  "friday_anchor_date": "2026-12-10",
-  "cadence_mode": "weekday_active",
+  "run_date_utc": "2026-12-11",
+  "effective_data_date": "2026-12-11",
+  "friday_anchor_date": "2026-12-11",
+  "cadence_mode": "friday_rollover_anchor",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
-  "is_friday_rollover": false,
+  "is_friday_rollover": true,
   "weekend_carryover_from_friday": false,
   "is_weekend": false,
-  "selected_angle_id": "08",
-  "angle_name": "enforcement_to_justice_throughput_gap",
-  "family": "paired_metric_tension",
-  "role": "standard",
-  "opening_class": "process_first",
-  "headline_skeleton": "Tactical Arrests Lift [Command] SPS to [Score] While Judicial Throughput Lags on JTI",
-  "lede_rule": "Sentence 1 details the operational or executive output count; Sentence 2 contrasts the follow-through or secondary index standing.",
+  "selected_angle_id": "23",
+  "angle_name": "friday_weekly_rollover_anchor",
+  "family": "temporal_rollover_trajectory",
+  "role": "friday_anchor",
+  "opening_class": "rollover_first",
+  "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
+  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Bauchi",
-    "top_sps": 6.5,
-    "max_positive_delta": 1.2,
-    "max_negative_delta": -2.4,
+    "top_sps": 6.7,
+    "max_positive_delta": 2.6,
+    "max_negative_delta": -1.2,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
@@ -39,10 +39,11 @@
     "29",
     "15",
     "17",
-    "24"
+    "24",
+    "08"
   ],
   "excluded_recent_families": [
-    "operational_event_triggers",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "paired_metric_tension"
   ]
 }
