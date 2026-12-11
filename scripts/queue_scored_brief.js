@@ -29,6 +29,134 @@ const VERTICAL_SCHEDULE_CONFIG = {
   }
 };
 
+const ZONE_BY_STATE = {
+  "abia": "SE", "adamawa": "NE", "akwa ibom": "SS", "anambra": "SE",
+  "bauchi": "NE", "bayelsa": "SS", "benue": "NC", "borno": "NE",
+  "cross river": "SS", "delta": "SS", "ebonyi": "SE", "edo": "SS",
+  "ekiti": "SW", "enugu": "SE", "fct": "NC", "abuja": "NC", "gombe": "NE",
+  "imo": "SE", "jigawa": "NW", "kaduna": "NW", "kano": "NW",
+  "katsina": "NW", "kebbi": "NW", "kogi": "NC", "kwara": "NC",
+  "lagos": "SW", "nasarawa": "NC", "niger": "NC", "ogun": "SW",
+  "ondo": "SW", "osun": "SW", "oyo": "SW", "plateau": "NC",
+  "rivers": "SS", "sokoto": "NW", "taraba": "NE", "yobe": "NE",
+  "zamfara": "NW"
+};
+
+const COMMISSIONERS_BY_COMMAND = {
+  "abia": "Afolabi Wilfred Olutokunbo",
+  "adamawa": "Dankombo Morris",
+  "akwa ibom": "Baba Mohammed Azare",
+  "anambra": "Nnanna Oji Ama",
+  "bauchi": "Sani-Omolori Aliyu",
+  "bayelsa": "Saka Adewale Ajao",
+  "benue": "Cletus C.N. Nwadiogbu",
+  "borno": "Naziru Abdulmajid",
+  "cross river": "Ajo Geoffrey Ordue",
+  "delta": "Samuel Erale Etaifo",
+  "ebonyi": "Hope Urunwa Okafor",
+  "edo": "Patrick Daaor",
+  "ekiti": "Joseph Eribo",
+  "enugu": "Fidelis Ndubuisi Ogarabe",
+  "fct": "Miller Dantawaye",
+  "gombe": "Umar Ahmed Chuso",
+  "imo": "Audu Garba Bosso",
+  "jigawa": "Tijani Murtala",
+  "kaduna": "Rabiu Muhammad",
+  "kano": "Ibrahim Adamu Bakori",
+  "katsina": "Bello Shehu",
+  "kebbi": "Umar Mohammed Hadejia",
+  "kogi": "Naziru Bello Kankarofi",
+  "kwara": "Ojo Adekimi",
+  "lagos": "Tijani Olatunji Fatai",
+  "nasarawa": "Shettima Jauro Mohammed",
+  "niger": "Salisu Bello Fago",
+  "ogun": "Lanre Ogunlowo",
+  "ondo": "Johnson Ayo Babalola",
+  "osun": "Ibrahim Zungura",
+  "oyo": "Olugbenga Ayodeji Abimbola",
+  "plateau": "Ayodeji Faniyan",
+  "rivers": "Olugbenga A. Adepoju",
+  "sokoto": "Ahmed Musa",
+  "taraba": "Bretet Emmanuel Simon",
+  "yobe": "Usman Jibrin",
+  "zamfara": "Ahmad Muhammad Bello"
+};
+
+function resolveZone(row) {
+  const rawZone = String(row.zone || row.geopolitical_zone || row.region || "").trim().toUpperCase();
+  if (["SW", "SS", "SE", "NC", "NE", "NW"].includes(rawZone)) return rawZone;
+  const st = String(row.entity || row.state || row.command || row.jurisdiction || "").trim().toLowerCase();
+  return ZONE_BY_STATE[st] || "OTHER";
+}
+
+function resolveCommissionerName(commandState) {
+  const key = String(commandState || "")
+    .toLowerCase()
+    .replace(/\b(state|command|police|force|of|the)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return COMMISSIONERS_BY_COMMAND[key] || `${commandState} Command`;
+}
+
+function buildRegionalMeanBullet(records, opts) {
+  const buckets = {
+    SW: { primary: [], secondary: [] },
+    SS: { primary: [], secondary: [] },
+    SE: { primary: [], secondary: [] },
+    NC: { primary: [], secondary: [] },
+    NE: { primary: [], secondary: [] },
+    NW: { primary: [], secondary: [] }
+  };
+
+  for (const row of records || []) {
+    const z = resolveZone(row);
+    if (!buckets[z]) continue;
+
+    const pVal = opts.primaryKeys
+      .map((k) => Number(row[k]))
+      .find((v) => Number.isFinite(v));
+    const sVal = opts.secondaryKeys
+      .map((k) => Number(row[k]))
+      .find((v) => Number.isFinite(v));
+
+    if (Number.isFinite(pVal)) buckets[z].primary.push(pVal);
+    if (Number.isFinite(sVal)) buckets[z].secondary.push(sVal);
+  }
+
+  const zoneStats = Object.entries(buckets)
+    .map(([zone, vals]) => {
+      const pMean = vals.primary.length
+        ? vals.primary.reduce((a, b) => a + b, 0) / vals.primary.length
+        : 0;
+      const sMean = vals.secondary.length
+        ? vals.secondary.reduce((a, b) => a + b, 0) / vals.secondary.length
+        : 0;
+      return {
+        zone,
+        count: vals.primary.length || vals.secondary.length,
+        pMean: Number(pMean.toFixed(2)),
+        sMean: Number(sMean.toFixed(2))
+      };
+    })
+    .filter((z) => z.count > 0);
+
+  if (!zoneStats.length) {
+    return `Subnational comparisons span all 37 ${opts.entityLabel} nationwide.`;
+  }
+
+  const byPrimary = [...zoneStats].sort((a, b) => b.pMean - a.pMean);
+  const bySecondary = [...zoneStats].sort((a, b) => b.sMean - a.sMean);
+
+  const rankedPrimaryStr = byPrimary
+    .map((z) => `${z.zone} (${z.pMean.toFixed(2)} ${opts.primaryUnit})`)
+    .join(", ");
+
+  const topSecondary = bySecondary[0];
+  const lowSecondary = bySecondary[bySecondary.length - 1];
+
+  return `Regional mean ${opts.primaryUnit} averages rank ${rankedPrimaryStr}, while mean ${opts.secondaryUnit} ranges from ${topSecondary.zone} (${topSecondary.sMean.toFixed(2)} ${opts.secondaryUnit}) to ${lowSecondary.zone} (${lowSecondary.sMean.toFixed(2)} ${opts.secondaryUnit}) across all 37 ${opts.entityLabel}.`;
+}
+
 const SOCIAL_EXCERPT_CTA = {
   governancescore: "Read the full 37-jurisdiction brief:",
   policingintel: "Read the full 37-jurisdiction brief:",
@@ -204,7 +332,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
 
   const zoneStats = {};
   for (const r of jurisdictions) {
-    const z = r.zone || "NC";
+    const z = resolveZone(r);
     if (!zoneStats[z]) zoneStats[z] = { zone: z, sum: 0, count: 0, leader: r };
     zoneStats[z].sum += Number(r[primaryKey] ?? 0);
     zoneStats[z].count += 1;
@@ -490,22 +618,17 @@ function buildPolicingDraft(selection, metrics, dateStr) {
       `illustrating the spread between frontrunners and trailing commands as of ${dataRefPhrase}.`
     : `Rankings across all 37 jurisdictions remain updated for ${dataRefPhrase}.`;
 
-  const activeZones = jurisdictions.reduce((acc, r) => {
-    const z = r.zone || "NC";
-    acc[z] = (acc[z] || 0) + 1;
-    return acc;
-  }, {});
-
-  const zoneSummary = Object.entries(activeZones)
-    .map(([z, count]) => `${z} (${count})`)
-    .join(", ");
-
-  const p4 = zoneSummary
-    ? `Regional distribution across geopolitical zones spans ${zoneSummary}, capturing broad subnational comparisons across all 37 commands.`
-    : `Subnational comparisons span all 37 jurisdictions nationwide.`;
+  const p4 = buildRegionalMeanBullet(jurisdictions, {
+    primaryKeys: [primaryKey, "sps", "sps_score", "score", "primary_score"],
+    secondaryKeys: [secondaryKey, "jti", "jti_score", "secondary_score"],
+    primaryUnit: primaryKey,
+    secondaryUnit: secondaryKey,
+    entityLabel: "commands"
+  });
 
   return {
     state: featuredState,
+    commissioner: resolveCommissionerName(featuredState),
     effectiveDataDate,
     weekendCarryoverFromFriday: isCarryover,
     title,
@@ -611,6 +734,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     target_url: DIPLOMAN_TIMES_URL,
     vertical: activeVertical,
     state: draft.state,
+    commissioner: draft.commissioner,
     source_domain: selection.domain || DIPLOMAN_TIMES_URL,
     angle_id: angleId,
     angle_name: selection.angle_name || "",
@@ -669,4 +793,12 @@ if (require.main === module) {
   }
 }
 
-module.exports = { queueScoredBrief, buildSocialExcerpt, resolveScheduleFields, promoteDueScheduledItems };
+module.exports = {
+  queueScoredBrief,
+  buildSocialExcerpt,
+  resolveScheduleFields,
+  promoteDueScheduledItems,
+  buildRegionalMeanBullet,
+  resolveCommissionerName,
+  COMMISSIONERS_BY_COMMAND
+};
