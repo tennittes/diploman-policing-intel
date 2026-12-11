@@ -148,7 +148,7 @@ jobs:
             ANGLES_FILE="config/angles-25-master.json"
           fi
           node scripts/select_angle.js \
-            --vertical "${{ steps.run_meta.outputs.vertical }}"
+            --vertical "${{ steps.run_meta.outputs.vertical }}" \
             --date "${{ steps.extract_meta.outputs.effective_date }}" \
             --angles "$ANGLES_FILE" \
             --metrics "state/${{ steps.run_meta.outputs.vertical }}/daily_metrics_summary.json" \
