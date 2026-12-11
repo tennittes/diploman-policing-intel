@@ -379,7 +379,7 @@ function promoteDueScheduledItems(items, nowIso = new Date().toISOString(), isSu
 }
 
 /* ===========================
-   SVG-FIRST -> @resvg/resvg-js 1200x600 PNG RENDERER (EMBEDDED ABOVE 37-COMMAND TABLE)
+   XML/HTML ESCAPER & 37-COMMAND SUBDOMAIN LEDGER TABLE
    =========================== */
 function escapeXml(str) {
   const amp = String.fromCharCode(38);
@@ -395,157 +395,13 @@ function escapeXml(str) {
     .split(apos).join(amp + "apos;");
 }
 
-function wrapSvgLines(text, maxCharsPerLine = 66, maxLines = 2) {
-  const words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
-  if (!words.length) return [""];
-  const lines = [];
-  let current = "";
-
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxCharsPerLine) {
-      current = candidate;
-    } else {
-      if (current) lines.push(current);
-      current = word;
-      if (lines.length === maxLines) break;
-    }
-  }
-  if (lines.length < maxLines && current) {
-    lines.push(current);
-  }
-  if (lines.length === maxLines) {
-    const usedWords = lines.join(" ").split(/\s+/).filter(Boolean).length;
-    if (usedWords < words.length) {
-      let last = lines[maxLines - 1];
-      while (last.length > 3 && last.length + 3 > maxCharsPerLine) {
-        last = last.slice(0, -1).trimEnd();
-      }
-      lines[maxLines - 1] = `${last}...`;
-    }
-  }
-  return lines;
-}
-
-function buildPolicingTelemetryCardSvg({ dateStr, badgeText, focusTag, headline, rows }) {
-  const safeRows = (Array.isArray(rows) ? rows : []).slice(0, 5);
-  const fontStack = "Inter, 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif";
-
-  const cleanBadge = String(badgeText || "37-JURISDICTION TELEMETRY").toUpperCase();
-  const badgeWidth = Math.min(540, Math.max(240, cleanBadge.length * 8.5 + 36));
-  const badgeCenterX = 338 + badgeWidth / 2;
-
-  const headlineLines = wrapSvgLines(headline, 66, 2);
-  const headlineFontSize = headlineLines.length > 1 ? 24 : 27;
-  const headlineYStart = headlineLines.length > 1 ? 114 : 122;
-  const headlineTspans = headlineLines
-    .map((line, idx) => `<tspan x="56" dy="${idx === 0 ? 0 : 30}">${escapeXml(line)}</tspan>`)
-    .join("");
-
-  const headerSvg = `
-    <defs>
-      <linearGradient id="polGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#091326"/>
-        <stop offset="100%" stop-color="#10203F"/>
-      </linearGradient>
-    </defs>
-    <rect x="0" y="0" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" rx="14" fill="url(#polGrad)"/>
-    <rect x="0" y="0" width="${CARD_WIDTH}" height="6" fill="#2563EB"/>
-
-    <rect x="56" y="24" width="268" height="30" rx="6" fill="#1D4ED8"/>
-    <text x="190" y="44" fill="#FFFFFF" font-family="${fontStack}" font-size="13" font-weight="700" letter-spacing="0.8" text-anchor="middle">DIPLOMAN POLICING INTEL</text>
-
-    <rect x="338" y="24" width="${badgeWidth}" height="30" rx="6" fill="#16224A" stroke="#3B82F6" stroke-width="1.2"/>
-    <text x="${badgeCenterX}" y="44" fill="#93C5FD" font-family="${fontStack}" font-size="12.5" font-weight="700" letter-spacing="0.5" text-anchor="middle">${escapeXml(cleanBadge)}</text>
-
-    <text x="1144" y="44" fill="#94A3B8" font-family="${fontStack}" font-size="13" font-weight="600" text-anchor="end">${escapeXml(dateStr)} UTC</text>
-
-    <text x="56" y="84" fill="#60A5FA" font-family="${fontStack}" font-size="13" font-weight="700" letter-spacing="1.1">${escapeXml(String(focusTag || "").toUpperCase())}</text>
-    <text x="56" y="${headlineYStart}" fill="#FFFFFF" font-family="${fontStack}" font-size="${headlineFontSize}" font-weight="700">${headlineTspans}</text>
-  `;
-
-  const footerSvg = `
-    <line x1="56" y1="548" x2="1144" y2="548" stroke="#1E293B" stroke-width="1.5"/>
-    <text x="56" y="573" fill="#64748B" font-family="${fontStack}" font-size="12" font-weight="600" letter-spacing="0.6">NATIONAL COMMAND TELEMETRY  •  POLICINGINTEL.DIPLOMANTIMES.COM</text>
-    <text x="1144" y="573" fill="#64748B" font-family="${fontStack}" font-size="12" font-weight="600" text-anchor="end">SPS = Security Performance Score  |  JTI = Jurisdiction Threat Index</text>
-  `;
-
-  const barMaxWidth = 490;
-  const startY = headlineLines.length > 1 ? 186 : 176;
-  const rowPitch = headlineLines.length > 1 ? 70 : 72;
-
-  const legendSvg = `
-    <rect x="56" y="${startY - 26}" width="14" height="14" rx="3" fill="#2563EB"/>
-    <text x="78" y="${startY - 14}" fill="#CBD5E1" font-family="${fontStack}" font-size="13" font-weight="600">SPS (Security Performance, 0–10)</text>
-    <rect x="315" y="${startY - 26}" width="14" height="14" rx="3" fill="#F59E0B"/>
-    <text x="337" y="${startY - 14}" fill="#CBD5E1" font-family="${fontStack}" font-size="13" font-weight="600">JTI (Jurisdiction Threat, 0–10)</text>
-  `;
-
-  const rowsSvg = safeRows
-    .map((r, i) => {
-      const y = startY + i * rowPitch;
-      const sps = Number(r.sps ?? 0);
-      const jti = Number(r.jti ?? 0);
-      const deltaStr = formatDelta(r.delta ?? 0);
-      const spsW = Math.max(12, Math.round((Math.min(10, Math.max(0, sps)) / 10) * barMaxWidth));
-      const jtiW = Math.max(12, Math.round((Math.min(10, Math.max(0, jti)) / 10) * barMaxWidth));
-      const deltaBorder = Number(r.delta ?? 0) >= 0 ? "#10B981" : "#F59E0B";
-
-      return `
-        <rect x="56" y="${y}" width="1088" height="60" rx="8" fill="#162038" stroke="#263554" stroke-width="1.2"/>
-        <text x="80" y="${y + 36}" fill="#60A5FA" font-family="${fontStack}" font-size="14" font-weight="700">#${i + 1}</text>
-        <text x="118" y="${y + 37}" fill="#F8FAFC" font-family="${fontStack}" font-size="18" font-weight="700">${escapeXml(r.label)}</text>
-
-        <rect x="355" y="${y + 12}" width="${spsW}" height="14" rx="4" fill="#2563EB"/>
-        <text x="${365 + spsW}" y="${y + 24}" fill="#93C5FD" font-family="${fontStack}" font-size="13" font-weight="700">${formatNum(sps, 2)} SPS</text>
-
-        <rect x="355" y="${y + 34}" width="${jtiW}" height="14" rx="4" fill="#F59E0B"/>
-        <text x="${365 + jtiW}" y="${y + 46}" fill="#FCD34D" font-family="${fontStack}" font-size="13" font-weight="700">${formatNum(jti, 2)} JTI</text>
-
-        <rect x="1020" y="${y + 13}" width="106" height="34" rx="6" fill="#0B132B" stroke="${deltaBorder}" stroke-width="1.4"/>
-        <text x="1073" y="${y + 35}" fill="#F8FAFC" font-family="${fontStack}" font-size="14" font-weight="700" text-anchor="middle">${escapeXml(deltaStr)} SPS</text>
-      `;
-    })
-    .join("");
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}">
-  ${headerSvg}
-  ${legendSvg}
-  ${rowsSvg}
-  ${footerSvg}
-</svg>`;
-}
-
-function generatePolicingTelemetryCardPng(params) {
-  if (!Resvg) return null;
-  const svg = buildPolicingTelemetryCardSvg(params);
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: "width", value: CARD_WIDTH },
-    font: { loadSystemFonts: true }
-  });
-  return resvg.render().asPng();
-}
-
-function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {}, telemetryChartUrl = "") {
+function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {}) {
   const list = Array.isArray(jurisdictions) ? jurisdictions : [];
   if (!list.length) return "";
 
   const ranked = list
     .slice()
     .sort((a, b) => Number(b.SPS ?? b.sps ?? 0) - Number(a.SPS ?? a.sps ?? 0));
-
-  const chartBlockHtml = telemetryChartUrl
-    ? `
-    <figure style="margin: 22px 0 20px; border: 1px solid #1e293b; border-radius: 10px; overflow: hidden; background: #091326;">
-      <img src="${escapeXml(telemetryChartUrl)}" alt="Diploman Policing Intel 37-Jurisdiction Telemetry Chart (${escapeXml(dateStr)} UTC)" style="display: block; width: 100%; height: auto;" />
-      <figcaption style="padding: 9px 14px; background: #0f172a; color: #cbd5e1; font-size: 12px; font-weight: 600;">
-        Command Telemetry Graphic (${escapeXml(dateStr)} UTC): Comparative SPS (Security Performance Score) vs. JTI (Jurisdiction Threat Index)
-      </figcaption>
-    </figure>
-    `.trim()
-    : "";
-
   const rowsHtml = ranked
     .map((row, idx) => {
       const entity = String(row.entity || row.state || "—").trim();
@@ -596,7 +452,7 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
     </div>
   `.trim();
 
-  return [chartBlockHtml, tableBlockHtml].filter(Boolean).join("\n\n");
+  return tableBlockHtml;
 }
 
 function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot, registryMap = {}) {
