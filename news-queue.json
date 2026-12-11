@@ -12,8 +12,8 @@
       "publish_after_utc": "2026-12-11T12:00:00.000Z",
       "publish_window_utc": "11:00-13:00 UTC",
       "publish_window_wat": "12:00-14:00 WAT",
-      "prepared_at_utc": "2026-12-11T09:09:52.632Z",
-      "queued_at_utc": "2026-12-11T09:09:52.632Z",
+      "prepared_at_utc": "2026-12-11T09:17:59.036Z",
+      "queued_at_utc": "2026-12-11T09:17:59.036Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "policingintel",
       "state": "Bauchi",
@@ -27,15 +27,15 @@
       "policing_context": {
         "jurisdiction_count": 37,
         "top_command": "Bauchi",
-        "top_sps": 6.5,
-        "max_positive_delta": 1.2,
-        "max_negative_delta": -2.4,
+        "top_sps": 6.7,
+        "max_positive_delta": 2.6,
+        "max_negative_delta": -1.2,
         "flat_top_watch_count": 3,
         "threat_watch_count": 3
       },
-      "title": "Weekly Policing Rollover: Bauchi Tops 7-Day Enforcement at 6.5 SPS",
-      "summary": "Friday weekly rollover confirms Bauchi at 6.5 SPS across the 37 jurisdictions.",
-      "social_excerpt": "Weekly Policing Rollover: Bauchi Tops 7-Day Enforcement at 6.5 SPS\n\nFriday weekly rollover confirms Bauchi at 6.5 SPS across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "title": "Weekly Policing Rollover: Bauchi Tops 7-Day Enforcement at 6.7 SPS",
+      "summary": "Friday weekly rollover confirms Bauchi at 6.7 SPS across the 37 jurisdictions.",
+      "social_excerpt": "Weekly Policing Rollover: Bauchi Tops 7-Day Enforcement at 6.7 SPS\n\nFriday weekly rollover confirms Bauchi at 6.7 SPS across the 37 jurisdictions.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -48,12 +48,12 @@
         "alt": "Bauchi Policing Intel Telemetry",
         "target_url": "https://www.diplomantimes.com"
       },
-      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-11, Bauchi finishes atop the 37-jurisdiction Security Performance Score standings at 6.5 SPS, while Borno registers 5.5 JTI.",
+      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-11, Bauchi finishes atop the 37-jurisdiction Security Performance Score standings at 6.7 SPS, while Borno registers 5.5 JTI.",
       "story_body": [
-        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-11 stand at 1. Bauchi (6.5 SPS, 0), 2. Akwa Ibom (6.0 SPS, +0.8), and 3. Kogi (5.2 SPS, +1.2). Bauchi holds a 0.5-point margin over Akwa Ibom in the primary ranking.",
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-11 stand at 1. Bauchi (6.7 SPS, +0.2), 2. Kano (6.7 SPS, +2.5), and 3. Lagos (6.6 SPS, +2.6). Bauchi holds a 0.0-point margin over Kano in the primary ranking.",
         "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS totals.",
-        "Lower-ranked jurisdictions on the SPS board include Yobe (4.0 SPS, -0.2), Taraba (4.0 SPS, 0), and Rivers (4.0 SPS, -0.3), illustrating the spread between frontrunners and trailing commands as of 2026-12-11.",
-        "Regional distribution across geopolitical zones spans NE (6), SS (6), NC (7), SW (6), SE (5), NW (7), capturing broad subnational comparisons across all 37 commands."
+        "Lower-ranked jurisdictions on the SPS board include Taraba (4.0 SPS, 0), Sokoto (4.0 SPS, -0.3), and Rivers (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-11.",
+        "Regional distribution across geopolitical zones spans NE (6), NW (7), SW (6), SS (6), SE (5), NC (7), capturing broad subnational comparisons across all 37 commands."
       ]
     },
     {

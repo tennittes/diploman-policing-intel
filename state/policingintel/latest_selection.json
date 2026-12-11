@@ -20,9 +20,9 @@
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Bauchi",
-    "top_sps": 6.5,
-    "max_positive_delta": 1.2,
-    "max_negative_delta": -2.4,
+    "top_sps": 6.7,
+    "max_positive_delta": 2.6,
+    "max_negative_delta": -1.2,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
