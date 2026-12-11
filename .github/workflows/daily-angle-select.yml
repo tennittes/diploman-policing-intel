@@ -170,26 +170,68 @@ jobs:
         run: |
           VERTICAL="${{ steps.run_meta.outputs.vertical }}"
           RUN_DATE="${{ steps.extract_meta.outputs.effective_date }}"
+          MASTER_FILE="${{ steps.run_meta.outputs.master_file }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          for f in \
-            "state/${VERTICAL}/daily_metrics_summary.json" \
-            "state/${VERTICAL}/angle_history.json" \
-            "state/${VERTICAL}/latest_selection.json" \
-            "news-queue.json" \
-            "subdomain-queue.json"; do
-            if [ -f "$f" ]; then
-              git add "$f"
+          stage_outputs() {
+            for f in \
+              "state/${VERTICAL}/daily_metrics_summary.json" \
+              "state/${VERTICAL}/angle_history.json" \
+              "state/${VERTICAL}/latest_selection.json" \
+              "news-queue.json" \
+              "subdomain-queue.json"; do
+              if [ -f "$f" ]; then
+                git add "$f"
+              fi
+            done
+            if [ -d "assets/cards" ]; then
+              git add "assets/cards"
             fi
-          done
+          }
 
-          if [ -d "assets/cards" ]; then
-            git add "assets/cards"
-          fi
+          stage_outputs
 
           if ! git diff --staged --quiet; then
             git commit -m "chore(${VERTICAL}): extract, select angle & queue Diploman Times + Subdomain brief for ${RUN_DATE}"
-            git pull --rebase --autostash
-            git push
+
+            if ! git pull --rebase --autostash origin main; then
+              echo "Rebase conflict detected; resetting cleanly onto origin/main and regenerating outputs..."
+              git rebase --abort || true
+              git fetch origin main
+              git reset --hard origin/main
+
+              ANGLES_FILE="config/angles-31-master.json"
+              if [ ! -f "$ANGLES_FILE" ]; then
+                ANGLES_FILE="config/angles-25-master.json"
+              fi
+
+              node scripts/extract_summary_from_master.js \
+                --vertical "$VERTICAL" \
+                --date "$RUN_DATE" \
+                --master "$MASTER_FILE" \
+                --out "state/${VERTICAL}/daily_metrics_summary.json"
+
+              node scripts/select_angle.js \
+                --vertical "$VERTICAL" \
+                --date "$RUN_DATE" \
+                --angles "$ANGLES_FILE" \
+                --metrics "state/${VERTICAL}/daily_metrics_summary.json" \
+                --history "state/${VERTICAL}/angle_history.json" \
+                --out "state/${VERTICAL}/latest_selection.json"
+
+              node scripts/queue_scored_brief.js \
+                --vertical "$VERTICAL" \
+                --selection "state/${VERTICAL}/latest_selection.json" \
+                --metrics "state/${VERTICAL}/daily_metrics_summary.json" \
+                --queue "news-queue.json" \
+                --subdomain-queue "subdomain-queue.json"
+
+              stage_outputs
+              if ! git diff --staged --quiet; then
+                git commit -m "chore(${VERTICAL}): extract, select angle & queue Diploman Times + Subdomain brief for ${RUN_DATE}"
+              fi
+            fi
+
+            git push origin main
           fi
