@@ -59,8 +59,8 @@ const ZONE_BY_STATE = {
   "abia": "SE", "adamawa": "NE", "akwa ibom": "SS", "anambra": "SE",
   "bauchi": "NE", "bayelsa": "SS", "benue": "NC", "borno": "NE",
   "cross river": "SS", "delta": "SS", "ebonyi": "SE", "edo": "SS",
-  "ekiti": "SW", "enugu": "SE", "fct": "NC", "abuja": "NC", "gombe": "NE",
-  "imo": "SE", "jigawa": "NW", "kaduna": "NW", "kano": "NW",
+  "ekiti": "SW", "enugu": "SE", "fct": "NC", "fct abuja": "NC", "abuja": "NC",
+  "gombe": "NE", "imo": "SE", "jigawa": "NW", "kaduna": "NW", "kano": "NW",
   "katsina": "NW", "kebbi": "NW", "kogi": "NC", "kwara": "NC",
   "lagos": "SW", "nasarawa": "NC", "niger": "NC", "ogun": "SW",
   "ondo": "SW", "osun": "SW", "oyo": "SW", "plateau": "NC",
@@ -77,60 +77,120 @@ const ZONE_LABELS = {
   NW: "North-West"
 };
 
-const COMMISSIONERS_BY_COMMAND = {
+const FALLBACK_COMMISSIONERS_BY_COMMAND = {
   "abia": "Afolabi Wilfred Olutokunbo",
-  "adamawa": "Dankombo Morris",
+  "adamawa": "Kabir Hassan Umar",
   "akwa ibom": "Baba Mohammed Azare",
   "anambra": "Nnanna Oji Ama",
   "bauchi": "Sani-Omolori Aliyu",
   "bayelsa": "Saka Adewale Ajao",
-  "benue": "Cletus C.N. Nwadiogbu",
+  "benue": "Cletus Nwadiogbu",
   "borno": "Naziru Abdulmajid",
   "cross river": "Ajo Geoffrey Ordue",
   "delta": "Samuel Erale Etaifo",
   "ebonyi": "Hope Urunwa Okafor",
   "edo": "Patrick Daaor",
-  "ekiti": "Joseph Eribo",
+  "ekiti": "Michael Falade",
   "enugu": "Fidelis Ndubuisi Ogarabe",
-  "fct": "Miller Dantawaye",
+  "fct": "Ahmed Mohammed Sanusi",
+  "fct abuja": "Ahmed Mohammed Sanusi",
+  "abuja": "Ahmed Mohammed Sanusi",
   "gombe": "Umar Ahmed Chuso",
-  "imo": "Audu Garba Bosso",
+  "imo": "Audu Bosso",
   "jigawa": "Tijani Murtala",
-  "kaduna": "Rabiu Muhammad",
+  "kaduna": "Muhammad Rabiu",
   "kano": "Ibrahim Adamu Bakori",
-  "katsina": "Bello Shehu",
+  "katsina": "Ali Umar Fage",
   "kebbi": "Umar Mohammed Hadejia",
   "kogi": "Naziru Bello Kankarofi",
   "kwara": "Ojo Adekimi",
-  "lagos": "Tijani Olatunji Fatai",
-  "nasarawa": "Shettima Jauro Mohammed",
+  "lagos": "Tijani Fatai",
+  "nasarawa": "Sheikh Mohammed Danko",
   "niger": "Salisu Bello Fago",
-  "ogun": "Lanre Ogunlowo",
-  "ondo": "Johnson Ayo Babalola",
+  "ogun": "Bode Ojajuni",
+  "ondo": "Johnson Ayodeji Babalola",
   "osun": "Ibrahim Zungura",
-  "oyo": "Olugbenga Ayodeji Abimbola",
-  "plateau": "Ayodeji Faniyan",
+  "oyo": "Ayodeji Olugbenga Abimbola",
+  "plateau": "Sunday J. Okeobor",
   "rivers": "Olugbenga A. Adepoju",
-  "sokoto": "Ahmed Musa",
-  "taraba": "Bretet Emmanuel Simon",
-  "yobe": "Usman Jibrin",
-  "zamfara": "Ahmad Muhammad Bello"
+  "sokoto": "Hayatu Hassan Shaffa",
+  "taraba": "Edwin Ogbegbagha",
+  "yobe": "Usman Kamfani Jibrin",
+  "zamfara": "Usman Sheikh Adamu"
 };
 
-function resolveZone(row) {
-  const rawZone = String(row.zone || row.geopolitical_zone || row.region || "").trim().toUpperCase();
-  if (["SW", "SS", "SE", "NC", "NE", "NW"].includes(rawZone)) return rawZone;
-  const st = String(row.entity || row.state || row.command || row.jurisdiction || "").trim().toLowerCase();
-  return ZONE_BY_STATE[st] || "OTHER";
-}
-
-function resolveCommissionerName(commandState) {
-  const key = String(commandState || "")
+function normalizeCommandKey(commandState) {
+  return String(commandState || "")
     .toLowerCase()
     .replace(/\b(state|command|police|force|of|the)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return COMMISSIONERS_BY_COMMAND[key] || `${commandState} Command`;
+}
+
+function loadCommissionersRegistry(repoRoot) {
+  const candidates = [
+    path.join(repoRoot || ".", "commissioners-registry.json"),
+    path.join(repoRoot || ".", "config", "commissioners-registry.json"),
+    path.join(__dirname, "..", "commissioners-registry.json")
+  ];
+  let rawRegistry = {};
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      try {
+        rawRegistry = JSON.parse(fs.readFileSync(p, "utf8")) || {};
+        break;
+      } catch (_) {
+        rawRegistry = {};
+      }
+    }
+  }
+
+  const normalizedMap = {};
+  for (const [k, entry] of Object.entries(rawRegistry)) {
+    const norm = normalizeCommandKey(k);
+    normalizedMap[norm] = { ...entry, canonicalState: k };
+    if (norm === "fct abuja" || norm === "fct" || norm === "abuja") {
+      normalizedMap["fct"] = { ...entry, canonicalState: k };
+      normalizedMap["fct abuja"] = { ...entry, canonicalState: k };
+      normalizedMap["abuja"] = { ...entry, canonicalState: k };
+    }
+  }
+  return normalizedMap;
+}
+
+function resolveCommissionerProfile(commandState, registryMap = {}) {
+  const key = normalizeCommandKey(commandState);
+  const found = registryMap[key];
+  if (found && found.executive) {
+    return {
+      executive: String(found.executive).trim(),
+      title: String(found.title || "Commissioner of Police").trim(),
+      src: String(found.src || "").trim(),
+      alt: String(found.alt || `${commandState} Commissioner of Police ${found.executive}`).trim(),
+      aria_label: String(
+        found.aria_label || `${commandState} Commissioner of Police ${found.executive} Policing Intelligence`
+      ).trim()
+    };
+  }
+  const fallbackExec = FALLBACK_COMMISSIONERS_BY_COMMAND[key] || `${commandState} Command`;
+  return {
+    executive: fallbackExec,
+    title: "Commissioner of Police",
+    src: "",
+    alt: `${commandState} Commissioner of Police ${fallbackExec}`,
+    aria_label: `${commandState} Commissioner of Police ${fallbackExec} Policing Intelligence`
+  };
+}
+
+function resolveZone(row) {
+  const rawZone = String(row.zone || row.geopolitical_zone || row.region || "").trim().toUpperCase();
+  if (["SW", "SS", "SE", "NC", "NE", "NW"].includes(rawZone)) return rawZone;
+  const st = normalizeCommandKey(row.entity || row.state || row.command || row.jurisdiction || "");
+  return ZONE_BY_STATE[st] || "OTHER";
+}
+
+function resolveCommissionerName(commandState, registryMap = {}) {
+  return resolveCommissionerProfile(commandState, registryMap).executive;
 }
 
 function computeZoneStats(records, opts) {
@@ -319,7 +379,7 @@ function promoteDueScheduledItems(items, nowIso = new Date().toISOString(), isSu
 }
 
 /* ===========================
-   SVG-FIRST -> @resvg/resvg-js 1200x600 PNG RENDERER (OPTIONAL IF INSTALLED)
+   SVG-FIRST -> @resvg/resvg-js 1200x600 PNG RENDERER (EMBEDDED ABOVE 37-COMMAND TABLE)
    =========================== */
 function escapeXml(str) {
   const amp = String.fromCharCode(38);
@@ -467,7 +527,7 @@ function generatePolicingTelemetryCardPng(params) {
   return resvg.render().asPng();
 }
 
-function buildPolicingSubdomainTableHtml(jurisdictions, dateStr) {
+function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {}, telemetryChartUrl = "") {
   const list = Array.isArray(jurisdictions) ? jurisdictions : [];
   if (!list.length) return "";
 
@@ -475,11 +535,22 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr) {
     .slice()
     .sort((a, b) => Number(b.SPS ?? b.sps ?? 0) - Number(a.SPS ?? a.sps ?? 0));
 
+  const chartBlockHtml = telemetryChartUrl
+    ? `
+    <figure style="margin: 22px 0 20px; border: 1px solid #1e293b; border-radius: 10px; overflow: hidden; background: #091326;">
+      <img src="${escapeXml(telemetryChartUrl)}" alt="Diploman Policing Intel 37-Jurisdiction Telemetry Chart (${escapeXml(dateStr)} UTC)" style="display: block; width: 100%; height: auto;" />
+      <figcaption style="padding: 9px 14px; background: #0f172a; color: #cbd5e1; font-size: 12px; font-weight: 600;">
+        Command Telemetry Graphic (${escapeXml(dateStr)} UTC): Comparative SPS (Security Performance Score) vs. JTI (Jurisdiction Threat Index)
+      </figcaption>
+    </figure>
+    `.trim()
+    : "";
+
   const rowsHtml = ranked
     .map((row, idx) => {
       const entity = String(row.entity || row.state || "—").trim();
       const zone = escapeXml(resolveZone(row));
-      const cp = escapeXml(resolveCommissionerName(entity));
+      const cp = escapeXml(resolveCommissionerName(entity, registryMap));
       const spsVal = formatNum(row.SPS ?? row.sps ?? 0, 2);
       const spsDelta = formatDelta(row.SPS_delta ?? row.sps_delta ?? 0);
       const jtiVal = formatNum(row.JTI ?? row.jti ?? 0, 2);
@@ -499,8 +570,8 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr) {
     })
     .join("");
 
-  return `
-    <div style="margin: 24px 0; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
+  const tableBlockHtml = `
+    <div style="margin: 20px 0 24px; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
       <div style="background: #091326; color: #ffffff; padding: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
         DIPLOMAN POLICING INTEL: 37-JURISDICTION COMMAND & TELEMETRY LEDGER (${escapeXml(dateStr)} UTC)
       </div>
@@ -524,9 +595,11 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr) {
       </div>
     </div>
   `.trim();
+
+  return [chartBlockHtml, tableBlockHtml].filter(Boolean).join("\n\n");
 }
 
-function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
+function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot, registryMap = {}) {
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
   const effectiveDataDate = normalizeUtcDate(
     selection.effective_data_date || metrics.effective_data_date || dateStr,
@@ -580,11 +653,11 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
 
   const modeSelector = daySeed % 3;
   const topCmdName = topCmd.entity || "Lagos";
-  const topCmdCp = resolveCommissionerName(topCmdName);
+  const topCmdCp = resolveCommissionerName(topCmdName, registryMap);
   const topSpsFmt = formatNum(topCmd.SPS ?? topCmd.sps ?? 0, 2);
   const topJtiFmt = formatNum(topCmd.JTI ?? topCmd.jti ?? 0, 2);
   const threatCmdName = topThreatCmd.entity || "Borno";
-  const threatCmdCp = resolveCommissionerName(threatCmdName);
+  const threatCmdCp = resolveCommissionerName(threatCmdName, registryMap);
   const threatJtiFmt = formatNum(topThreatCmd.JTI ?? topThreatCmd.jti ?? 0, 2);
   const lowThreatName = lowestThreatCmd.entity || "Osun";
   const lowThreatJtiFmt = formatNum(lowestThreatCmd.JTI ?? lowestThreatCmd.jti ?? 0, 2);
@@ -595,8 +668,10 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
   let focusTag;
   let badgeText;
   let cardRows;
+  let featuredCmdName;
 
   if (modeSelector === 0) {
+    featuredCmdName = topCmdName;
     focusTag = "Subdomain Ledger • 37-Command SPS & Commissioner Audit";
     badgeText = "37-COMMAND TELEMETRY LEDGER";
     title = `Policing Intel Ledger: ${topCmdName} (${topSpsFmt} SPS) & 37-Command Commissioner Telemetry`;
@@ -609,11 +684,12 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
       delta: Number(r.SPS_delta ?? r.sps_delta ?? 0)
     }));
   } else if (modeSelector === 1) {
+    featuredCmdName = (leadZone.leader && leadZone.leader.entity) || topCmdName;
     focusTag = "Subdomain Macro • Geopolitical Zone SPS vs. JTI Matrix";
     badgeText = `${leadZone.zone} & ${secondZone.zone} MACRO MATRIX`;
     title = `Policing Macro Intel: ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) Leads 6-Zone Command Telemetry`;
     summary = `Six-zone Policing Macro Intel matrix ranks ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) ahead of ${secondZone.zoneLabel} (${secondZone.pMean.toFixed(2)} SPS) on ${dataRefPhrase}.`;
-    leadNarrative = `Aggregating command-level Security Performance and threat exposure across all six geopolitical zones on ${dataRefPhrase}, <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} SPS mean (anchored by ${leadZone.leader ? leadZone.leader.entity : topCmdName} at ${formatNum(leadZone.leaderScore, 2)} SPS), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} SPS.`;
+    leadNarrative = `Aggregating command-level Security Performance and threat exposure across all six geopolitical zones on ${dataRefPhrase}, <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} SPS mean (anchored by ${featuredCmdName} Command under CP ${resolveCommissionerName(featuredCmdName, registryMap)} at ${formatNum(leadZone.leaderScore, 2)} SPS), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} SPS.`;
     cardRows = zonesBySps.slice(0, 5).map((z) => ({
       label: `${z.zoneLabel} (${z.zone})`,
       sps: z.pMean,
@@ -621,6 +697,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
       delta: Number(z.leader ? z.leader.SPS_delta ?? 0 : 0)
     }));
   } else {
+    featuredCmdName = threatCmdName;
     focusTag = "Subdomain Watch • Threat Index & Containment Spread";
     badgeText = "THREAT & CONTAINMENT WATCH";
     title = `Policing Activities Tracker: ${threatCmdName} (${threatJtiFmt} JTI) vs. ${lowThreatName} (${lowThreatJtiFmt} JTI) Watch`;
@@ -634,6 +711,8 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
     }));
   }
 
+  const featuredCpProfile = resolveCommissionerProfile(featuredCmdName, registryMap);
+
   const regionalSentence = buildRegionalMeanBullet(jurisdictions, {
     primaryKeys: ["SPS", "sps", "sps_score", "score", "primary_score"],
     secondaryKeys: ["JTI", "jti", "jti_score", "secondary_score"],
@@ -644,12 +723,12 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
 
   const subP1 =
     `Across the <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> grid on ${dataRefPhrase}, ` +
-    `${regionalSentence} Second-placed ${secondCmd.entity} Command (CP ${resolveCommissionerName(secondCmd.entity)}) holds ${formatNum(secondCmd.SPS ?? secondCmd.sps ?? 0, 2)} SPS, keeping pressure on national pace-setter ${topCmdName} (${topSpsFmt} SPS).`;
+    `${regionalSentence} Second-placed ${secondCmd.entity} Command (CP ${resolveCommissionerName(secondCmd.entity, registryMap)}) holds ${formatNum(secondCmd.SPS ?? secondCmd.sps ?? 0, 2)} SPS, keeping pressure on national pace-setter ${topCmdName} (${topSpsFmt} SPS).`;
 
   const top3WatchText = rankedJti.slice(0, 3).length
     ? formatList(
         rankedJti.slice(0, 3),
-        (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity)}, ${formatNum(r.JTI ?? r.jti ?? 0, 2)} JTI)`
+        (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity, registryMap)}, ${formatNum(r.JTI ?? r.jti ?? 0, 2)} JTI)`
       )
     : `${threatCmdName} (${threatJtiFmt} JTI)`;
 
@@ -657,7 +736,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
     `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top Jurisdiction Threat Index readings are logged in ${top3WatchText}. ` +
     `Every state and FCT command is recalibrated daily against operational incident logs and deployment telemetry before updating the 37-jurisdiction sheet below.`;
 
-  let imageSrc = "";
+  let telemetryChartUrl = "";
   try {
     const relCardPath = path.posix.join("assets", "cards", `pol-sub-${dateStr}.png`);
     const absCardPath = path.join(repoRoot || ".", "assets", "cards", `pol-sub-${dateStr}.png`);
@@ -671,39 +750,46 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot) {
     if (pngBuffer) {
       fs.mkdirSync(path.dirname(absCardPath), { recursive: true });
       fs.writeFileSync(absCardPath, pngBuffer);
-      imageSrc = `${POLICING_REPO_RAW_BASE}/${relCardPath}`;
+      telemetryChartUrl = `${POLICING_REPO_RAW_BASE}/${relCardPath}`;
     }
   } catch (err) {
     console.warn(`Warning: Could not write Policing subdomain PNG card: ${err.message}`);
   }
 
-  const tableHtml = buildPolicingSubdomainTableHtml(jurisdictions, effectiveDataDate);
+  const tableHtml = buildPolicingSubdomainTableHtml(
+    jurisdictions,
+    effectiveDataDate,
+    registryMap,
+    telemetryChartUrl
+  );
 
   return {
-    state: topCmdName,
-    commissioner: topCmdCp,
+    state: featuredCmdName,
+    commissioner: featuredCpProfile.executive,
     effectiveDataDate,
     title,
     summary,
     leadNarrative,
     storyBody: [subP1, subP2],
     tableHtml,
+    telemetryChartUrl,
     labels: [
       "Policing Intel",
       "Diploman Policing Intel",
       leadZone.zoneLabel,
-      topCmdName,
+      featuredCmdName,
       "37-Jurisdiction Telemetry"
     ],
     featuredImage: {
-      src: imageSrc,
-      alt: `Diploman Policing Intel 37-Jurisdiction Telemetry — ${dateStr}`,
+      src: featuredCpProfile.src,
+      alt: featuredCpProfile.alt,
+      aria_label: featuredCpProfile.aria_label,
       target_url: POLICING_SUBDOMAIN_URL
     }
   };
 }
 
-function buildPolicingDraft(selection, metrics, dateStr) {
+function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const primaryKey = "SPS";
   const secondaryKey = "JTI";
   const metricLabel = "Security Performance Score";
@@ -1025,6 +1111,8 @@ function buildPolicingDraft(selection, metrics, dateStr) {
     }
   }
 
+  const featuredCpProfile = resolveCommissionerProfile(featuredState, registryMap);
+
   const top3Text = primaryTop3.length
     ? formatList(
         primaryTop3,
@@ -1074,7 +1162,7 @@ function buildPolicingDraft(selection, metrics, dateStr) {
 
   return {
     state: featuredState,
-    commissioner: resolveCommissionerName(featuredState),
+    commissioner: featuredCpProfile.executive,
     effectiveDataDate,
     weekendCarryoverFromFriday: isCarryover,
     title,
@@ -1089,8 +1177,9 @@ function buildPolicingDraft(selection, metrics, dateStr) {
       `Angle ${angleId}`
     ],
     featuredImage: {
-      src: "",
-      alt: `${featuredState} ${verticalTag} Telemetry`,
+      src: featuredCpProfile.src,
+      alt: featuredCpProfile.alt,
+      aria_label: featuredCpProfile.aria_label,
       target_url: POLICING_SUBDOMAIN_URL
     }
   };
@@ -1112,6 +1201,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   const repoRoot = /^[a-z]{3}\d{4}$/i.test(path.basename(resolvedQueueDir))
     ? path.dirname(resolvedQueueDir)
     : resolvedQueueDir;
+
+  const registryMap = loadCommissionersRegistry(repoRoot);
 
   const nowIso = new Date().toISOString();
   const todayUtc = nowIso.slice(0, 10);
@@ -1175,7 +1266,13 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   if (subAlreadyPublished) {
     writeSubdomainQueue(existingSubList);
   } else {
-    const subDraft = buildPolicingSubdomainDispatch({ ...selection, run_date_utc: runDate }, metrics, runDate, repoRoot);
+    const subDraft = buildPolicingSubdomainDispatch(
+      { ...selection, run_date_utc: runDate },
+      metrics,
+      runDate,
+      repoRoot,
+      registryMap
+    );
     const subScheduleMeta = resolveScheduleFields(runDate, activeVertical, nowIso, true);
     const subSocialExcerpt = buildSocialExcerpt({
       vertical: activeVertical,
@@ -1248,7 +1345,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     };
   }
 
-  const draft = buildPolicingDraft({ ...selection, run_date_utc: runDate }, metrics, runDate);
+  const draft = buildPolicingDraft({ ...selection, run_date_utc: runDate }, metrics, runDate, registryMap);
   const socialExcerpt = buildSocialExcerpt({
     vertical: activeVertical,
     title: draft.title,
@@ -1343,5 +1440,6 @@ module.exports = {
   promoteDueScheduledItems,
   buildRegionalMeanBullet,
   resolveCommissionerName,
-  COMMISSIONERS_BY_COMMAND
+  resolveCommissionerProfile,
+  loadCommissionersRegistry
 };
