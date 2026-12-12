@@ -317,6 +317,21 @@ function getUtcDow(dateStr) {
   return Number.isNaN(d.getTime()) ? 1 : d.getUTCDay(); // 0=Sun, ..., 6=Sat
 }
 
+function shiftUtcDays(dateStr, deltaDays) {
+  const clean = String(dateStr || "").slice(0, 10);
+  const d = new Date(`${clean}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return clean;
+  d.setUTCDate(d.getUTCDate() + deltaDays);
+  return d.toISOString().slice(0, 10);
+}
+
+function deriveMondayOfWeek(anchorDateStr) {
+  const clean = String(anchorDateStr || "").slice(0, 10);
+  const dow = getUtcDow(clean); // 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat
+  const offsetToMonday = dow === 0 ? -6 : 1 - dow;
+  return shiftUtcDays(clean, offsetToMonday);
+}
+
 function normalizeWeeklyRow(r, defaultDays = 5) {
   return {
     entity: r.entity || r.state || "—",
@@ -349,7 +364,11 @@ function normalizeMonthlyRow(r, defaultDays = 9) {
 function resolveRollupContext(selection, metrics, runDate) {
   const dow = getUtcDow(runDate);
   const role = String(selection.role || "").toLowerCase();
-  const summaryType = String(selection.weekend_summary_context?.summary_type || "").toLowerCase();
+  const rollupCtxRaw =
+    selection.weekend_rollup_context ||
+    selection.weekend_summary_context ||
+    {};
+  const summaryType = String(rollupCtxRaw.summary_type || "").toLowerCase();
   const angleId = Number(selection.selected_angle_id || 0);
   const cadenceMode =
     selection.cadence_mode ||
@@ -378,28 +397,36 @@ function resolveRollupContext(selection, metrics, runDate) {
   const rollups = metrics.weekend_rollups || {};
   const legacyWeekly = rollups.weekly_summary || {};
   const legacyMonthly = rollups.monthly_cumulative || {};
-  const ctx = selection.weekend_summary_context || {};
   const fallbackJurisdictions = Array.isArray(metrics.jurisdictions) ? metrics.jurisdictions : [];
 
-  const weekStartDate =
+  const weekEndDate = normalizeUtcDate(
+    rollups.week_end_date ||
+      rollups.week_ending_friday ||
+      legacyWeekly.week_end_date ||
+      legacyWeekly.week_ending_friday ||
+      rollupCtxRaw.week_end_date ||
+      rollupCtxRaw.week_ending_friday ||
+      metrics.effective_data_date ||
+      (dow === 6 ? shiftUtcDays(runDate, -1) : dow === 0 ? shiftUtcDays(runDate, -2) : runDate),
+    runDate
+  );
+
+  const rawExplicitStart =
     rollups.week_start_date ||
     legacyWeekly.week_start_date ||
-    ctx.week_start_date ||
-    rollups.week_ending_friday ||
-    metrics.effective_data_date ||
-    runDate;
-  const weekEndDate =
-    rollups.week_end_date ||
-    rollups.week_ending_friday ||
-    legacyWeekly.week_end_date ||
-    ctx.week_ending_friday ||
-    metrics.effective_data_date ||
-    runDate;
+    rollupCtxRaw.week_start_date ||
+    metrics.week_start_date ||
+    "";
+
+  const weekStartDate = rawExplicitStart
+    ? normalizeUtcDate(rawExplicitStart, deriveMondayOfWeek(weekEndDate))
+    : deriveMondayOfWeek(weekEndDate);
+
   const trackedDaysWeek = Number(
-    rollups.days_tracked_in_week ?? legacyWeekly.tracked_days ?? ctx.days_tracked_in_week ?? 5
+    rollups.days_tracked_in_week ?? legacyWeekly.tracked_days ?? rollupCtxRaw.days_tracked_in_week ?? 5
   );
   const trackedDaysMonth = Number(
-    rollups.days_tracked_in_month ?? legacyMonthly.tracked_days ?? ctx.days_tracked_in_month ?? 9
+    rollups.days_tracked_in_month ?? legacyMonthly.tracked_days ?? rollupCtxRaw.days_tracked_in_month ?? 9
   );
 
   // Normalize full weekly rankings (supports flat weekend_rollups.weekly_rankings or nested weekly_summary)
