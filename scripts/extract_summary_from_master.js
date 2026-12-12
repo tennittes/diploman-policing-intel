@@ -75,6 +75,65 @@ function getFridayCutoffDate(dateStr) {
   return dateStr;
 }
 
+function getCadenceMode(dateStr) {
+  const d = parseUtcDate(dateStr);
+  if (!d) return "weekday_active";
+  const dow = d.getUTCDay();
+  if (dow === 6) return "weekend_weekly_summary";
+  if (dow === 0) return "weekend_monthly_cumulative";
+  return "weekday_active";
+}
+
+function getIsoWeekParts(dateStr) {
+  const d = parseUtcDate(dateStr) || new Date();
+  const target = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  const dayNum = target.getUTCDay() || 7;
+  target.setUTCDate(target.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil(((target - yearStart) / 86400000 + 1) / 7);
+  const isoYear = target.getUTCFullYear();
+  return {
+    isoYear,
+    weekNumber: weekNo,
+    isoWeek: `${isoYear}-W${String(weekNo).padStart(2, "0")}`
+  };
+}
+
+function getIsoWeekLabel(dateStr) {
+  return getIsoWeekParts(dateStr).isoWeek;
+}
+
+function extractNumericWeek(val) {
+  if (val === undefined || val === null) return null;
+  if (typeof val === "number" && Number.isFinite(val)) return val;
+  const m = String(val).match(/W(\d{1,2})/i);
+  if (m) return Number(m[1]);
+  const n = Number(val);
+  return Number.isFinite(n) ? n : null;
+}
+
+function resolveTargetIsoWeek(rawList, latestRows, fridayCutoffDate) {
+  const computed = getIsoWeekParts(fridayCutoffDate);
+  const sampleRow = (latestRows && latestRows[0]) || (rawList && rawList[rawList.length - 1]) || null;
+
+  let targetWeekNum = computed.weekNumber;
+  let targetIsoLabel = computed.isoWeek;
+
+  if (sampleRow) {
+    if (sampleRow.isoWeek) {
+      targetIsoLabel = String(sampleRow.isoWeek);
+      const parsedNum = extractNumericWeek(sampleRow.isoWeek);
+      if (parsedNum !== null) targetWeekNum = parsedNum;
+    } else if (sampleRow.weekNumber !== undefined && sampleRow.weekNumber !== null) {
+      const wn = toNum(sampleRow.weekNumber, computed.weekNumber);
+      targetWeekNum = wn;
+      targetIsoLabel = `${computed.isoYear}-W${String(wn).padStart(2, "0")}`;
+    }
+  }
+
+  return { targetIsoLabel, targetWeekNum };
+}
+
 function resolveMasterPathForDate(explicitMasterPath, dateStr) {
   if (explicitMasterPath && fs.existsSync(explicitMasterPath)) {
     return explicitMasterPath;
@@ -140,6 +199,161 @@ function extractRecordsArray(master, vertical) {
   );
 }
 
+function buildReconstructedDailyGrid(dayRows, expectedEntities, isPolicing) {
+  const byEnt = new Map();
+  for (const item of dayRows) {
+    const ent = cleanEntityName(item.stateName || item.state || item.stateKey || item.command);
+    if (!ent) continue;
+
+    const m = item.metrics || {};
+    const PRI = toNum(m.pri ?? item.PRI, 5.8);
+    const CDI = toNum(m.cdi ?? item.CDI, 5.8);
+    const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, 5.8);
+    const computedSps = round2(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
+
+    const primary = isPolicing
+      ? toNum(m.sps ?? item.SPS, computedSps)
+      : toNum(item.psi ?? item.PSI ?? item.score, 6.0);
+    const secondary = isPolicing
+      ? toNum(m.jti ?? item.JTI, 3.2)
+      : toNum(item.sis ?? item.SIS, 2.2);
+
+    if (!byEnt.has(ent) || primary > byEnt.get(ent).primary) {
+      byEnt.set(ent, {
+        entity: ent,
+        zone: item.zone || ZONE_MAP[ent] || "NC",
+        primary,
+        secondary
+      });
+    }
+  }
+
+  for (const rawEnt of expectedEntities) {
+    const ent = cleanEntityName(rawEnt) || rawEnt;
+    if (!byEnt.has(ent)) {
+      byEnt.set(ent, {
+        entity: ent,
+        zone: ZONE_MAP[ent] || "NC",
+        primary: isPolicing ? 5.8 : 6.0,
+        secondary: isPolicing ? 3.2 : 2.2
+      });
+    }
+  }
+
+  return byEnt;
+}
+
+function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
+  const dayNums = Array.from(
+    new Set(periodRows.map((r) => toNum(r.dayNumber, 0)).filter((d) => d > 0))
+  ).sort((a, b) => a - b);
+
+  if (dayNums.length === 0) {
+    return {
+      tracked_days: 0,
+      day_numbers: [],
+      top3: [],
+      bottom3: [],
+      top_mover: null,
+      zone_rankings: [],
+      jurisdictions: []
+    };
+  }
+
+  const dailyGrids = dayNums.map((dn) => ({
+    dayNumber: dn,
+    grid: buildReconstructedDailyGrid(
+      periodRows.filter((r) => toNum(r.dayNumber, 0) === dn),
+      expectedEntities,
+      isPolicing
+    )
+  }));
+
+  const firstGrid = dailyGrids[0].grid;
+  const lastGrid = dailyGrids[dailyGrids.length - 1].grid;
+  const countDays = dailyGrids.length;
+
+  const entities = [];
+  for (const rawEnt of expectedEntities) {
+    const ent = cleanEntityName(rawEnt) || rawEnt;
+    let sumPrimary = 0;
+    let sumSecondary = 0;
+
+    for (const dg of dailyGrids) {
+      const rec = dg.grid.get(ent);
+      sumPrimary += rec ? rec.primary : isPolicing ? 5.8 : 6.0;
+      sumSecondary += rec ? rec.secondary : isPolicing ? 3.2 : 2.2;
+    }
+
+    const startPrimary = firstGrid.get(ent).primary;
+    const endPrimary = lastGrid.get(ent).primary;
+    const meanPrimary = round2(sumPrimary / countDays);
+    const cumPrimary = round2(sumPrimary);
+    const netDelta = round2(endPrimary - startPrimary);
+    const meanSecondary = round2(sumSecondary / countDays);
+    const cumSecondary = round2(sumSecondary);
+    const zone = lastGrid.get(ent).zone || ZONE_MAP[ent] || "NC";
+
+    if (mode === "weekly") {
+      entities.push({
+        entity: ent,
+        zone,
+        weekly_mean_primary: meanPrimary,
+        weekly_cumulative_primary: cumPrimary,
+        weekly_net_delta: netDelta,
+        weekly_mean_secondary: meanSecondary,
+        friday_primary: endPrimary
+      });
+    } else {
+      entities.push({
+        entity: ent,
+        zone,
+        mtd_cumulative_primary: cumPrimary,
+        mtd_mean_primary: meanPrimary,
+        mtd_net_delta: netDelta,
+        mtd_cumulative_secondary: cumSecondary,
+        mtd_mean_secondary: meanSecondary,
+        friday_primary: endPrimary
+      });
+    }
+  }
+
+  const sortField = mode === "weekly" ? "weekly_mean_primary" : "mtd_cumulative_primary";
+  const deltaField = mode === "weekly" ? "weekly_net_delta" : "mtd_net_delta";
+
+  const sortedByScore = entities.slice().sort((a, b) => b[sortField] - a[sortField]);
+  const sortedByDelta = entities.slice().sort((a, b) => b[deltaField] - a[deltaField]);
+
+  const zoneBuckets = {};
+  for (const row of entities) {
+    if (!zoneBuckets[row.zone]) {
+      zoneBuckets[row.zone] = { zone: row.zone, count: 0, sumScore: 0, sumDelta: 0 };
+    }
+    zoneBuckets[row.zone].count += 1;
+    zoneBuckets[row.zone].sumScore += row[sortField];
+    zoneBuckets[row.zone].sumDelta += row[deltaField];
+  }
+
+  const zoneRankings = Object.values(zoneBuckets)
+    .map((z) => ({
+      zone: z.zone,
+      jurisdiction_count: z.count,
+      zone_mean_score: round2(z.sumScore / z.count),
+      zone_mean_delta: round2(z.sumDelta / z.count)
+    }))
+    .sort((a, b) => b.zone_mean_score - a.zone_mean_score);
+
+  return {
+    tracked_days: countDays,
+    day_numbers: dayNums,
+    top3: sortedByScore.slice(0, 3),
+    bottom3: sortedByScore.slice(-3).reverse(),
+    top_mover: sortedByDelta[0] || null,
+    zone_rankings: zoneRankings,
+    jurisdictions: sortedByScore
+  };
+}
+
 function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const rawList = extractRecordsArray(master, vertical);
   const isPolicing = vertical !== "governancescore";
@@ -152,10 +366,14 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
 
   const fridayCutoffDate = getFridayCutoffDate(runDateUtc);
   const isWeekendCarryover = fridayCutoffDate !== runDateUtc;
+  const cadenceMode = getCadenceMode(runDateUtc);
+  const monthKey = fridayCutoffDate.slice(0, 7);
 
   const maxDayNum = rawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
   const latestRows = maxDayNum > 0 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum) : rawList;
   const priorRows = maxDayNum > 1 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum - 1) : [];
+
+  const { targetIsoLabel, targetWeekNum } = resolveTargetIsoWeek(rawList, latestRows, fridayCutoffDate);
 
   const priorByEntity = new Map();
   for (const p of priorRows) {
@@ -313,11 +531,35 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const masterDate = master.run_date_utc || parseDisplayDateToIso(latestDisplayDate, fridayCutoffDate);
   const effectiveDataDate = isWeekendCarryover ? fridayCutoffDate : masterDate;
 
+  // Saturday Weekly Rollup (matching Friday's ISO week / weekNumber up to maxDayNum)
+  const weeklyRows = rawList.filter((r) => {
+    const dn = toNum(r.dayNumber, 0);
+    if (maxDayNum > 0 && dn > maxDayNum) return false;
+    if (r.isoWeek) return String(r.isoWeek) === targetIsoLabel;
+    if (r.weekNumber !== undefined && r.weekNumber !== null) {
+      return toNum(r.weekNumber, -1) === targetWeekNum;
+    }
+    return true;
+  });
+
+  // Sunday Monthly Cumulative Rollup (all tracked dayNumbers in active month up to maxDayNum)
+  const monthlyRows = rawList.filter((r) => {
+    const dn = toNum(r.dayNumber, 0);
+    return maxDayNum > 0 ? dn >= 1 && dn <= maxDayNum : true;
+  });
+
+  const weeklySummary = computePeriodRollup(weeklyRows, expectedEntities, isPolicing, "weekly");
+  const monthlyCumulative = computePeriodRollup(monthlyRows, expectedEntities, isPolicing, "monthly");
+
   return {
-    schema_version: "2.0.0",
+    schema_version: "2.1.0",
     run_date_utc: runDateUtc,
     effective_data_date: effectiveDataDate,
     weekend_carryover_from_friday: isWeekendCarryover,
+    iso_week: targetIsoLabel,
+    week_number: targetWeekNum,
+    month_key: monthKey,
+    cadence_mode: cadenceMode,
     vertical,
     jurisdiction_count: normalized.length,
     top_primary_entity: topPrimary.entity,
@@ -362,6 +604,19 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
         score: r[secondaryKey],
         delta: r[`${secondaryKey}_delta`]
       }))
+    },
+    weekend_rollups: {
+      weekly_summary: {
+        iso_week: targetIsoLabel,
+        week_number: targetWeekNum,
+        week_ending_date: fridayCutoffDate,
+        ...weeklySummary
+      },
+      monthly_cumulative: {
+        month_key: monthKey,
+        through_date: fridayCutoffDate,
+        ...monthlyCumulative
+      }
     },
     jurisdictions: byPrimary
   };
@@ -410,6 +665,9 @@ if (require.main === module) {
           vertical: summary.vertical,
           run_date_utc: summary.run_date_utc,
           effective_data_date: summary.effective_data_date,
+          iso_week: summary.iso_week,
+          week_number: summary.week_number,
+          cadence_mode: summary.cadence_mode,
           top_primary_entity: summary.top_primary_entity,
           top_primary_score: summary.top_primary_score
         },
@@ -423,4 +681,12 @@ if (require.main === module) {
   }
 }
 
-module.exports = { extractSummaryFromMaster, getFridayCutoffDate, resolveMasterPathForDate };
+module.exports = {
+  extractSummaryFromMaster,
+  getFridayCutoffDate,
+  getCadenceMode,
+  getIsoWeekLabel,
+  getIsoWeekParts,
+  resolveTargetIsoWeek,
+  resolveMasterPathForDate
+};
