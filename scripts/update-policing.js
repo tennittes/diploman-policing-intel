@@ -2,6 +2,10 @@ import { GoogleGenAI } from '@google/genai';
 import fs from 'fs';
 import path from 'path';
 import { execSync } from 'child_process';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+const { getIsoWeekParts } = require('./extract_summary_from_master.js');
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -14,14 +18,6 @@ const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
-
-function getIsoWeekNumber(date) {
-  const utcDate = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-  const dayNum = utcDate.getUTCDay() || 7;
-  utcDate.setUTCDate(utcDate.getUTCDate() + 4 - dayNum);
-  const yearStart = new Date(Date.UTC(utcDate.getUTCFullYear(), 0, 1));
-  return Math.ceil((((utcDate - yearStart) / 86400000) + 1) / 7);
-}
 
 async function run() {
   const inputPath = path.join('data', 'incoming-police-raw.txt');
@@ -58,10 +54,11 @@ async function run() {
   }
 
   const now = new Date();
+  const runDateUtc = now.toISOString().slice(0, 10);
   const year = now.getUTCFullYear();
   const monthIdx = now.getUTCMonth();
   const dayNumber = now.getUTCDate();
-  const weekNumber = getIsoWeekNumber(now);
+  const { weekNumber, isoWeek } = getIsoWeekParts(runDateUtc);
   const folderName = `${MONTH_FOLDERS[monthIdx]}${year}`;
   const activeMonthLabel = `${MONTH_NAMES[monthIdx]} ${year}`;
 
@@ -80,9 +77,13 @@ async function run() {
 
     const stateName = record.stateName || record.state || 'FCT Abuja';
     const stateKey = record.stateKey || stateName.toUpperCase();
+    const resolvedWeekNum = record.weekNumber ?? weekNumber;
+    const resolvedIsoWeek =
+      record.isoWeek || `${year}-W${String(resolvedWeekNum).padStart(2, '0')}` || isoWeek;
 
     return {
-      weekNumber: record.weekNumber ?? weekNumber,
+      weekNumber: resolvedWeekNum,
+      isoWeek: resolvedIsoWeek,
       dayNumber: record.dayNumber ?? dayNumber,
       rankingNumber: record.rankingNumber ?? (idx + 1),
       stateKey,
@@ -127,7 +128,7 @@ async function run() {
   }
 
   fs.writeFileSync(masterPath, JSON.stringify(masterData, null, 2));
-  console.log(`Successfully updated ${folderName}/master-data.json with telemetry records (B4 format).`);
+  console.log(`Successfully updated ${folderName}/master-data.json with telemetry records (B4 format, ${isoWeek}).`);
 
   console.log('Executing ticker feed update script...');
   execSync('node scripts/update-ticker.js', { stdio: 'inherit' });
