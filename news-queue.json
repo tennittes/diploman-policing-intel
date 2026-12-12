@@ -2,6 +2,64 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-pol-2026-12-12",
+      "run_date_utc": "2026-12-12",
+      "effective_data_date": "2026-12-11",
+      "weekend_carryover_from_friday": true,
+      "cadence_mode": "weekend_friday_carryover_shift",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-12T12:00:00.000Z",
+      "publish_window_utc": "11:00-13:00 UTC",
+      "publish_window_wat": "12:00-14:00 WAT",
+      "prepared_at_utc": "2026-12-12T07:53:18.708Z",
+      "queued_at_utc": "2026-12-12T07:53:18.708Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Bauchi",
+      "commissioner": "Sani-Omolori Aliyu",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "28",
+      "angle_name": "zonal_and_cross_league_benchmark",
+      "angle_family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "cluster_first",
+      "headline_skeleton": "Weekend Deep-Dive: Regional & Tier Concentration Behind [Command] ([Score] SPS)",
+      "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Bauchi",
+        "top_sps": 6.7,
+        "max_positive_delta": 2.6,
+        "max_negative_delta": -1.2,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "title": "Weekend Deep-Dive: NE Zone Concentration Behind Bauchi (6.7 SPS)",
+      "summary": "Saturday zonal lens highlights NE command distribution alongside Bauchi (6.7 SPS).",
+      "social_excerpt": "Weekend Deep-Dive: NE Zone Concentration Behind Bauchi (6.7 SPS)\n\nSaturday zonal lens highlights NE command distribution alongside Bauchi (6.7 SPS).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Bauchi",
+        "Angle 28"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIYcaItcpjqtHgiRph5hjHvzOKjrJ_ABzvpn0H1XscNPHnIFpA9p1aQYAZ2xKY-s3bgCh7josb6qMbyJJ4apwyi2oVwlsmRUR7mQLnAZzhuAqKT7KdGKfHIeeWmnkffxcmIMbxxAoTYsZ9TO2b_oFuE1RBxpOAE9R2SGgGxh4OPvNpr_uJmIHmMod1A80/s720-rw/Sani-Omolori%20Aliyu%20CP%20Bauchi%20State.png",
+        "alt": "Bauchi State Commissioner of Police Sani-Omolori Aliyu",
+        "aria_label": "Bauchi State Commissioner of Police Sani-Omolori Aliyu Policing Intelligence",
+        "target_url": "https://policingintel.diplomantimes.com"
+      },
+      "lead_narrative": "Regional concentration analysis on 2026-12-12 (Friday data baseline 2026-12-11) tracks NE command performance—led by Bauchi (6.7 SPS)—relative to national leader Bauchi (6.7 SPS).",
+      "story_body": [
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-12 (Friday data baseline 2026-12-11) stand at 1. Bauchi (6.7 SPS, +0.2), 2. Kano (6.7 SPS, +2.5), and 3. Lagos (6.6 SPS, +2.6). Bauchi holds a 0.0-point margin over Kano in the primary ranking.",
+        "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS totals.",
+        "Lower-ranked jurisdictions on the SPS board include Taraba (4.0 SPS, 0), Sokoto (4.0 SPS, -0.3), and Rivers (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-12 (Friday data baseline 2026-12-11).",
+        "Regional mean SPS averages rank SW (4.92 SPS), NE (4.92 SPS), SS (4.45 SPS), NW (4.41 SPS), SE (4.22 SPS), NC (4.04 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-pol-2026-12-11",
       "run_date_utc": "2026-12-11",
       "effective_data_date": "2026-12-11",

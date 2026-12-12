@@ -1,22 +1,22 @@
 {
   "schema_version": "2.0.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-11",
+  "run_date_utc": "2026-12-12",
   "effective_data_date": "2026-12-11",
   "friday_anchor_date": "2026-12-11",
-  "cadence_mode": "friday_rollover_anchor",
+  "cadence_mode": "weekend_friday_carryover_shift",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
-  "is_friday_rollover": true,
-  "weekend_carryover_from_friday": false,
-  "is_weekend": false,
-  "selected_angle_id": "23",
-  "angle_name": "friday_weekly_rollover_anchor",
-  "family": "temporal_rollover_trajectory",
-  "role": "friday_anchor",
-  "opening_class": "rollover_first",
-  "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
-  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+  "is_friday_rollover": false,
+  "weekend_carryover_from_friday": true,
+  "is_weekend": true,
+  "selected_angle_id": "28",
+  "angle_name": "zonal_and_cross_league_benchmark",
+  "family": "weekend_and_quiet_cycle_synthesis",
+  "role": "saturday_deep_dive",
+  "opening_class": "cluster_first",
+  "headline_skeleton": "Weekend Deep-Dive: Regional & Tier Concentration Behind [Command] ([Score] SPS)",
+  "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Bauchi",
@@ -43,7 +43,7 @@
     "08"
   ],
   "excluded_recent_families": [
-    "temporal_rollover_trajectory",
-    "paired_metric_tension"
+    "paired_metric_tension",
+    "temporal_rollover_trajectory"
   ]
 }
