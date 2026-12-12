@@ -2,56 +2,50 @@
 const fs = require("fs");
 const path = require("path");
 
-let Resvg = null;
-try {
-  ({ Resvg } = require("@resvg/resvg-js"));
-} catch (_) {
-  Resvg = null;
-}
-
 const DIPLOMAN_TIMES_URL = "https://www.diplomantimes.com";
 const POLICING_SUBDOMAIN_URL = "https://policingintel.diplomantimes.com";
 const POLICING_TRACKER_URL = "https://policingintel.diplomantimes.com/p/daily-policing-activities-tracker.html";
 const POLICING_MACRO_URL = "https://policingintel.diplomantimes.com/p/daily-policing-macro-intelligence.html";
-const POLICING_REPO_RAW_BASE = "https://raw.githubusercontent.com/tennittes/diploman-policing-intel/main";
 
-const CARD_WIDTH = 1200;
-const CARD_HEIGHT = 600;
-
-// WAT (UTC+1) target windows:
-// footballtally:   06:00–08:00 WAT => 05:00–07:00 UTC (default publish_after: 06:00 UTC)
-// policingintel:   12:00–14:00 WAT => 11:00–13:00 UTC (default publish_after: 12:00 UTC)
-// governancescore: 16:00–18:00 WAT => 15:00–17:00 UTC (default publish_after: 16:00 UTC)
+// Strict publication priority order (WAT = UTC+1):
+// Subdomains (Slots 1–3):
+//   1. footballtally:   06:00 WAT => 05:00 UTC (window 05:00-05:59 UTC)
+//   2. policingintel:   07:00 WAT => 06:00 UTC (window 06:00-06:59 UTC)
+//   3. governancescore: 08:00 WAT => 07:00 UTC (window 07:00-07:59 UTC)
+// Main Domain — www.diplomantimes.com (Slots 4–6):
+//   4. footballtally:   09:00 WAT => 08:00 UTC (window 08:00-08:59 UTC)
+//   5. policingintel:   10:00 WAT => 09:00 UTC (window 09:00-09:59 UTC)
+//   6. governancescore: 11:00 WAT => 10:00 UTC (window 10:00-10:59 UTC)
 const VERTICAL_SCHEDULE_CONFIG = {
   footballtally: {
     prefix: "scored-ftb",
     subdomainPrefix: "sub-ftb",
-    publishAfterTimeUtc: "06:00:00.000Z",
-    subdomainPublishAfterTimeUtc: "08:30:00.000Z",
-    windowUtc: "05:00-07:00 UTC",
-    windowWat: "06:00-08:00 WAT",
-    subdomainWindowUtc: "08:00-10:00 UTC",
-    subdomainWindowWat: "09:00-11:00 WAT"
+    publishAfterTimeUtc: "08:00:00.000Z",
+    subdomainPublishAfterTimeUtc: "05:00:00.000Z",
+    windowUtc: "08:00-08:59 UTC",
+    windowWat: "09:00-09:59 WAT",
+    subdomainWindowUtc: "05:00-05:59 UTC",
+    subdomainWindowWat: "06:00-06:59 WAT"
   },
   policingintel: {
     prefix: "scored-pol",
     subdomainPrefix: "sub-pol",
-    publishAfterTimeUtc: "12:00:00.000Z",
-    subdomainPublishAfterTimeUtc: "14:30:00.000Z",
-    windowUtc: "11:00-13:00 UTC",
-    windowWat: "12:00-14:00 WAT",
-    subdomainWindowUtc: "14:00-16:00 UTC",
-    subdomainWindowWat: "15:00-17:00 WAT"
+    publishAfterTimeUtc: "09:00:00.000Z",
+    subdomainPublishAfterTimeUtc: "06:00:00.000Z",
+    windowUtc: "09:00-09:59 UTC",
+    windowWat: "10:00-10:59 WAT",
+    subdomainWindowUtc: "06:00-06:59 UTC",
+    subdomainWindowWat: "07:00-07:59 WAT"
   },
   governancescore: {
     prefix: "scored-gov",
     subdomainPrefix: "sub-gov",
-    publishAfterTimeUtc: "16:00:00.000Z",
-    subdomainPublishAfterTimeUtc: "18:30:00.000Z",
-    windowUtc: "15:00-17:00 UTC",
-    windowWat: "16:00-18:00 WAT",
-    subdomainWindowUtc: "18:00-20:00 UTC",
-    subdomainWindowWat: "19:00-21:00 WAT"
+    publishAfterTimeUtc: "10:00:00.000Z",
+    subdomainPublishAfterTimeUtc: "07:00:00.000Z",
+    windowUtc: "10:00-10:59 UTC",
+    windowWat: "11:00-11:59 WAT",
+    subdomainWindowUtc: "07:00-07:59 UTC",
+    subdomainWindowWat: "08:00-08:59 WAT"
   }
 };
 
@@ -323,12 +317,12 @@ function getVerticalSchedule(vertical) {
     VERTICAL_SCHEDULE_CONFIG[key] || {
       prefix: `scored-${key || "pol"}`,
       subdomainPrefix: `sub-${key || "pol"}`,
-      publishAfterTimeUtc: "12:00:00.000Z",
-      subdomainPublishAfterTimeUtc: "14:30:00.000Z",
-      windowUtc: "11:00-13:00 UTC",
-      windowWat: "12:00-14:00 WAT",
-      subdomainWindowUtc: "14:00-16:00 UTC",
-      subdomainWindowWat: "15:00-17:00 WAT"
+      publishAfterTimeUtc: "09:00:00.000Z",
+      subdomainPublishAfterTimeUtc: "06:00:00.000Z",
+      windowUtc: "09:00-09:59 UTC",
+      windowWat: "10:00-10:59 WAT",
+      subdomainWindowUtc: "06:00-06:59 UTC",
+      subdomainWindowWat: "07:00-07:59 WAT"
     }
   );
 }
@@ -455,7 +449,7 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
   return tableBlockHtml;
 }
 
-function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot, registryMap = {}) {
+function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap = {}) {
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
   const effectiveDataDate = normalizeUtcDate(
     selection.effective_data_date || metrics.effective_data_date || dateStr,
@@ -521,50 +515,23 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot, r
   let title;
   let summary;
   let leadNarrative;
-  let focusTag;
-  let badgeText;
-  let cardRows;
   let featuredCmdName;
 
   if (modeSelector === 0) {
     featuredCmdName = topCmdName;
-    focusTag = "Subdomain Ledger • 37-Command SPS & Commissioner Audit";
-    badgeText = "37-COMMAND TELEMETRY LEDGER";
     title = `Policing Intel Ledger: ${topCmdName} (${topSpsFmt} SPS) & 37-Command Commissioner Telemetry`;
     summary = `Full 37-jurisdiction Policing Intel ledger led by ${topCmdName} Command under CP ${topCmdCp} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
     leadNarrative = `Updated on ${dataRefPhrase}, the <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> 37-jurisdiction ledger places ${topCmdName} Command—headed by Commissioner of Police ${topCmdCp}—at the top of the Security Performance Score table with ${topSpsFmt} SPS (${formatDelta(topCmd.SPS_delta ?? 0)}) and ${topJtiFmt} JTI, tracked live on the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>.`;
-    cardRows = rankedSps.slice(0, 5).map((r) => ({
-      label: `${r.entity} (${resolveZone(r)})`,
-      sps: Number(r.SPS ?? r.sps ?? 0),
-      jti: Number(r.JTI ?? r.jti ?? 0),
-      delta: Number(r.SPS_delta ?? r.sps_delta ?? 0)
-    }));
   } else if (modeSelector === 1) {
     featuredCmdName = (leadZone.leader && leadZone.leader.entity) || topCmdName;
-    focusTag = "Subdomain Macro • Geopolitical Zone SPS vs. JTI Matrix";
-    badgeText = `${leadZone.zone} & ${secondZone.zone} MACRO MATRIX`;
     title = `Policing Macro Intel: ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) Leads 6-Zone Command Telemetry`;
     summary = `Six-zone Policing Macro Intel matrix ranks ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) ahead of ${secondZone.zoneLabel} (${secondZone.pMean.toFixed(2)} SPS) on ${dataRefPhrase}.`;
     leadNarrative = `Aggregating command-level Security Performance and threat exposure across all six geopolitical zones on ${dataRefPhrase}, <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} SPS mean (anchored by ${featuredCmdName} Command under CP ${resolveCommissionerName(featuredCmdName, registryMap)} at ${formatNum(leadZone.leaderScore, 2)} SPS), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} SPS.`;
-    cardRows = zonesBySps.slice(0, 5).map((z) => ({
-      label: `${z.zoneLabel} (${z.zone})`,
-      sps: z.pMean,
-      jti: z.sMean,
-      delta: Number(z.leader ? z.leader.SPS_delta ?? 0 : 0)
-    }));
   } else {
     featuredCmdName = threatCmdName;
-    focusTag = "Subdomain Watch • Threat Index & Containment Spread";
-    badgeText = "THREAT & CONTAINMENT WATCH";
     title = `Policing Activities Tracker: ${threatCmdName} (${threatJtiFmt} JTI) vs. ${lowThreatName} (${lowThreatJtiFmt} JTI) Watch`;
     summary = `Command threat watch tracks ${threatCmdName} (${threatJtiFmt} JTI) against containment benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
     leadNarrative = `Auditing threat pressure alongside operational enforcement on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> records ${threatCmdName} Command (CP ${threatCmdCp}) at ${threatJtiFmt} on the Jurisdiction Threat Index, contrasting with federation-low threat pressure in ${lowThreatName} (${lowThreatJtiFmt} JTI) while ${topCmdName} leads enforcement at ${topSpsFmt} SPS.`;
-    cardRows = rankedJti.slice(0, 5).map((r) => ({
-      label: `${r.entity} (${resolveZone(r)})`,
-      sps: Number(r.SPS ?? r.sps ?? 0),
-      jti: Number(r.JTI ?? r.jti ?? 0),
-      delta: Number(r.SPS_delta ?? r.sps_delta ?? 0)
-    }));
   }
 
   const featuredCpProfile = resolveCommissionerProfile(featuredCmdName, registryMap);
@@ -592,31 +559,10 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot, r
     `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top Jurisdiction Threat Index readings are logged in ${top3WatchText}. ` +
     `Every state and FCT command is recalibrated daily against operational incident logs and deployment telemetry before updating the 37-jurisdiction sheet below.`;
 
-  let telemetryChartUrl = "";
-  try {
-    const relCardPath = path.posix.join("assets", "cards", `pol-sub-${dateStr}.png`);
-    const absCardPath = path.join(repoRoot || ".", "assets", "cards", `pol-sub-${dateStr}.png`);
-    const pngBuffer = generatePolicingTelemetryCardPng({
-      dateStr,
-      badgeText,
-      focusTag,
-      headline: title,
-      rows: cardRows
-    });
-    if (pngBuffer) {
-      fs.mkdirSync(path.dirname(absCardPath), { recursive: true });
-      fs.writeFileSync(absCardPath, pngBuffer);
-      telemetryChartUrl = `${POLICING_REPO_RAW_BASE}/${relCardPath}`;
-    }
-  } catch (err) {
-    console.warn(`Warning: Could not write Policing subdomain PNG card: ${err.message}`);
-  }
-
   const tableHtml = buildPolicingSubdomainTableHtml(
     jurisdictions,
     effectiveDataDate,
-    registryMap,
-    telemetryChartUrl
+    registryMap
   );
 
   return {
@@ -628,7 +574,6 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, repoRoot, r
     leadNarrative,
     storyBody: [subP1, subP2],
     tableHtml,
-    telemetryChartUrl,
     labels: [
       "Policing Intel",
       "Diploman Policing Intel",
@@ -1126,7 +1071,6 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
       { ...selection, run_date_utc: runDate },
       metrics,
       runDate,
-      repoRoot,
       registryMap
     );
     const subScheduleMeta = resolveScheduleFields(runDate, activeVertical, nowIso, true);
