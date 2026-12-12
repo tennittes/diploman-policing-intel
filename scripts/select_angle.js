@@ -48,14 +48,23 @@ function resolvePolicingCadence(runDateUtc, metrics) {
     ? metrics.effective_data_date || fridayDate
     : metrics.run_date_utc || runDateUtc;
 
+  const mode =
+    metrics.cadence_mode ||
+    (isSaturday
+      ? "weekend_weekly_summary"
+      : isSunday
+        ? "weekend_monthly_cumulative"
+        : isFriday
+          ? "friday_rollover_anchor"
+          : "weekday_active");
+
   return {
-    mode: isWeekend
-      ? "weekend_friday_carryover_shift"
-      : isFriday
-        ? "friday_rollover_anchor"
-        : "weekday_active",
+    mode,
     effective_data_date: effectiveDataDate,
     friday_anchor_date: fridayDate,
+    iso_week: metrics.iso_week || null,
+    week_number: metrics.week_number || null,
+    month_key: metrics.month_key || fridayDate.slice(0, 7),
     is_friday_rollover: isFriday,
     weekend_carryover_from_friday: isWeekend,
     is_weekend: isWeekend,
@@ -219,18 +228,27 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
     ? metrics.leaders.secondary_top_watch
     : [];
 
+  const rollups = metrics.weekend_rollups || {};
+  const weeklySummary = rollups.weekly_summary || {};
+  const monthlyCumulative = rollups.monthly_cumulative || {};
+
   const selection = {
-    schema_version: "2.0.0",
+    schema_version: "2.1.0",
     angle_bank_size: 31,
     run_date_utc: runDateUtc,
     effective_data_date: cadence.effective_data_date,
     friday_anchor_date: cadence.friday_anchor_date,
+    iso_week: cadence.iso_week,
+    week_number: cadence.week_number,
+    month_key: cadence.month_key,
     cadence_mode: cadence.mode,
     vertical: activeVertical,
     domain: contract.domain || "https://www.diplomantimes.com/",
     is_friday_rollover: cadence.is_friday_rollover,
     weekend_carryover_from_friday: cadence.weekend_carryover_from_friday,
     is_weekend: cadence.is_weekend,
+    is_saturday: cadence.is_saturday,
+    is_sunday: cadence.is_sunday,
     selected_angle_id: String(chosen.id),
     angle_name: chosen.name || "",
     family: chosen.family || "general",
@@ -246,6 +264,19 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
       max_negative_delta: Number(metrics.maxNegativeDelta || 0),
       flat_top_watch_count: Number(metrics.flatTopWatchCount || 0),
       threat_watch_count: secondaryWatchList.length
+    },
+    weekend_rollup_context: {
+      weekly_tracked_days: Number(weeklySummary.tracked_days || 0),
+      weekly_top_command:
+        (weeklySummary.top3 && weeklySummary.top3[0] && weeklySummary.top3[0].entity) || null,
+      weekly_top_mean_sps:
+        (weeklySummary.top3 && weeklySummary.top3[0] && weeklySummary.top3[0].weekly_mean_primary) || null,
+      monthly_tracked_days: Number(monthlyCumulative.tracked_days || 0),
+      monthly_top_command:
+        (monthlyCumulative.top3 && monthlyCumulative.top3[0] && monthlyCumulative.top3[0].entity) || null,
+      monthly_top_cumulative_sps:
+        (monthlyCumulative.top3 && monthlyCumulative.top3[0] && monthlyCumulative.top3[0].mtd_cumulative_primary) ||
+        null
     },
     excluded_recent_ids: Array.from(recentIds),
     excluded_recent_families: Array.from(blockedFamilies)
@@ -266,7 +297,7 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
   return {
     selection,
     updatedHistory: {
-      schema_version: "2.0.0",
+      schema_version: "2.1.0",
       vertical: activeVertical,
       entries: nextEntries
     }
