@@ -148,6 +148,15 @@
       "angle_name": "zonal_and_cross_league_benchmark",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "cluster_first"
+    },
+    {
+      "run_date_utc": "2026-12-13",
+      "effective_data_date": "2026-12-11",
+      "vertical": "policingintel",
+      "angle_id": "30",
+      "angle_name": "delivery_and_pressure_audit",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "process_first"
     }
   ]
 }

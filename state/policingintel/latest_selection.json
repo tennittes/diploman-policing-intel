@@ -1,27 +1,27 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-12",
+  "run_date_utc": "2026-12-13",
   "effective_data_date": "2026-12-11",
   "friday_anchor_date": "2026-12-11",
   "iso_week": "2026-W50",
   "week_number": 50,
   "month_key": "2026-12",
-  "cadence_mode": "weekend_weekly_summary",
+  "cadence_mode": "weekend_monthly_cumulative",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": true,
   "is_weekend": true,
-  "is_saturday": true,
-  "is_sunday": false,
-  "selected_angle_id": "28",
-  "angle_name": "zonal_and_cross_league_benchmark",
+  "is_saturday": false,
+  "is_sunday": true,
+  "selected_angle_id": "30",
+  "angle_name": "delivery_and_pressure_audit",
   "family": "weekend_and_quiet_cycle_synthesis",
-  "role": "saturday_deep_dive",
-  "opening_class": "cluster_first",
-  "headline_skeleton": "Weekend Deep-Dive: Regional & Tier Concentration Behind [Command] ([Score] SPS)",
-  "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
+  "role": "sunday_synthesis",
+  "opening_class": "process_first",
+  "headline_skeleton": "Weekly Synthesis: Secondary Risk & Accountability Gaps Around [Command] ([Score] JTI)",
+  "lede_rule": "Sentence 1 evaluates secondary risk, accountability, or lower-table pressure across the week's baseline; Sentence 2 names the contrasting outlier entities.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Bauchi",
@@ -53,10 +53,12 @@
     "15",
     "17",
     "24",
-    "08"
+    "08",
+    "28"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "weekend_and_quiet_cycle_synthesis",
+    "paired_metric_tension"
   ]
 }
