@@ -24,20 +24,20 @@
   "lede_rule": "Sentence 1 frames the midweek shift ahead of the Thursday rollover window; Sentence 2 names the key movers and exact scores.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Ogun",
-    "top_sps": 6.7,
-    "max_positive_delta": 0,
-    "max_negative_delta": 0,
+    "top_command": "Enugu",
+    "top_sps": 6.6,
+    "max_positive_delta": 1.7,
+    "max_negative_delta": -2.6,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 1,
-    "weekly_top_command": "Ogun",
-    "weekly_top_mean_sps": 6.7,
-    "monthly_tracked_days": 10,
+    "weekly_tracked_days": 2,
+    "weekly_top_command": "Enugu",
+    "weekly_top_mean_sps": 6.55,
+    "monthly_tracked_days": 11,
     "monthly_top_command": "Ogun",
-    "monthly_top_cumulative_sps": 55
+    "monthly_top_cumulative_sps": 59.3
   },
   "excluded_recent_ids": [
     "01",

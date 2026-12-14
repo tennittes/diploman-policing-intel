@@ -15,12 +15,12 @@
       "publish_after_utc": "2026-12-14T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2026-12-14T20:32:56.965Z",
-      "queued_at_utc": "2026-12-14T20:32:56.965Z",
+      "prepared_at_utc": "2026-12-14T23:12:37.062Z",
+      "queued_at_utc": "2026-12-14T23:12:37.062Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "policingintel",
-      "state": "Ogun",
-      "commissioner": "Bode Ojajuni",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
       "source_domain": "https://policingintel.diplomantimes.com/",
       "angle_id": "22",
       "angle_name": "midweek_inflection_point",
@@ -30,43 +30,43 @@
       "lede_rule": "Sentence 1 frames the midweek shift ahead of the Thursday rollover window; Sentence 2 names the key movers and exact scores.",
       "policing_context": {
         "jurisdiction_count": 37,
-        "top_command": "Ogun",
-        "top_sps": 6.7,
-        "max_positive_delta": 0,
-        "max_negative_delta": 0,
+        "top_command": "Enugu",
+        "top_sps": 6.6,
+        "max_positive_delta": 1.7,
+        "max_negative_delta": -2.6,
         "flat_top_watch_count": 3,
         "threat_watch_count": 3
       },
       "weekend_rollup_context": {
-        "weekly_tracked_days": 1,
-        "weekly_top_command": "Ogun",
-        "weekly_top_mean_sps": 6.7,
-        "monthly_tracked_days": 10,
+        "weekly_tracked_days": 2,
+        "weekly_top_command": "Enugu",
+        "weekly_top_mean_sps": 6.55,
+        "monthly_tracked_days": 11,
         "monthly_top_command": "Ogun",
-        "monthly_top_cumulative_sps": 55
+        "monthly_top_cumulative_sps": 59.3
       },
-      "title": "Midweek Tactical Operations Shift Command Baselines Across SE Jurisdictions",
-      "summary": "Midweek SPS shifts span 0 to 0 behind leader Ogun (6.7 SPS).",
-      "social_excerpt": "Midweek Tactical Operations Shift Command Baselines Across SE Jurisdictions\n\nMidweek SPS shifts span 0 to 0 behind leader Ogun (6.7 SPS).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "title": "Midweek Tactical Operations Shift Command Baselines Across SW Jurisdictions",
+      "summary": "Midweek SPS shifts span -2.6 to +1.7 behind leader Enugu (6.6 SPS).",
+      "social_excerpt": "Midweek Tactical Operations Shift Command Baselines Across SW Jurisdictions\n\nMidweek SPS shifts span -2.6 to +1.7 behind leader Enugu (6.6 SPS).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
         "Policing Intel",
-        "Ogun",
+        "Enugu",
         "Angle 22"
       ],
       "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1D7mLXYBOeF2iaRGsv8Xm3SsvZrLrisXWN88BMVst0OkrrdOKXfNpljWkEgdsXujbk5IhV3JoBuwyD33kyG6IGjaqKXaAnC6LvgFTULy4AJjURhhzl-rlHNnHWN1263d1VspYm-I-RNQKjyKIFVyvninujUSYRgBExElZriy1SyLBgEhREskqfRFOEcM/s720-rw/Bode%20Ojajuni%20CP%20Ogun%20State.png",
-        "alt": "Ogun State Commissioner of Police Bode Ojajuni",
-        "aria_label": "Ogun State Commissioner of Police Bode Ojajuni Policing Intelligence",
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
         "target_url": "https://policingintel.diplomantimes.com"
       },
-      "lead_narrative": "Midweek telemetry across all 37 jurisdictions on 2026-12-14 records SPS shifts ranging from 0 to 0, with Ogun (0) posting the sharpest gain behind Ogun (6.7 SPS).",
+      "lead_narrative": "Midweek telemetry across all 37 jurisdictions on 2026-12-14 records SPS shifts ranging from -2.6 to +1.7, with Osun (+1.7) posting the sharpest gain behind Enugu (6.6 SPS).",
       "story_body": [
-        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-14 stand at 1. Ogun (6.7 SPS, 0), 2. Edo (6.6 SPS, 0), and 3. Delta (6.6 SPS, 0). Ogun holds a 0.1-point margin over Edo in the primary ranking.",
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-14 stand at 1. Enugu (6.6 SPS, +0.1), 2. Lagos (6.2 SPS, +0.1), and 3. Osun (5.7 SPS, +1.7). Enugu holds a 0.4-point margin over Lagos in the primary ranking.",
         "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.",
-        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Taraba (4.0 SPS, 0), and Sokoto (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-14.",
-        "Regional mean SPS averages rank SE (5.80 SPS), SS (5.30 SPS), SW (5.07 SPS), NW (4.71 SPS), NE (4.32 SPS), NC (4.03 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, -1.2), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-14.",
+        "Regional mean SPS averages rank SW (4.90 SPS), SE (4.66 SPS), SS (4.18 SPS), NC (4.11 SPS), NE (4.05 SPS), NW (4.03 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
     },
     {
