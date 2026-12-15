@@ -24,20 +24,20 @@
   "lede_rule": "Sentence 1 highlights the unchanged baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes where active movement occurred elsewhere in the table.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Enugu",
-    "top_sps": 6.6,
-    "max_positive_delta": 1.7,
-    "max_negative_delta": -2.6,
+    "top_command": "Osun",
+    "top_sps": 6.1,
+    "max_positive_delta": 0.4,
+    "max_negative_delta": -2.2,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 2,
+    "weekly_tracked_days": 3,
     "weekly_top_command": "Enugu",
-    "weekly_top_mean_sps": 6.55,
-    "monthly_tracked_days": 11,
+    "weekly_top_mean_sps": 6.3,
+    "monthly_tracked_days": 12,
     "monthly_top_command": "Ogun",
-    "monthly_top_cumulative_sps": 59.3
+    "monthly_top_cumulative_sps": 63.3
   },
   "excluded_recent_ids": [
     "01",

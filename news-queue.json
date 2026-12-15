@@ -15,8 +15,8 @@
       "publish_after_utc": "2026-12-15T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2026-12-15T07:25:49.393Z",
-      "queued_at_utc": "2026-12-15T07:25:49.393Z",
+      "prepared_at_utc": "2026-12-15T23:22:18.898Z",
+      "queued_at_utc": "2026-12-15T23:22:18.898Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "policingintel",
       "state": "Borno",
@@ -30,20 +30,20 @@
       "lede_rule": "Sentence 1 highlights the unchanged baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes where active movement occurred elsewhere in the table.",
       "policing_context": {
         "jurisdiction_count": 37,
-        "top_command": "Enugu",
-        "top_sps": 6.6,
-        "max_positive_delta": 1.7,
-        "max_negative_delta": -2.6,
+        "top_command": "Osun",
+        "top_sps": 6.1,
+        "max_positive_delta": 0.4,
+        "max_negative_delta": -2.2,
         "flat_top_watch_count": 3,
         "threat_watch_count": 3
       },
       "weekend_rollup_context": {
-        "weekly_tracked_days": 2,
+        "weekly_tracked_days": 3,
         "weekly_top_command": "Enugu",
-        "weekly_top_mean_sps": 6.55,
-        "monthly_tracked_days": 11,
+        "weekly_top_mean_sps": 6.3,
+        "monthly_tracked_days": 12,
         "monthly_top_command": "Ogun",
-        "monthly_top_cumulative_sps": 59.3
+        "monthly_top_cumulative_sps": 63.3
       },
       "title": "Threat Baselines Hold Unchanged at 5.5 JTI in Borno and Zamfara",
       "summary": "Threat watch baselines held steady at 5.5 JTI in Borno and Zamfara on 2026-12-15.",
@@ -61,12 +61,12 @@
         "aria_label": "Borno State Commissioner of Police Naziru Abdulmajid Policing Intelligence",
         "target_url": "https://policingintel.diplomantimes.com"
       },
-      "lead_narrative": "Elevated threat baselines held steady at 5.5 JTI in Borno alongside Zamfara on 2026-12-15, while active enforcement movement lifted Osun by +1.7 SPS.",
+      "lead_narrative": "Elevated threat baselines held steady at 5.5 JTI in Borno alongside Zamfara on 2026-12-15, while active enforcement movement lifted Osun by +0.4 SPS.",
       "story_body": [
-        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-15 stand at 1. Enugu (6.6 SPS, +0.1), 2. Lagos (6.2 SPS, +0.1), and 3. Osun (5.7 SPS, +1.7). Enugu holds a 0.4-point margin over Lagos in the primary ranking.",
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-15 stand at 1. Osun (6.1 SPS, +0.4), 2. Enugu (5.8 SPS, 0), and 3. Delta (4.5 SPS, -0.6). Osun holds a 0.3-point margin over Enugu in the primary ranking.",
         "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.",
-        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, -1.2), and Taraba (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-15.",
-        "Regional mean SPS averages rank SW (4.90 SPS), SE (4.66 SPS), SS (4.18 SPS), NC (4.11 SPS), NE (4.05 SPS), NW (4.03 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Sokoto (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-15.",
+        "Regional mean SPS averages rank SE (4.44 SPS), SW (4.42 SPS), SS (4.18 SPS), NE (4.13 SPS), NC (4.10 SPS), NW (4.06 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
     },
     {
