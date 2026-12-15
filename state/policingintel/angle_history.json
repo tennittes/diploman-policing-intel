@@ -166,6 +166,15 @@
       "angle_name": "midweek_inflection_point",
       "family": "temporal_rollover_trajectory",
       "opening_class": "qualifier_first"
+    },
+    {
+      "run_date_utc": "2026-12-15",
+      "effective_data_date": "2026-12-15",
+      "vertical": "policingintel",
+      "angle_id": "03",
+      "angle_name": "chronic_baseline_stagnation",
+      "family": "baseline_deviations",
+      "opening_class": "metric_first"
     }
   ]
 }
