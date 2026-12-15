@@ -339,7 +339,7 @@ function normalizeWeeklyRow(r, defaultDays = 5) {
     days_tracked: Number(r.days_tracked ?? r.tracked_days ?? defaultDays),
     weekly_mean_primary: Number(r.weekly_mean_primary ?? r.weekly_mean ?? r.SPS ?? r.sps ?? 0),
     weekly_net_delta: Number(r.weekly_net_delta ?? r.SPS_delta ?? r.sps_delta ?? 0),
-    friday_score: Number(r.friday_score ?? r.SPS ?? r.sps ?? 0),
+    friday_score: Number(r.friday_score ?? r.friday_primary ?? r.SPS ?? r.sps ?? 0),
     secondary_mean: Number(r.secondary_mean ?? r.weekly_mean_secondary ?? r.JTI ?? r.jti ?? 0),
     headline: String(r.headline || "").trim()
   };
@@ -352,7 +352,7 @@ function normalizeMonthlyRow(r, defaultDays = 9) {
     days_tracked: Number(r.days_tracked ?? r.tracked_days ?? defaultDays),
     mtd_mean_primary: Number(r.mtd_mean_primary ?? r.mtd_mean ?? r.SPS ?? r.sps ?? 0),
     mtd_net_delta: Number(r.mtd_net_delta ?? r.SPS_delta ?? r.sps_delta ?? 0),
-    friday_score: Number(r.friday_score ?? r.SPS ?? r.sps ?? 0),
+    friday_score: Number(r.friday_score ?? r.friday_primary ?? r.SPS ?? r.sps ?? 0),
     mtd_secondary_mean: Number(r.mtd_secondary_mean ?? r.JTI ?? r.jti ?? 0),
     headline: String(r.headline || "").trim()
   };
@@ -403,6 +403,7 @@ function resolveRollupContext(selection, metrics, runDate) {
     rollups.week_end_date ||
       rollups.week_ending_friday ||
       legacyWeekly.week_end_date ||
+      legacyWeekly.week_ending_date ||
       legacyWeekly.week_ending_friday ||
       rollupCtxRaw.week_end_date ||
       rollupCtxRaw.week_ending_friday ||
@@ -434,6 +435,8 @@ function resolveRollupContext(selection, metrics, runDate) {
     ? rollups.weekly_rankings
     : Array.isArray(legacyWeekly.rankings) && legacyWeekly.rankings.length
     ? legacyWeekly.rankings
+    : Array.isArray(legacyWeekly.jurisdictions) && legacyWeekly.jurisdictions.length
+    ? legacyWeekly.jurisdictions
     : Array.isArray(rollups.weekly_top3) && rollups.weekly_top3.length
     ? rollups.weekly_top3
     : Array.isArray(legacyWeekly.top3) && legacyWeekly.top3.length
@@ -452,6 +455,8 @@ function resolveRollupContext(selection, metrics, runDate) {
 
   const rawWeeklyBottom3 = Array.isArray(rollups.weekly_bottom3) && rollups.weekly_bottom3.length
     ? rollups.weekly_bottom3.map((r) => normalizeWeeklyRow(r, trackedDaysWeek))
+    : Array.isArray(legacyWeekly.bottom3) && legacyWeekly.bottom3.length
+    ? legacyWeekly.bottom3.map((r) => normalizeWeeklyRow(r, trackedDaysWeek))
     : [...weeklyRankings].sort((a, b) => a.weekly_mean_primary - b.weekly_mean_primary || a.weekly_net_delta - b.weekly_net_delta).slice(0, 3);
 
   const rawWeeklyMover = rollups.weekly_top_mover || legacyWeekly.top_mover;
@@ -470,7 +475,7 @@ function resolveRollupContext(selection, metrics, runDate) {
         .map((z) => ({
           zone: z.zone,
           zone_mean_score: Number(z.mean_score ?? z.zone_mean_score ?? 0),
-          entity_count: Number(z.entity_count ?? 0)
+          entity_count: Number(z.entity_count ?? z.jurisdiction_count ?? 0)
         }))
         .sort((a, b) => b.zone_mean_score - a.zone_mean_score)
     : computeZoneStats(weeklyRankings, {
@@ -485,6 +490,8 @@ function resolveRollupContext(selection, metrics, runDate) {
     ? rollups.monthly_rankings
     : Array.isArray(legacyMonthly.rankings) && legacyMonthly.rankings.length
     ? legacyMonthly.rankings
+    : Array.isArray(legacyMonthly.jurisdictions) && legacyMonthly.jurisdictions.length
+    ? legacyMonthly.jurisdictions
     : Array.isArray(rollups.monthly_top3) && rollups.monthly_top3.length
     ? rollups.monthly_top3
     : Array.isArray(legacyMonthly.top3) && legacyMonthly.top3.length
@@ -503,6 +510,8 @@ function resolveRollupContext(selection, metrics, runDate) {
 
   const rawMonthlyBottom3 = Array.isArray(rollups.monthly_bottom3) && rollups.monthly_bottom3.length
     ? rollups.monthly_bottom3.map((r) => normalizeMonthlyRow(r, trackedDaysMonth))
+    : Array.isArray(legacyMonthly.bottom3) && legacyMonthly.bottom3.length
+    ? legacyMonthly.bottom3.map((r) => normalizeMonthlyRow(r, trackedDaysMonth))
     : [...monthlyRankings].sort((a, b) => a.mtd_mean_primary - b.mtd_mean_primary || a.mtd_net_delta - b.mtd_net_delta).slice(0, 3);
 
   const rawMonthlyMover = rollups.monthly_top_mover || legacyMonthly.top_mover;
@@ -521,7 +530,7 @@ function resolveRollupContext(selection, metrics, runDate) {
         .map((z) => ({
           zone: z.zone,
           zone_mean_score: Number(z.mean_score ?? z.zone_mean_score ?? z.mean_cumulative ?? 0),
-          entity_count: Number(z.entity_count ?? 0)
+          entity_count: Number(z.entity_count ?? z.jurisdiction_count ?? 0)
         }))
         .sort((a, b) => b.zone_mean_score - a.zone_mean_score)
     : computeZoneStats(monthlyRankings, {
@@ -840,6 +849,12 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
   const lowestJti = jurisdictions
     .slice()
     .sort((a, b) => Number(a.JTI ?? a.jti ?? 0) - Number(b.JTI ?? b.jti ?? 0));
+  const sortedByPosDelta = jurisdictions
+    .slice()
+    .sort((a, b) => Number(b.SPS_delta ?? b.sps_delta ?? 0) - Number(a.SPS_delta ?? a.sps_delta ?? 0));
+  const sortedByNegDelta = jurisdictions
+    .slice()
+    .sort((a, b) => Number(a.SPS_delta ?? a.sps_delta ?? 0) - Number(b.SPS_delta ?? b.sps_delta ?? 0));
 
   const topCmd = rankedSps[0] || {
     entity: metrics.top_primary_entity || "Lagos",
@@ -850,7 +865,10 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
   };
   const secondCmd = rankedSps[1] || topCmd;
   const topThreatCmd = rankedJti[0] || topCmd;
+  const secondThreatCmd = rankedJti[1] || topThreatCmd;
   const lowestThreatCmd = lowestJti[0] || topCmd;
+  const leadMover = sortedByPosDelta[0] || topCmd;
+  const dropper = sortedByNegDelta[0] || secondCmd;
 
   const zoneStats = computeZoneStats(jurisdictions, {
     primaryKeys: ["SPS", "sps", "sps_score", "score", "primary_score"],
@@ -871,7 +889,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
     .split("")
     .reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, Number(angleId) || 11);
 
-  const modeSelector = daySeed % 3;
+  const modeSelector = (daySeed + Number(angleId || 1)) % 5;
   const topCmdName = topCmd.entity || "Lagos";
   const topCmdCp = resolveCommissionerName(topCmdName, registryMap);
   const topSpsFmt = formatNum(topCmd.SPS ?? topCmd.sps ?? 0, 2);
@@ -879,8 +897,18 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
   const threatCmdName = topThreatCmd.entity || "Borno";
   const threatCmdCp = resolveCommissionerName(threatCmdName, registryMap);
   const threatJtiFmt = formatNum(topThreatCmd.JTI ?? topThreatCmd.jti ?? 0, 2);
+  const secondThreatName = secondThreatCmd.entity || "Zamfara";
+  const secondThreatJtiFmt = formatNum(secondThreatCmd.JTI ?? secondThreatCmd.jti ?? 0, 2);
   const lowThreatName = lowestThreatCmd.entity || "Osun";
   const lowThreatJtiFmt = formatNum(lowestThreatCmd.JTI ?? lowestThreatCmd.jti ?? 0, 2);
+  const moverName = leadMover.entity || topCmdName;
+  const moverCp = resolveCommissionerName(moverName, registryMap);
+  const moverSpsFmt = formatNum(leadMover.SPS ?? leadMover.sps ?? 0, 2);
+  const moverDeltaFmt = formatDelta(leadMover.SPS_delta ?? leadMover.sps_delta ?? 0);
+  const dropperName = dropper.entity || secondCmd.entity || topCmdName;
+  const dropperCp = resolveCommissionerName(dropperName, registryMap);
+  const dropperSpsFmt = formatNum(dropper.SPS ?? dropper.sps ?? 0, 2);
+  const dropperDeltaFmt = formatDelta(dropper.SPS_delta ?? dropper.sps_delta ?? 0);
 
   let title;
   let summary;
@@ -949,21 +977,31 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
         (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity, registryMap)}, ${formatNum(r.mtd_secondary_mean, 2)} avg JTI)`
       )}. Inspect the complete 37-jurisdiction average and shift ledger below.`;
   } else {
-    if (modeSelector === 0) {
+    if (angleId === "03" || modeSelector === 4) {
+      featuredCmdName = threatCmdName;
+      title = `Policing Threat Baseline Ledger (${dataRefPhrase}): ${threatCmdName} (${threatJtiFmt} JTI) & ${secondThreatName} (${secondThreatJtiFmt} JTI) Hold Steady`;
+      summary = `Chronic threat baseline watch tracks ${threatCmdName} (${threatJtiFmt} JTI) and ${secondThreatName} (${secondThreatJtiFmt} JTI) alongside SPS leader ${topCmdName} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
+      leadNarrative = `Monitoring persistent secondary threat baselines on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> records ${threatCmdName} Command (CP ${threatCmdCp}) unchanged at ${threatJtiFmt} JTI alongside ${secondThreatName} (${secondThreatJtiFmt} JTI), while ${topCmdName} Command (CP ${topCmdCp}) leads national enforcement at ${topSpsFmt} SPS.`;
+    } else if (modeSelector === 0) {
       featuredCmdName = topCmdName;
-      title = `Policing Intel Ledger: ${topCmdName} (${topSpsFmt} SPS) & 37-Command Commissioner Telemetry`;
+      title = `Policing Intel Ledger (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Leads 37-Command Telemetry`;
       summary = `Full 37-jurisdiction Policing Intel ledger led by ${topCmdName} Command under CP ${topCmdCp} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
       leadNarrative = `Updated on ${dataRefPhrase}, the <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> 37-jurisdiction ledger places ${topCmdName} Command—headed by Commissioner of Police ${topCmdCp}—at the top of the Security Performance Score table with ${topSpsFmt} SPS (${formatDelta(topCmd.SPS_delta ?? 0)}) and ${topJtiFmt} JTI, tracked live on the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>.`;
     } else if (modeSelector === 1) {
       featuredCmdName = (leadZone.leader && leadZone.leader.entity) || topCmdName;
-      title = `Policing Macro Intel: ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) Leads 6-Zone Command Telemetry`;
+      title = `Policing Macro Intel (${dataRefPhrase}): ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) Leads 6-Zone Matrix`;
       summary = `Six-zone Policing Macro Intel matrix ranks ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) ahead of ${secondZone.zoneLabel} (${secondZone.pMean.toFixed(2)} SPS) on ${dataRefPhrase}.`;
       leadNarrative = `Aggregating command-level Security Performance and threat exposure across all six geopolitical zones on ${dataRefPhrase}, <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} SPS mean (anchored by ${featuredCmdName} Command under CP ${resolveCommissionerName(featuredCmdName, registryMap)} at ${formatNum(leadZone.leaderScore, 2)} SPS), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} SPS.`;
+    } else if (modeSelector === 2) {
+      featuredCmdName = moverName;
+      title = `Policing Shift Ledger (${dataRefPhrase}): ${moverName} Climbs ${moverDeltaFmt} to ${moverSpsFmt} SPS Behind ${topCmdName}`;
+      summary = `Command momentum ledger highlights ${moverName} (${moverDeltaFmt} to ${moverSpsFmt} SPS) alongside frontrunner ${topCmdName} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
+      leadNarrative = `Tracking single-session operational momentum on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> highlights ${moverName} Command (CP ${moverCp}) for the sharpest upward SPS shift at ${moverDeltaFmt} (reaching ${moverSpsFmt} SPS), closing ground behind national leader ${topCmdName} (${topSpsFmt} SPS) as contractions hit ${dropperName} (${dropperDeltaFmt} to ${dropperSpsFmt} SPS).`;
     } else {
-      featuredCmdName = threatCmdName;
-      title = `Policing Activities Tracker: ${threatCmdName} (${threatJtiFmt} JTI) vs. ${lowThreatName} (${lowThreatJtiFmt} JTI) Watch`;
-      summary = `Command threat watch tracks ${threatCmdName} (${threatJtiFmt} JTI) against containment benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
-      leadNarrative = `Auditing threat pressure alongside operational enforcement on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> records ${threatCmdName} Command (CP ${threatCmdCp}) at ${threatJtiFmt} on the Jurisdiction Threat Index, contrasting with federation-low threat pressure in ${lowThreatName} (${lowThreatJtiFmt} JTI) while ${topCmdName} leads enforcement at ${topSpsFmt} SPS.`;
+      featuredCmdName = dropperName;
+      title = `Policing Activities Tracker (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Holds Lead as ${dropperName} Shifts ${dropperDeltaFmt}`;
+      summary = `Command telemetry contrasts frontrunner ${topCmdName} (${topSpsFmt} SPS) and ${dropperName} (${dropperDeltaFmt} SPS) against low-threat benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
+      leadNarrative = `Auditing operational shifts alongside threat containment on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> shows ${topCmdName} Command (CP ${topCmdCp}) holding first place at ${topSpsFmt} SPS while ${dropperName} Command (CP ${dropperCp}) adjusts ${dropperDeltaFmt} to ${dropperSpsFmt} SPS and ${lowThreatName} maintains a federation-low ${lowThreatJtiFmt} JTI.`;
     }
 
     const regionalSentence = buildRegionalMeanBullet(jurisdictions, {
