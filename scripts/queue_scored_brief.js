@@ -654,6 +654,10 @@ function escapeXml(str) {
 }
 
 function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {}, rollupCtx = null) {
+  const footerHtml = `<div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; line-height: 1.4; color: #475569;">
+    Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
+  </div>`;
+
   // SATURDAY WEEKLY ROLLUP TABLE (MON-FRI AVERAGES & DELTAS)
   if (rollupCtx && rollupCtx.isSaturdayWeekly && Array.isArray(rollupCtx.weekly.rankings) && rollupCtx.weekly.rankings.length) {
     const wLabel = rollupCtx.isoWeek || "Weekly";
@@ -671,43 +675,43 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
 
         return `
         <tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 9px 11px; font-size: 12.5px; color: #64748b; font-weight: 700;">#${idx + 1}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${escapeXml(entity)}</td>
-          <td style="padding: 9px 11px; font-size: 12px; color: #0369a1; font-weight: 700;">${zone}</td>
-          <td style="padding: 9px 11px; font-size: 12.5px; color: #334155;">CP ${cp}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${meanSps}</td>
-          <td style="padding: 9px 11px; font-size: 12.5px; color: ${deltaColor}; font-weight: 700;">${netDelta}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #334155;">${friClose}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #334155;">${avgJti}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: #64748b; font-weight: 700; white-space: nowrap;">#${idx + 1}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap; position: sticky; left: 0; z-index: 2; background: ${bg}; box-shadow: 2px 0 4px rgba(15,23,42,0.06);">${escapeXml(entity)}</td>
+          <td style="padding: 8px 10px; font-size: 12px; color: #0369a1; font-weight: 700; white-space: nowrap;">${zone}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: #334155; white-space: nowrap;">CP ${cp}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap;">${meanSps}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: ${deltaColor}; font-weight: 700; white-space: nowrap;">${netDelta}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #334155; white-space: nowrap;">${friClose}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #334155; white-space: nowrap;">${avgJti}</td>
         </tr>`;
       })
       .join("");
 
     return `
-    <div style="margin: 20px 0 24px; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
-      <div style="background: #091326; color: #ffffff; padding: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
+    <div style="margin: 20px 0 24px; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #ffffff;">
+      <div style="background: #091326; color: #ffffff; padding: 11px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; line-height: 1.35;">
         DIPLOMAN POLICING INTEL: WEEKLY AVERAGE & SHIFT LEDGER (${escapeXml(wLabel)} | ${escapeXml(rollupCtx.weekStartDate)} to ${escapeXml(rollupCtx.weekEndDate)} | ${rollupCtx.weekly.tracked_days} Sessions)
       </div>
-      <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-        <thead>
-          <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
-            <th style="padding: 10px 11px;">Rank</th>
-            <th style="padding: 10px 11px;">Jurisdiction</th>
-            <th style="padding: 10px 11px;">Zone</th>
-            <th style="padding: 10px 11px;">Commissioner of Police</th>
-            <th style="padding: 10px 11px;">Weekly Avg SPS</th>
-            <th style="padding: 10px 11px;">Weekly Net Δ</th>
-            <th style="padding: 10px 11px;">Fri Close</th>
-            <th style="padding: 10px 11px;">Avg JTI</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
-      </table>
-      <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
-        Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
+      <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
+              <th style="padding: 9px 10px; white-space: nowrap;">Rank</th>
+              <th style="padding: 9px 10px; white-space: nowrap; position: sticky; left: 0; z-index: 3; background: #f1f5f9; box-shadow: 2px 0 4px rgba(15,23,42,0.06);">Jurisdiction</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Zone</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Commissioner of Police</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Weekly Avg SPS</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Weekly Net Δ</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Fri Close</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Avg JTI</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
       </div>
+      ${footerHtml}
     </div>
   `.trim();
   }
@@ -728,43 +732,43 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
 
         return `
         <tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 9px 11px; font-size: 12.5px; color: #64748b; font-weight: 700;">#${idx + 1}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${escapeXml(entity)}</td>
-          <td style="padding: 9px 11px; font-size: 12px; color: #0369a1; font-weight: 700;">${zone}</td>
-          <td style="padding: 9px 11px; font-size: 12.5px; color: #334155;">CP ${cp}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${meanSps}</td>
-          <td style="padding: 9px 11px; font-size: 12.5px; color: ${deltaColor}; font-weight: 700;">${netDelta}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #334155;">${friClose}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #334155;">${avgJti}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: #64748b; font-weight: 700; white-space: nowrap;">#${idx + 1}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap; position: sticky; left: 0; z-index: 2; background: ${bg}; box-shadow: 2px 0 4px rgba(15,23,42,0.06);">${escapeXml(entity)}</td>
+          <td style="padding: 8px 10px; font-size: 12px; color: #0369a1; font-weight: 700; white-space: nowrap;">${zone}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: #334155; white-space: nowrap;">CP ${cp}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap;">${meanSps}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: ${deltaColor}; font-weight: 700; white-space: nowrap;">${netDelta}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #334155; white-space: nowrap;">${friClose}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #334155; white-space: nowrap;">${avgJti}</td>
         </tr>`;
       })
       .join("");
 
     return `
-    <div style="margin: 20px 0 24px; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
-      <div style="background: #091326; color: #ffffff; padding: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
+    <div style="margin: 20px 0 24px; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #ffffff;">
+      <div style="background: #091326; color: #ffffff; padding: 11px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; line-height: 1.35;">
         DIPLOMAN POLICING INTEL: MONTH-TO-DATE AVERAGE & SHIFT LEDGER (${escapeXml(rollupCtx.monthKey)} | Through ${escapeXml(rollupCtx.monthly.end_date)} | ${rollupCtx.monthly.tracked_days} Sessions)
       </div>
-      <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-        <thead>
-          <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
-            <th style="padding: 10px 11px;">Rank</th>
-            <th style="padding: 10px 11px;">Jurisdiction</th>
-            <th style="padding: 10px 11px;">Zone</th>
-            <th style="padding: 10px 11px;">Commissioner of Police</th>
-            <th style="padding: 10px 11px;">MTD Avg SPS</th>
-            <th style="padding: 10px 11px;">MTD Net Δ</th>
-            <th style="padding: 10px 11px;">Fri Close</th>
-            <th style="padding: 10px 11px;">Avg JTI</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
-      </table>
-      <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
-        Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
+      <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
+              <th style="padding: 9px 10px; white-space: nowrap;">Rank</th>
+              <th style="padding: 9px 10px; white-space: nowrap; position: sticky; left: 0; z-index: 3; background: #f1f5f9; box-shadow: 2px 0 4px rgba(15,23,42,0.06);">Jurisdiction</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Zone</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Commissioner of Police</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">MTD Avg SPS</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">MTD Net Δ</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Fri Close</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Avg JTI</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
       </div>
+      ${footerHtml}
     </div>
   `.trim();
   }
@@ -786,43 +790,44 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
       const jtiVal = formatNum(row.JTI ?? row.jti ?? 0, 2);
       const jtiDelta = formatDelta(row.JTI_delta ?? row.jti_delta ?? 0);
       const deltaColor = Number(row.SPS_delta ?? 0) >= 0 ? "#047857" : "#b45309";
+      const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
 
       return `
-        <tr style="border-bottom: 1px solid #e2e8f0;">
-          <td style="padding: 9px 11px; font-size: 12.5px; color: #64748b; font-weight: 700;">#${idx + 1}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${escapeXml(entity)}</td>
-          <td style="padding: 9px 11px; font-size: 12px; color: #0369a1; font-weight: 700;">${zone}</td>
-          <td style="padding: 9px 11px; font-size: 12.5px; color: #334155;">CP ${cp}</td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #0f172a; font-weight: 700;">${spsVal} <span style="color: ${deltaColor}; font-size: 11.5px;">(${spsDelta})</span></td>
-          <td style="padding: 9px 11px; font-size: 13px; color: #334155;">${jtiVal} <span style="color: #64748b; font-size: 11.5px;">(${jtiDelta})</span></td>
+        <tr style="background: ${bg}; border-bottom: 1px solid #e2e8f0;">
+          <td style="padding: 8px 10px; font-size: 12.5px; color: #64748b; font-weight: 700; white-space: nowrap;">#${idx + 1}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap; position: sticky; left: 0; z-index: 2; background: ${bg}; box-shadow: 2px 0 4px rgba(15,23,42,0.06);">${escapeXml(entity)}</td>
+          <td style="padding: 8px 10px; font-size: 12px; color: #0369a1; font-weight: 700; white-space: nowrap;">${zone}</td>
+          <td style="padding: 8px 10px; font-size: 12.5px; color: #334155; white-space: nowrap;">CP ${cp}</td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #0f172a; font-weight: 700; white-space: nowrap;">${spsVal} <span style="color: ${deltaColor}; font-size: 11.5px;">(${spsDelta})</span></td>
+          <td style="padding: 8px 10px; font-size: 13px; color: #334155; white-space: nowrap;">${jtiVal} <span style="color: #64748b; font-size: 11.5px;">(${jtiDelta})</span></td>
         </tr>
       `;
     })
     .join("");
 
   return `
-    <div style="margin: 20px 0 24px; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff;">
-      <div style="background: #091326; color: #ffffff; padding: 12px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px;">
+    <div style="margin: 20px 0 24px; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #ffffff;">
+      <div style="background: #091326; color: #ffffff; padding: 11px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; line-height: 1.35;">
         DIPLOMAN POLICING INTEL: 37-JURISDICTION COMMAND & TELEMETRY LEDGER (${escapeXml(dateStr)} UTC)
       </div>
-      <table style="width: 100%; border-collapse: collapse; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-        <thead>
-          <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
-            <th style="padding: 10px 11px;">Rank</th>
-            <th style="padding: 10px 11px;">Jurisdiction</th>
-            <th style="padding: 10px 11px;">Zone</th>
-            <th style="padding: 10px 11px;">Commissioner of Police</th>
-            <th style="padding: 10px 11px;">SPS (Delta)</th>
-            <th style="padding: 10px 11px;">JTI (Delta)</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rowsHtml}
-        </tbody>
-      </table>
-      <div style="padding: 10px 14px; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 12px; color: #475569;">
-        Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
+      <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; line-height: 1.35; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          <thead>
+            <tr style="background: #f1f5f9; border-bottom: 2px solid #cbd5e1; color: #1e293b; font-size: 11.5px; text-transform: uppercase;">
+              <th style="padding: 9px 10px; white-space: nowrap;">Rank</th>
+              <th style="padding: 9px 10px; white-space: nowrap; position: sticky; left: 0; z-index: 3; background: #f1f5f9; box-shadow: 2px 0 4px rgba(15,23,42,0.06);">Jurisdiction</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Zone</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">Commissioner of Police</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">SPS (Delta)</th>
+              <th style="padding: 9px 10px; white-space: nowrap;">JTI (Delta)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
       </div>
+      ${footerHtml}
     </div>
   `.trim();
 }
