@@ -360,6 +360,7 @@ function normalizeMonthlyRow(r, defaultDays = 9) {
 
 function resolveRollupContext(selection, metrics, runDate) {
   const dow = getUtcDow(runDate);
+  const isWeekendDay = dow === 0 || dow === 6;
   const role = String(selection.role || "").toLowerCase();
   const rollupCtxRaw =
     selection.weekend_rollup_context ||
@@ -377,22 +378,24 @@ function resolveRollupContext(selection, metrics, runDate) {
         : "weekday_active");
 
   const isSaturdayWeekly =
-    role === "saturday_weekly_summary" ||
-    cadenceMode === "weekend_weekly_summary" ||
-    summaryType === "weekly_ending_friday" ||
-    (angleId >= 26 && angleId <= 28) ||
-    dow === 6;
+    isWeekendDay &&
+    (dow === 6 ||
+      role === "saturday_weekly_summary" ||
+      cadenceMode === "weekend_weekly_summary" ||
+      summaryType === "weekly_ending_friday" ||
+      (angleId >= 26 && angleId <= 28));
 
   const isSundayMonthly =
+    isWeekendDay &&
     !isSaturdayWeekly &&
-    (role === "sunday_monthly_average" ||
+    (dow === 0 ||
+      role === "sunday_monthly_average" ||
       role === "sunday_monthly_cumulative" ||
       cadenceMode === "weekend_monthly_average" ||
       cadenceMode === "weekend_monthly_cumulative" ||
       summaryType === "monthly_average_shift_mtd" ||
       summaryType === "monthly_cumulative_mtd" ||
-      (angleId >= 29 && angleId <= 31) ||
-      dow === 0);
+      (angleId >= 29 && angleId <= 31));
 
   const rollups = metrics.weekend_rollups || {};
   const legacyWeekly = rollups.weekly_summary || {};
@@ -899,6 +902,8 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
   const topCmdCp = resolveCommissionerName(topCmdName, registryMap);
   const topSpsFmt = formatNum(topCmd.SPS ?? topCmd.sps ?? 0, 2);
   const topJtiFmt = formatNum(topCmd.JTI ?? topCmd.jti ?? 0, 2);
+  const secondCmdName = secondCmd.entity || topCmdName;
+  const secondSpsFmt = formatNum(secondCmd.SPS ?? secondCmd.sps ?? 0, 2);
   const threatCmdName = topThreatCmd.entity || "Borno";
   const threatCmdCp = resolveCommissionerName(threatCmdName, registryMap);
   const threatJtiFmt = formatNum(topThreatCmd.JTI ?? topThreatCmd.jti ?? 0, 2);
@@ -982,11 +987,12 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
         (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity, registryMap)}, ${formatNum(r.mtd_secondary_mean, 2)} avg JTI)`
       )}. Inspect the complete 37-jurisdiction average and shift ledger below.`;
   } else {
+    // SPS ALWAYS LEADS FIRST IN SUBDOMAIN DISPATCHES SO FEATURED IMAGE TRACKS DYNAMIC SPS COMMANDS
     if (angleId === "03" || modeSelector === 4) {
-      featuredCmdName = threatCmdName;
-      title = `Policing Threat Baseline Ledger (${dataRefPhrase}): ${threatCmdName} (${threatJtiFmt} JTI) & ${secondThreatName} (${secondThreatJtiFmt} JTI) Hold Steady`;
-      summary = `Chronic threat baseline watch tracks ${threatCmdName} (${threatJtiFmt} JTI) and ${secondThreatName} (${secondThreatJtiFmt} JTI) alongside SPS leader ${topCmdName} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
-      leadNarrative = `Monitoring persistent secondary threat baselines on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> records ${threatCmdName} Command (CP ${threatCmdCp}) unchanged at ${threatJtiFmt} JTI alongside ${secondThreatName} (${secondThreatJtiFmt} JTI), while ${topCmdName} Command (CP ${topCmdCp}) leads national enforcement at ${topSpsFmt} SPS.`;
+      featuredCmdName = topCmdName;
+      title = `Policing Enforcement & Threat Ledger (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Leads as ${threatCmdName} (${threatJtiFmt} JTI) Holds Steady`;
+      summary = `Enforcement leader ${topCmdName} (${topSpsFmt} SPS) and runner-up ${secondCmdName} (${secondSpsFmt} SPS) pace the 37-command ledger alongside steady threat watch readings in ${threatCmdName} (${threatJtiFmt} JTI) on ${dataRefPhrase}.`;
+      leadNarrative = `Tracking primary enforcement alongside persistent secondary threat baselines on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> places ${topCmdName} Command (CP ${topCmdCp}) first on ${topSpsFmt} SPS ahead of ${secondCmdName} (${secondSpsFmt} SPS), while ${threatCmdName} Command (CP ${threatCmdCp}) holds unchanged at ${threatJtiFmt} JTI alongside ${secondThreatName} (${secondThreatJtiFmt} JTI).`;
     } else if (modeSelector === 0) {
       featuredCmdName = topCmdName;
       title = `Policing Intel Ledger (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Leads 37-Command Telemetry`;
@@ -1162,6 +1168,7 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const dropScore = dropper[primaryKey] ?? topScore;
   const secScore = secWatchLeader.score ?? secWatchLeader[secondaryKey] ?? 0;
   const lowSecScore = lowSecEntity[secondaryKey] ?? 0;
+  const lowSecSpsFmt = formatNum(lowSecEntity[primaryKey] ?? topScore, 1);
 
   const topScoreFmt = formatNum(topScore, 1);
   const runnerUpScoreFmt = formatNum(runnerUp.score ?? topScore, 1);
@@ -1197,24 +1204,23 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const mLow2 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[1]) || tailTwo;
   const mLow3 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[2]) || tailThree;
 
+  // Featured entity & portrait always follow the SPS leader/mover/tier rather than static JTI leader
   const featuredState =
     rollupCtx.isSaturdayWeekly && wTop1
       ? wTop1.entity
       : rollupCtx.isSundayMonthly && mTop1
       ? mTop1.entity
-      : ["01", "12", "17", "19", "25"].includes(angleId)
+      : ["01", "08", "12", "17", "19", "25"].includes(angleId)
       ? leadMover.entity
       : ["02"].includes(angleId)
       ? dropper.entity
-      : ["03", "06", "08", "14", "18", "20", "30"].includes(angleId)
-      ? secWatchLeader.entity
-      : ["07", "09", "26"].includes(angleId)
+      : ["07", "09"].includes(angleId)
       ? lowSecEntity.entity
       : ["04", "15"].includes(angleId)
       ? runnerUp.entity
       : ["05"].includes(angleId)
       ? thirdPlace.entity
-      : ["27"].includes(angleId)
+      : ["14", "27"].includes(angleId)
       ? tailOne.entity
       : ["28"].includes(angleId)
       ? topZoneObj.leader && topZoneObj.leader.entity ? topZoneObj.leader.entity : topEntity
@@ -1238,9 +1244,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "03": {
-      title = `Threat Baselines Hold Unchanged at ${secScoreFmt} JTI in ${secWatchLeader.entity} and ${secWatchSecond.entity}`;
-      summary = `Threat watch baselines held steady at ${secScoreFmt} JTI in ${secWatchLeader.entity} and ${secWatchSecond.entity} on ${dataRefPhrase}.`;
-      leadNarrative = `Elevated threat baselines held steady at ${secScoreFmt} ${secondaryKey} in ${secWatchLeader.entity} alongside ${secWatchSecond.entity} on ${dataRefPhrase}, while active enforcement movement lifted ${leadMover.entity} by ${moverDelta} SPS.`;
+      title = `Top Enforcement Baselines Hold Steady Behind ${topEntity} (${topScoreFmt} SPS) as ${secWatchLeader.entity} (${secScoreFmt} JTI) Persists`;
+      summary = `${topEntity} (${topScoreFmt} SPS) and ${runnerUp.entity} (${runnerUpScoreFmt} SPS) anchor the primary table while threat baselines hold at ${secScoreFmt} JTI in ${secWatchLeader.entity} on ${dataRefPhrase}.`;
+      leadNarrative = `Primary ${metricLabel} standings remain anchored by ${topEntity} (${topScoreFmt} SPS) and ${runnerUp.entity} (${runnerUpScoreFmt} SPS) on ${dataRefPhrase}, while secondary threat baselines hold steady at ${secScoreFmt} ${secondaryKey} in ${secWatchLeader.entity} alongside ${secWatchSecond.entity}.`;
       break;
     }
     case "04": {
@@ -1256,15 +1262,15 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "06": {
-      title = `${secWatchLeader.entity} Registers ${secScoreFmt} JTI Threat Watch as ${topEntity} Leads on ${topScoreFmt} SPS`;
+      title = `${topEntity} Leads Enforcement at ${topScoreFmt} SPS Even as ${secWatchLeader.entity} (${secScoreFmt} JTI) Tops Threat Watch`;
       summary = `${topEntity} leads SPS (${topScoreFmt}) while ${secWatchLeader.entity} tops JTI watch readings (${secScoreFmt}).`;
       leadNarrative = `Divergence between primary enforcement output and secondary threat pressure defines the 37-jurisdiction board on ${dataRefPhrase}: ${topEntity} leads ${metricLabel} at ${topScoreFmt} SPS, while ${secWatchLeader.entity} registers the highest ${secLabel} reading at ${secScoreFmt} JTI.`;
       break;
     }
     case "07": {
-      title = `Quiet Threat Reading (${lowSecScoreFmt} JTI) Contrasts With SPS Gap in ${lowSecEntity.entity}`;
-      summary = `${lowSecEntity.entity} records a low JTI reading (${lowSecScoreFmt}) despite trailing ${topEntity} (${topScoreFmt} SPS).`;
-      leadNarrative = `A low ${secLabel} reading of ${lowSecScoreFmt} JTI in ${lowSecEntity.entity} contrasts with its primary SPS standing on ${dataRefPhrase}, illustrating how low surface threat readings can coexist with moderate ${metricLabel} output behind ${topEntity} (${topScoreFmt} SPS).`;
+      title = `${lowSecEntity.entity} Trails at ${lowSecSpsFmt} SPS Despite Quiet ${lowSecScoreFmt} JTI Threat Reading`;
+      summary = `${lowSecEntity.entity} sits at ${lowSecSpsFmt} SPS behind ${topEntity} (${topScoreFmt} SPS) despite a low JTI reading (${lowSecScoreFmt}).`;
+      leadNarrative = `${lowSecEntity.entity} registers ${lowSecSpsFmt} SPS behind frontrunner ${topEntity} (${topScoreFmt} SPS) on ${dataRefPhrase}, contrasting with its low ${secLabel} reading of ${lowSecScoreFmt} JTI and illustrating how low surface threat scores can coexist with moderate ${metricLabel} output.`;
       break;
     }
     case "08": {
@@ -1274,9 +1280,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "09": {
-      title = `Containment Discipline Keeps ${lowSecEntity.entity} at ${lowSecScoreFmt} JTI Baseline Across Federation`;
-      summary = `${lowSecEntity.entity} holds the lowest JTI reading (${lowSecScoreFmt}) while ${topEntity} leads SPS (${topScoreFmt}).`;
-      leadNarrative = `Tight containment discipline keeps ${lowSecEntity.entity} at a federation-low ${lowSecScoreFmt} JTI on ${dataRefPhrase}, anchoring operational stability while ${topEntity} paces the primary ${metricLabel} table at ${topScoreFmt} SPS.`;
+      title = `${lowSecEntity.entity} Holds ${lowSecSpsFmt} SPS Enforcement Pace Alongside ${lowSecScoreFmt} JTI Containment`;
+      summary = `${lowSecEntity.entity} pairs ${lowSecSpsFmt} SPS with a federation-low JTI reading (${lowSecScoreFmt}) behind SPS leader ${topEntity} (${topScoreFmt}).`;
+      leadNarrative = `Tight containment discipline pairs ${lowSecEntity.entity}'s ${lowSecSpsFmt} SPS standing with a federation-low ${lowSecScoreFmt} JTI on ${dataRefPhrase}, anchoring operational stability while ${topEntity} paces the primary ${metricLabel} table at ${topScoreFmt} SPS.`;
       break;
     }
     case "10": {
@@ -1304,9 +1310,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "14": {
-      title = `Persistent Threat Readings Keep ${secWatchLeader.entity} (${secScoreFmt} JTI) on High Watch`;
-      summary = `${secWatchLeader.entity} posts ${secScoreFmt} JTI on the threat watch board while ${topEntity} leads SPS at ${topScoreFmt}.`;
-      leadNarrative = `Elevated ${secLabel} pressure in ${secWatchLeader.entity} (${secScoreFmt} JTI) and ${secWatchSecond.entity} remains a focal point on ${dataRefPhrase}, contrasting with enforcement frontrunner ${topEntity} at ${topScoreFmt} SPS.`;
+      title = `${tailOne.entity} (${tailOneScoreFmt} SPS) and ${tailTwo.entity} (${tailTwoScoreFmt} SPS) Trail Enforcement Median Amid ${secWatchLeader.entity} JTI Watch`;
+      summary = `${tailOne.entity} (${tailOneScoreFmt} SPS) and ${tailTwo.entity} (${tailTwoScoreFmt} SPS) trail frontrunner ${topEntity} (${topScoreFmt} SPS) while ${secWatchLeader.entity} posts ${secScoreFmt} JTI.`;
+      leadNarrative = `Lower-tier commands ${tailOne.entity} (${tailOneScoreFmt} SPS) and ${tailTwo.entity} (${tailTwoScoreFmt} SPS) trail enforcement frontrunner ${topEntity} (${topScoreFmt} SPS) on ${dataRefPhrase}, while elevated ${secLabel} pressure persists in ${secWatchLeader.entity} (${secScoreFmt} JTI).`;
       break;
     }
     case "15": {
@@ -1328,8 +1334,8 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "18": {
-      title = `Accountability & Throughput Metrics Track ${secWatchLeader.entity} (${secScoreFmt} JTI) and ${topEntity}`;
-      summary = `${topEntity} (${topScoreFmt} SPS) and ${secWatchLeader.entity} (${secScoreFmt} JTI) anchor accountability telemetry on ${dataRefPhrase}.`;
+      title = `${topEntity} (${topScoreFmt} SPS) Anchors Enforcement Telemetry as ${secWatchLeader.entity} (${secScoreFmt} JTI) Tracks Accountability`;
+      summary = `${topEntity} (${topScoreFmt} SPS) leads primary enforcement while ${secWatchLeader.entity} (${secScoreFmt} JTI) anchors secondary accountability metrics on ${dataRefPhrase}.`;
       leadNarrative = `Accountability and throughput benchmarks across the 37 jurisdictions on ${dataRefPhrase} place ${topEntity} first on ${topScoreFmt} SPS, while ${secWatchLeader.entity} registers ${secScoreFmt} JTI on the threat watch index.`;
       break;
     }
@@ -1340,9 +1346,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "20": {
-      title = `Security Friction Tests ${secWatchLeader.entity} (${secScoreFmt} JTI) While ${topEntity} Leads on ${topScoreFmt} SPS`;
-      summary = `${secWatchLeader.entity} leads JTI watch readings (${secScoreFmt}) while ${topEntity} tops SPS (${topScoreFmt}).`;
-      leadNarrative = `Localized pressure keeps ${secWatchLeader.entity} on the ${secLabel} watch board at ${secScoreFmt} JTI on ${dataRefPhrase}, even as ${topEntity} maintains the overall ${metricLabel} lead at ${topScoreFmt} SPS.`;
+      title = `${topEntity} Holds ${topScoreFmt} SPS Lead as Security Friction Pushes ${secWatchLeader.entity} to ${secScoreFmt} JTI`;
+      summary = `${topEntity} tops SPS (${topScoreFmt}) while localized pressure pushes ${secWatchLeader.entity} to ${secScoreFmt} JTI on the threat watch board.`;
+      leadNarrative = `${topEntity} maintains the overall ${metricLabel} lead at ${topScoreFmt} SPS on ${dataRefPhrase}, even as localized friction keeps ${secWatchLeader.entity} on the ${secLabel} watch board at ${secScoreFmt} JTI.`;
       break;
     }
     case "21": {
@@ -1425,7 +1431,7 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
     case "30": {
       const leadName = mTop1 ? mTop1.entity : topEntity;
       const leadMean = mTop1 ? formatNum(mTop1.mtd_mean_primary, 2) : topScoreFmt;
-      title = `Monthly Threat & Mean Watch (${rollupCtx.monthKey}): ${secWatchLeader.entity} (${secScoreFmt} JTI) vs. ${leadName} (${leadMean} Mean SPS)`;
+      title = `Monthly Mean & Threat Watch (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS) vs. ${secWatchLeader.entity} (${secScoreFmt} JTI)`;
       summary = `Sunday monthly synthesis pairs mean leader ${leadName} (${leadMean} SPS) with JTI watch frontrunner ${secWatchLeader.entity} (${secScoreFmt} JTI).`;
       leadNarrative = `Reviewing month-to-date mean enforcement alongside secondary threat pressure through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthKey}, ${rollupCtx.monthly.tracked_days} sessions), ${leadName} Command holds the mean enforcement lead at ${leadMean} SPS while ${secWatchLeader.entity} (${secScoreFmt} JTI) and ${secWatchSecond.entity} anchor the threat watch board.`;
       break;
