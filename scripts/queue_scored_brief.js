@@ -121,6 +121,12 @@ function normalizeCommandKey(commandState) {
     .trim();
 }
 
+function sameEntity(a, b) {
+  const na = normalizeCommandKey(a);
+  const nb = normalizeCommandKey(b);
+  return Boolean(na && nb && na === nb);
+}
+
 function loadCommissionersRegistry(repoRoot) {
   const candidates = [
     path.join(repoRoot || ".", "commissioners-registry.json"),
@@ -433,7 +439,6 @@ function resolveRollupContext(selection, metrics, runDate) {
     rollups.days_tracked_in_month ?? legacyMonthly.tracked_days ?? rollupCtxRaw.days_tracked_in_month ?? 9
   );
 
-  // Normalize full weekly rankings sorted by mean score and net shift
   const rawWeeklyList = Array.isArray(rollups.weekly_rankings) && rollups.weekly_rankings.length
     ? rollups.weekly_rankings
     : Array.isArray(legacyWeekly.rankings) && legacyWeekly.rankings.length
@@ -488,7 +493,6 @@ function resolveRollupContext(selection, metrics, runDate) {
         .map((z) => ({ zone: z.zone, zone_mean_score: z.pMean, entity_count: z.count }))
         .sort((a, b) => b.zone_mean_score - a.zone_mean_score);
 
-  // Normalize full monthly rankings sorted by mean score and net shift
   const rawMonthlyList = Array.isArray(rollups.monthly_rankings) && rollups.monthly_rankings.length
     ? rollups.monthly_rankings
     : Array.isArray(legacyMonthly.rankings) && legacyMonthly.rankings.length
@@ -948,8 +952,10 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
       entityLabel: "state and FCT commands"
     });
 
-    subP1 =
-      `Across the Monday–Friday sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) logged the strongest net weekly SPS shift at ${formatDelta(wMover.weekly_net_delta)} to close Friday at ${formatNum(wMover.friday_score, 1)} SPS (${formatNum(wMover.weekly_mean_primary, 2)} weekly mean), while ${featuredCmdName} sustained the highest five-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS). ${regionalWeeklySentence}`;
+    const wMoverSameAsTop = sameEntity(wMover.entity, featuredCmdName);
+    subP1 = wMoverSameAsTop
+      ? `Across the Monday–Friday sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${featuredCmdName} Command (CP ${wTop1Cp}) paired the highest five-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS) with the strongest net weekly gain at ${formatDelta(wTop1.weekly_net_delta)} to close Friday at ${formatNum(wTop1.friday_score, 1)} SPS. ${regionalWeeklySentence}`
+      : `Across the Monday–Friday sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) logged the strongest net weekly SPS shift at ${formatDelta(wMover.weekly_net_delta)} to close Friday at ${formatNum(wMover.friday_score, 1)} SPS (${formatNum(wMover.weekly_mean_primary, 2)} weekly mean), while ${featuredCmdName} sustained the highest five-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS). ${regionalWeeklySentence}`;
     subP2 =
       `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top weekly Jurisdiction Threat Index averages are logged in ${formatList(
         [...rollupCtx.weekly.rankings].sort((a, b) => b.secondary_mean - a.secondary_mean).slice(0, 3),
@@ -979,15 +985,17 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
       entityLabel: "state and FCT commands"
     });
 
-    subP1 =
-      `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the top month-to-date net shift at ${formatDelta(mMover.mtd_net_delta)} SPS (${formatNum(mMover.mtd_mean_primary, 2)} mean SPS), while ${featuredCmdName} maintained the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`;
+    const mMoverSameAsTop = sameEntity(mMover.entity, featuredCmdName);
+    subP1 = mMoverSameAsTop
+      ? `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${featuredCmdName} Command (CP ${mTop1Cp}) combined the top month-to-date net shift (${formatDelta(mTop1.mtd_net_delta)} SPS) with the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`
+      : `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the top month-to-date net shift at ${formatDelta(mMover.mtd_net_delta)} SPS (${formatNum(mMover.mtd_mean_primary, 2)} mean SPS), while ${featuredCmdName} maintained the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`;
     subP2 =
       `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top month-to-date average Jurisdiction Threat Index readings are recorded in ${formatList(
         [...rollupCtx.monthly.rankings].sort((a, b) => b.mtd_secondary_mean - a.mtd_secondary_mean).slice(0, 3),
         (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity, registryMap)}, ${formatNum(r.mtd_secondary_mean, 2)} avg JTI)`
       )}. Inspect the complete 37-jurisdiction average and shift ledger below.`;
   } else {
-    // SPS ALWAYS LEADS FIRST IN SUBDOMAIN DISPATCHES SO FEATURED IMAGE TRACKS DYNAMIC SPS COMMANDS
+    // SPS ALWAYS LEADS FIRST IN SUBDOMAIN DISPATCHES WITH SELF-REFERENCE GUARDS
     if (angleId === "03" || modeSelector === 4) {
       featuredCmdName = topCmdName;
       title = `Policing Enforcement & Threat Ledger (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Leads as ${threatCmdName} (${threatJtiFmt} JTI) Holds Steady`;
@@ -1004,15 +1012,29 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
       summary = `Six-zone Policing Macro Intel matrix ranks ${leadZone.zoneLabel} (${leadZone.pMean.toFixed(2)} SPS) ahead of ${secondZone.zoneLabel} (${secondZone.pMean.toFixed(2)} SPS) on ${dataRefPhrase}.`;
       leadNarrative = `Aggregating command-level Security Performance and threat exposure across all six geopolitical zones on ${dataRefPhrase}, <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a> ranks ${leadZone.zoneLabel} (${leadZone.zone}) first at a ${leadZone.pMean.toFixed(2)} SPS mean (anchored by ${featuredCmdName} Command under CP ${resolveCommissionerName(featuredCmdName, registryMap)} at ${formatNum(leadZone.leaderScore, 2)} SPS), ahead of ${secondZone.zoneLabel} (${secondZone.zone}) on ${secondZone.pMean.toFixed(2)} SPS.`;
     } else if (modeSelector === 2) {
-      featuredCmdName = moverName;
-      title = `Policing Shift Ledger (${dataRefPhrase}): ${moverName} Climbs ${moverDeltaFmt} to ${moverSpsFmt} SPS Behind ${topCmdName}`;
-      summary = `Command momentum ledger highlights ${moverName} (${moverDeltaFmt} to ${moverSpsFmt} SPS) alongside frontrunner ${topCmdName} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
-      leadNarrative = `Tracking single-session operational momentum on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> highlights ${moverName} Command (CP ${moverCp}) for the sharpest upward SPS shift at ${moverDeltaFmt} (reaching ${moverSpsFmt} SPS), closing ground behind national leader ${topCmdName} (${topSpsFmt} SPS) as contractions hit ${dropperName} (${dropperDeltaFmt} to ${dropperSpsFmt} SPS).`;
+      if (sameEntity(moverName, topCmdName)) {
+        featuredCmdName = topCmdName;
+        title = `Policing Shift Ledger (${dataRefPhrase}): ${topCmdName} Surges ${moverDeltaFmt} to Seize 37-Command Lead at ${topSpsFmt} SPS`;
+        summary = `Command momentum ledger highlights ${topCmdName} (${moverDeltaFmt} to ${topSpsFmt} SPS) holding first place ahead of ${secondCmdName} (${secondSpsFmt} SPS) on ${dataRefPhrase}.`;
+        leadNarrative = `Tracking single-session operational momentum on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> shows ${topCmdName} Command (CP ${topCmdCp}) posting the federation's sharpest upward SPS shift at ${moverDeltaFmt} to claim first place outright at ${topSpsFmt} SPS ahead of ${secondCmdName} (${secondSpsFmt} SPS), while contractions hit ${dropperName} (${dropperDeltaFmt} to ${dropperSpsFmt} SPS).`;
+      } else {
+        featuredCmdName = moverName;
+        title = `Policing Shift Ledger (${dataRefPhrase}): ${moverName} Climbs ${moverDeltaFmt} to ${moverSpsFmt} SPS Behind ${topCmdName}`;
+        summary = `Command momentum ledger highlights ${moverName} (${moverDeltaFmt} to ${moverSpsFmt} SPS) alongside frontrunner ${topCmdName} (${topSpsFmt} SPS) on ${dataRefPhrase}.`;
+        leadNarrative = `Tracking single-session operational momentum on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> highlights ${moverName} Command (CP ${moverCp}) for the sharpest upward SPS shift at ${moverDeltaFmt} (reaching ${moverSpsFmt} SPS), closing ground behind national leader ${topCmdName} (${topSpsFmt} SPS) as contractions hit ${dropperName} (${dropperDeltaFmt} to ${dropperSpsFmt} SPS).`;
+      }
     } else {
-      featuredCmdName = dropperName;
-      title = `Policing Activities Tracker (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Holds Lead as ${dropperName} Shifts ${dropperDeltaFmt}`;
-      summary = `Command telemetry contrasts frontrunner ${topCmdName} (${topSpsFmt} SPS) and ${dropperName} (${dropperDeltaFmt} SPS) against low-threat benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
-      leadNarrative = `Auditing operational shifts alongside threat containment on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> shows ${topCmdName} Command (CP ${topCmdCp}) holding first place at ${topSpsFmt} SPS while ${dropperName} Command (CP ${dropperCp}) adjusts ${dropperDeltaFmt} to ${dropperSpsFmt} SPS and ${lowThreatName} maintains a federation-low ${lowThreatJtiFmt} JTI.`;
+      if (sameEntity(dropperName, topCmdName)) {
+        featuredCmdName = topCmdName;
+        title = `Policing Activities Tracker (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS, ${dropperDeltaFmt}) Retains Lead Ahead of ${secondCmdName}`;
+        summary = `Command telemetry tracks frontrunner ${topCmdName} (${topSpsFmt} SPS, ${dropperDeltaFmt}) and ${secondCmdName} (${secondSpsFmt} SPS) against low-threat benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
+        leadNarrative = `Auditing operational shifts alongside threat containment on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> shows ${topCmdName} Command (CP ${topCmdCp}) retaining first place at ${topSpsFmt} SPS despite a ${dropperDeltaFmt} adjustment ahead of ${secondCmdName} (${secondSpsFmt} SPS), while ${lowThreatName} maintains a federation-low ${lowThreatJtiFmt} JTI.`;
+      } else {
+        featuredCmdName = dropperName;
+        title = `Policing Activities Tracker (${dataRefPhrase}): ${topCmdName} (${topSpsFmt} SPS) Holds Lead as ${dropperName} Shifts ${dropperDeltaFmt}`;
+        summary = `Command telemetry contrasts frontrunner ${topCmdName} (${topSpsFmt} SPS) and ${dropperName} (${dropperDeltaFmt} SPS) against low-threat benchmark ${lowThreatName} (${lowThreatJtiFmt} JTI) on ${dataRefPhrase}.`;
+        leadNarrative = `Auditing operational shifts alongside threat containment on ${dataRefPhrase}, the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a> shows ${topCmdName} Command (CP ${topCmdCp}) holding first place at ${topSpsFmt} SPS while ${dropperName} Command (CP ${dropperCp}) adjusts ${dropperDeltaFmt} to ${dropperSpsFmt} SPS and ${lowThreatName} maintains a federation-low ${lowThreatJtiFmt} JTI.`;
+      }
     }
 
     const regionalSentence = buildRegionalMeanBullet(jurisdictions, {
@@ -1040,6 +1062,8 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
   }
 
   const featuredCpProfile = resolveCommissionerProfile(featuredCmdName, registryMap);
+  const featuredZoneCode = resolveZone({ entity: featuredCmdName });
+  const featuredZoneLabel = ZONE_LABELS[featuredZoneCode] || leadZone.zoneLabel;
   const tableHtml = buildPolicingSubdomainTableHtml(
     jurisdictions,
     effectiveDataDate,
@@ -1063,7 +1087,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
         ? "Weekly Chart Toppers"
         : rollupCtx.isSundayMonthly
         ? "Monthly Chart Toppers"
-        : leadZone.zoneLabel,
+        : featuredZoneLabel,
       featuredCmdName,
       "37-Jurisdiction Telemetry"
     ],
@@ -1204,6 +1228,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const mLow2 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[1]) || tailTwo;
   const mLow3 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[2]) || tailThree;
 
+  const moverIsLeader = sameEntity(leadMover.entity, topEntity);
+  const dropperIsLeader = sameEntity(dropper.entity, topEntity);
+
   // Featured entity & portrait always follow the SPS leader/mover/tier rather than static JTI leader
   const featuredState =
     rollupCtx.isSaturdayWeekly && wTop1
@@ -1232,15 +1259,27 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
 
   switch (angleId) {
     case "01": {
-      title = `${leadMover.entity} Command Climbs ${moverDelta} to ${moverScoreFmt} SPS as ${topEntity} Leads Federation`;
-      summary = `${leadMover.entity} posted the sharpest SPS gain (${moverDelta}) while ${topEntity} held first place at ${topScoreFmt} SPS.`;
-      leadNarrative = `${leadMover.entity} logged the sharpest single-day SPS surge at ${moverDelta} to reach ${moverScoreFmt} SPS on ${dataRefPhrase}, while ${topEntity} maintained the overall ${metricLabel} lead at ${topScoreFmt} SPS. Movements across the 37 jurisdictions spanned ${maxNeg} to ${maxPos}.`;
+      if (moverIsLeader) {
+        title = `${topEntity} Command Surges ${moverDelta} to Lead Federation at ${topScoreFmt} SPS`;
+        summary = `${topEntity} posted the sharpest SPS gain (${moverDelta}) to hold first place at ${topScoreFmt} SPS ahead of ${runnerUp.entity} (${runnerUpScoreFmt}).`;
+        leadNarrative = `${topEntity} logged the sharpest single-day SPS surge at ${moverDelta} to command the overall ${metricLabel} lead at ${topScoreFmt} SPS on ${dataRefPhrase}, ahead of ${runnerUp.entity} (${runnerUpScoreFmt} SPS). Movements across the 37 jurisdictions spanned ${maxNeg} to ${maxPos}.`;
+      } else {
+        title = `${leadMover.entity} Command Climbs ${moverDelta} to ${moverScoreFmt} SPS as ${topEntity} Leads Federation`;
+        summary = `${leadMover.entity} posted the sharpest SPS gain (${moverDelta}) while ${topEntity} held first place at ${topScoreFmt} SPS.`;
+        leadNarrative = `${leadMover.entity} logged the sharpest single-day SPS surge at ${moverDelta} to reach ${moverScoreFmt} SPS on ${dataRefPhrase}, while ${topEntity} maintained the overall ${metricLabel} lead at ${topScoreFmt} SPS. Movements across the 37 jurisdictions spanned ${maxNeg} to ${maxPos}.`;
+      }
       break;
     }
     case "02": {
-      title = `${dropper.entity} Drops ${dropDelta} to ${dropScoreFmt} SPS as Operational Tempo Tests Baseline`;
-      summary = `${dropper.entity} recorded a ${dropDelta} SPS pullback while ${topEntity} retained first place on ${topScoreFmt} SPS.`;
-      leadNarrative = `${dropper.entity} recorded the steepest SPS contraction at ${dropDelta} to sit at ${dropScoreFmt} SPS on ${dataRefPhrase}, contrasting with frontrunner ${topEntity} at ${topScoreFmt} SPS. Command-wide shifts ranged between ${maxNeg} and ${maxPos}.`;
+      if (dropperIsLeader) {
+        title = `${topEntity} Retains Lead at ${topScoreFmt} SPS Despite ${dropDelta} Pullback`;
+        summary = `${topEntity} absorbed a ${dropDelta} SPS pullback while staying ahead of ${runnerUp.entity} (${runnerUpScoreFmt} SPS).`;
+        leadNarrative = `${topEntity} absorbed a ${dropDelta} SPS pullback to sit at ${topScoreFmt} SPS on ${dataRefPhrase}, staying ahead of runner-up ${runnerUp.entity} (${runnerUpScoreFmt} SPS) as command-wide shifts ranged between ${maxNeg} and ${maxPos}.`;
+      } else {
+        title = `${dropper.entity} Drops ${dropDelta} to ${dropScoreFmt} SPS as Operational Tempo Tests Baseline`;
+        summary = `${dropper.entity} recorded a ${dropDelta} SPS pullback while ${topEntity} retained first place on ${topScoreFmt} SPS.`;
+        leadNarrative = `${dropper.entity} recorded the steepest SPS contraction at ${dropDelta} to sit at ${dropScoreFmt} SPS on ${dataRefPhrase}, contrasting with frontrunner ${topEntity} at ${topScoreFmt} SPS. Command-wide shifts ranged between ${maxNeg} and ${maxPos}.`;
+      }
       break;
     }
     case "03": {
@@ -1298,9 +1337,10 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "12": {
-      title = `Joint Regional Gains Lift ${leadMover.entity} (${moverDelta}) and ${secondMover.entity} SPS Baselines`;
-      summary = `${leadMover.entity} (${moverDelta}) and ${secondMover.entity} led upward SPS movement on ${dataRefPhrase}.`;
-      leadNarrative = `Coordinated upward movement across tracked jurisdictions lifted ${leadMover.entity} (${moverDelta} to ${moverScoreFmt} SPS) and ${secondMover.entity} on ${dataRefPhrase}, reinforcing the upper tier behind ${topEntity} (${topScoreFmt} SPS).`;
+      const pairSecond = sameEntity(leadMover.entity, secondMover.entity) ? runnerUp : secondMover;
+      title = `Joint Regional Gains Lift ${leadMover.entity} (${moverDelta}) and ${pairSecond.entity} SPS Baselines`;
+      summary = `${leadMover.entity} (${moverDelta}) and ${pairSecond.entity} led upward SPS movement on ${dataRefPhrase}.`;
+      leadNarrative = `Coordinated upward movement across tracked jurisdictions lifted ${leadMover.entity} (${moverDelta} to ${moverScoreFmt} SPS) and ${pairSecond.entity} on ${dataRefPhrase}, reinforcing the upper tier anchored by ${topEntity} (${topScoreFmt} SPS).`;
       break;
     }
     case "13": {
@@ -1322,15 +1362,25 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "16": {
-      title = `Operational Readiness Reinforces ${topEntity} Lead at ${topScoreFmt} SPS Across 37 Jurisdictions`;
-      summary = `${topEntity} maintains its SPS lead at ${topScoreFmt} while ${leadMover.entity} gains ${moverDelta}.`;
-      leadNarrative = `Operational readiness keeps ${topEntity} at the summit of the ${metricLabel} standings on ${dataRefPhrase}, while ${leadMover.entity} posts the sharpest upward shift at ${moverDelta} SPS.`;
+      title = moverIsLeader
+        ? `Operational Readiness Reinforces ${topEntity} Lead at ${topScoreFmt} SPS (${moverDelta}) Across 37 Jurisdictions`
+        : `Operational Readiness Reinforces ${topEntity} Lead at ${topScoreFmt} SPS Across 37 Jurisdictions`;
+      summary = moverIsLeader
+        ? `${topEntity} maintains its SPS lead at ${topScoreFmt} with a ${moverDelta} gain.`
+        : `${topEntity} maintains its SPS lead at ${topScoreFmt} while ${leadMover.entity} gains ${moverDelta}.`;
+      leadNarrative = moverIsLeader
+        ? `Operational readiness keeps ${topEntity} at the summit of the ${metricLabel} standings on ${dataRefPhrase}, posting the sharpest upward shift at ${moverDelta} SPS.`
+        : `Operational readiness keeps ${topEntity} at the summit of the ${metricLabel} standings on ${dataRefPhrase}, while ${leadMover.entity} posts the sharpest upward shift at ${moverDelta} SPS.`;
       break;
     }
     case "17": {
       title = `Command Tempo Coincides With ${moverDelta} SPS Shift in ${leadMover.entity} Division`;
-      summary = `${leadMover.entity} shifted ${moverDelta} SPS to ${moverScoreFmt} as ${topEntity} held ${topScoreFmt} SPS.`;
-      leadNarrative = `Tactical and command adjustments coincided with a ${moverDelta} SPS shift in ${leadMover.entity} (now ${moverScoreFmt} SPS) on ${dataRefPhrase}, while ${topEntity} retained first place nationwide at ${topScoreFmt} SPS.`;
+      summary = moverIsLeader
+        ? `${topEntity} shifted ${moverDelta} SPS to lead the board at ${topScoreFmt} SPS.`
+        : `${leadMover.entity} shifted ${moverDelta} SPS to ${moverScoreFmt} as ${topEntity} held ${topScoreFmt} SPS.`;
+      leadNarrative = moverIsLeader
+        ? `Tactical and command adjustments coincided with a ${moverDelta} SPS shift in ${topEntity} (now ${topScoreFmt} SPS) on ${dataRefPhrase}, keeping the command in first place nationwide ahead of ${runnerUp.entity} (${runnerUpScoreFmt} SPS).`
+        : `Tactical and command adjustments coincided with a ${moverDelta} SPS shift in ${leadMover.entity} (now ${moverScoreFmt} SPS) on ${dataRefPhrase}, while ${topEntity} retained first place nationwide at ${topScoreFmt} SPS.`;
       break;
     }
     case "18": {
@@ -1340,9 +1390,15 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "19": {
-      title = `Tactical Highs Lift ${leadMover.entity} (${moverDelta}) as ${topEntity} Holds ${topScoreFmt} SPS`;
-      summary = `${leadMover.entity} gained ${moverDelta} SPS on tactical execution behind leader ${topEntity} (${topScoreFmt}).`;
-      leadNarrative = `Field and tactical execution lifted ${leadMover.entity} by ${moverDelta} to ${moverScoreFmt} SPS on ${dataRefPhrase}, while ${topEntity} remained atop the federation table at ${topScoreFmt} SPS.`;
+      title = moverIsLeader
+        ? `Tactical Highs Lift ${topEntity} (${moverDelta}) to ${topScoreFmt} SPS Federation Lead`
+        : `Tactical Highs Lift ${leadMover.entity} (${moverDelta}) as ${topEntity} Holds ${topScoreFmt} SPS`;
+      summary = moverIsLeader
+        ? `${topEntity} gained ${moverDelta} SPS on tactical execution to hold first place at ${topScoreFmt}.`
+        : `${leadMover.entity} gained ${moverDelta} SPS on tactical execution behind leader ${topEntity} (${topScoreFmt}).`;
+      leadNarrative = moverIsLeader
+        ? `Field and tactical execution lifted ${topEntity} by ${moverDelta} to ${topScoreFmt} SPS on ${dataRefPhrase}, anchoring the top of the federation table ahead of ${runnerUp.entity} (${runnerUpScoreFmt} SPS).`
+        : `Field and tactical execution lifted ${leadMover.entity} by ${moverDelta} to ${moverScoreFmt} SPS on ${dataRefPhrase}, while ${topEntity} remained atop the federation table at ${topScoreFmt} SPS.`;
       break;
     }
     case "20": {
@@ -1359,8 +1415,10 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
     }
     case "22": {
       title = `Midweek Tactical Operations Shift Command Baselines Across ${topZoneObj.zone} Jurisdictions`;
-      summary = `Midweek SPS shifts span ${maxNeg} to ${maxPos} behind leader ${topEntity} (${topScoreFmt} SPS).`;
-      leadNarrative = `Midweek telemetry across all 37 jurisdictions on ${dataRefPhrase} records SPS shifts ranging from ${maxNeg} to ${maxPos}, with ${leadMover.entity} (${moverDelta}) posting the sharpest gain behind ${topEntity} (${topScoreFmt} SPS).`;
+      summary = `Midweek SPS shifts span ${maxNeg} to ${maxPos} with ${topEntity} leading at ${topScoreFmt} SPS.`;
+      leadNarrative = moverIsLeader
+        ? `Midweek telemetry across all 37 jurisdictions on ${dataRefPhrase} records SPS shifts ranging from ${maxNeg} to ${maxPos}, with frontrunner ${topEntity} (${moverDelta}) posting the sharpest gain to reach ${topScoreFmt} SPS.`
+        : `Midweek telemetry across all 37 jurisdictions on ${dataRefPhrase} records SPS shifts ranging from ${maxNeg} to ${maxPos}, with ${leadMover.entity} (${moverDelta}) posting the sharpest gain behind ${topEntity} (${topScoreFmt} SPS).`;
       break;
     }
     case "23": {
@@ -1376,9 +1434,15 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "25": {
-      title = `Command Shift Telemetry: ${leadMover.entity} Leads ${moverDelta} SPS Gains Behind ${topEntity}`;
-      summary = `${leadMover.entity} leads ${moverDelta} SPS shifts while ${topEntity} holds ${topScoreFmt} SPS.`;
-      leadNarrative = `Multi-session command shift telemetry across the 37 jurisdictions as of ${dataRefPhrase} highlights ${leadMover.entity} (${moverDelta} SPS) for upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} SPS.`;
+      title = moverIsLeader
+        ? `Command Shift Telemetry: ${topEntity} Leads ${moverDelta} SPS Gains at ${topScoreFmt} SPS`
+        : `Command Shift Telemetry: ${leadMover.entity} Leads ${moverDelta} SPS Gains Behind ${topEntity}`;
+      summary = moverIsLeader
+        ? `${topEntity} leads ${moverDelta} SPS shifts while anchoring first place at ${topScoreFmt} SPS.`
+        : `${leadMover.entity} leads ${moverDelta} SPS shifts while ${topEntity} holds ${topScoreFmt} SPS.`;
+      leadNarrative = moverIsLeader
+        ? `Multi-session command shift telemetry across the 37 jurisdictions as of ${dataRefPhrase} highlights frontrunner ${topEntity} (${moverDelta} SPS) for the sharpest upward movement while anchoring the overall ${metricLabel} table at ${topScoreFmt} SPS.`
+        : `Multi-session command shift telemetry across the 37 jurisdictions as of ${dataRefPhrase} highlights ${leadMover.entity} (${moverDelta} SPS) for upward movement while ${topEntity} anchors the overall ${metricLabel} table at ${topScoreFmt} SPS.`;
       break;
     }
     case "26": {
@@ -1398,9 +1462,14 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       const moverName = wMover ? wMover.entity : leadMover.entity;
       const moverNet = wMover ? formatDelta(wMover.weekly_net_delta) : moverDelta;
       const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
-      title = `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Pace 37 Commands`;
-      summary = `Monday–Friday weekly rollup for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) contrasts chart-topper ${leadName} (${leadMean} mean SPS) and top mover ${moverName} (${moverNet}) with lower-tier ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} SPS).`;
-      leadNarrative = `Auditing full Monday–Friday movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors the summit at ${leadMean} weekly mean SPS alongside top net gainer ${moverName} (${moverNet} SPS), contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`;
+      const wSame = sameEntity(leadName, moverName);
+      title = wSame
+        ? `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS, ${moverNet} Shift) Paces 37 Commands`
+        : `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Pace 37 Commands`;
+      summary = `Monday–Friday weekly rollup for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) contrasts chart-topper ${leadName} (${leadMean} mean SPS) with lower-tier ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} SPS).`;
+      leadNarrative = wSame
+        ? `Auditing full Monday–Friday movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors both the summit at ${leadMean} weekly mean SPS and top net gain at ${moverNet} SPS, contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`
+        : `Auditing full Monday–Friday movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors the summit at ${leadMean} weekly mean SPS alongside top net gainer ${moverName} (${moverNet} SPS), contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`;
       break;
     }
     case "28": {
@@ -1442,9 +1511,16 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       const leadMean = mTop1 ? formatNum(mTop1.mtd_mean_primary, 2) : topScoreFmt;
       const moverName = mMover ? mMover.entity : leadMover.entity;
       const moverNet = mMover ? formatDelta(mMover.mtd_net_delta) : moverDelta;
-      title = `Pre-Monday Monthly Policing Benchmark (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Set Pace`;
-      summary = `Sunday pre-Monday benchmark (${rollupCtx.monthKey}) highlights mean leader ${leadName} (${leadMean} SPS) and top monthly shift ${moverName} (${moverNet}).`;
-      leadNarrative = `Setting baseline reference thresholds ahead of Monday's active cycle, ${rollupCtx.monthKey} session telemetry through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthly.tracked_days} sessions) places ${leadName} Command first on ${leadMean} mean SPS while ${moverName} leads month-to-date net shift at ${moverNet} SPS.`;
+      const mSame = sameEntity(leadName, moverName);
+      title = mSame
+        ? `Pre-Monday Monthly Policing Benchmark (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS, ${moverNet} Shift) Sets Pace`
+        : `Pre-Monday Monthly Policing Benchmark (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Set Pace`;
+      summary = mSame
+        ? `Sunday pre-Monday benchmark (${rollupCtx.monthKey}) highlights mean and shift leader ${leadName} (${leadMean} SPS, ${moverNet}).`
+        : `Sunday pre-Monday benchmark (${rollupCtx.monthKey}) highlights mean leader ${leadName} (${leadMean} SPS) and top monthly shift ${moverName} (${moverNet}).`;
+      leadNarrative = mSame
+        ? `Setting baseline reference thresholds ahead of Monday's active cycle, ${rollupCtx.monthKey} session telemetry through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthly.tracked_days} sessions) places ${leadName} Command first on both ${leadMean} mean SPS and month-to-date net shift (${moverNet} SPS).`
+        : `Setting baseline reference thresholds ahead of Monday's active cycle, ${rollupCtx.monthKey} session telemetry through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthly.tracked_days} sessions) places ${leadName} Command first on ${leadMean} mean SPS while ${moverName} leads month-to-date net shift at ${moverNet} SPS.`;
       break;
     }
   }
