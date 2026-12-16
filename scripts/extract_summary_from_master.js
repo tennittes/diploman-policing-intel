@@ -172,7 +172,9 @@ function cleanEntityName(raw) {
 
 function parseDisplayDateToIso(displayDate, fallbackIso) {
   if (!displayDate || typeof displayDate !== "string") return fallbackIso;
-  const parsed = new Date(`${displayDate} UTC`);
+  const clean = displayDate.trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(clean)) return clean.slice(0, 10);
+  const parsed = new Date(`${clean} UTC`);
   if (!Number.isNaN(parsed.getTime())) {
     return parsed.toISOString().slice(0, 10);
   }
@@ -197,6 +199,76 @@ function extractRecordsArray(master, vertical) {
     master.commands ||
     []
   );
+}
+
+/**
+ * Resolves the exact dayNumber slice matching fridayCutoffDate (e.g. "2026-12-14" -> dayNumber 14)
+ * so backfilling an earlier date never leaks newer snapshots from master-data.json.
+ */
+function resolveTargetDaySlice(rawList, fridayCutoffDate) {
+  const cutoffIso = String(fridayCutoffDate || "").slice(0, 10);
+  const cutoffDateObj = parseUtcDate(cutoffIso);
+  const fallbackDayNum = cutoffDateObj ? cutoffDateObj.getUTCDate() : 0;
+
+  // 1. Match directly by row ISO date / displayDate if present on records
+  const dateMatchedRows = rawList.filter((item) => {
+    const rawDate = item.run_date_utc || item.date || item.displayDate;
+    if (!rawDate) return false;
+    return parseDisplayDateToIso(String(rawDate), "") === cutoffIso;
+  });
+
+  if (dateMatchedRows.length > 0) {
+    const matchedDayNums = Array.from(
+      new Set(dateMatchedRows.map((r) => toNum(r.dayNumber, 0)).filter((d) => d > 0))
+    ).sort((a, b) => b - a);
+    const targetDayNum = matchedDayNums[0] || fallbackDayNum;
+    const latestRows =
+      targetDayNum > 0
+        ? rawList.filter((r) => toNum(r.dayNumber, 0) === targetDayNum)
+        : dateMatchedRows;
+    const priorRows =
+      targetDayNum > 1
+        ? rawList.filter((r) => toNum(r.dayNumber, 0) === targetDayNum - 1)
+        : [];
+    return { targetDayNum, latestRows, priorRows };
+  }
+
+  // 2. Match by dayNumber === UTC day-of-month (e.g., "2026-12-14" -> dayNumber 14)
+  if (fallbackDayNum > 0) {
+    const dayNumMatched = rawList.filter((item) => toNum(item.dayNumber, 0) === fallbackDayNum);
+    if (dayNumMatched.length > 0) {
+      const priorRows =
+        fallbackDayNum > 1
+          ? rawList.filter((item) => toNum(item.dayNumber, 0) === fallbackDayNum - 1)
+          : [];
+      return { targetDayNum: fallbackDayNum, latestRows: dayNumMatched, priorRows };
+    }
+  }
+
+  // 3. Fallback to highest available dayNumber <= fallbackDayNum (or overall maxDayNum)
+  const allDayNums = Array.from(
+    new Set(rawList.map((r) => toNum(r.dayNumber, 0)).filter((d) => d > 0))
+  ).sort((a, b) => a - b);
+
+  const boundedDays =
+    fallbackDayNum > 0 ? allDayNums.filter((d) => d <= fallbackDayNum) : allDayNums;
+  const targetDayNum =
+    boundedDays.length > 0
+      ? boundedDays[boundedDays.length - 1]
+      : allDayNums.length > 0
+      ? allDayNums[allDayNums.length - 1]
+      : 0;
+
+  const latestRows =
+    targetDayNum > 0
+      ? rawList.filter((item) => toNum(item.dayNumber, 0) === targetDayNum)
+      : rawList;
+  const priorRows =
+    targetDayNum > 1
+      ? rawList.filter((item) => toNum(item.dayNumber, 0) === targetDayNum - 1)
+      : [];
+
+  return { targetDayNum, latestRows, priorRows };
 }
 
 function buildReconstructedDailyGrid(dayRows, expectedEntities, isPolicing) {
@@ -369,9 +441,10 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const cadenceMode = getCadenceMode(runDateUtc);
   const monthKey = fridayCutoffDate.slice(0, 7);
 
-  const maxDayNum = rawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
-  const latestRows = maxDayNum > 0 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum) : rawList;
-  const priorRows = maxDayNum > 1 ? rawList.filter((item) => toNum(item.dayNumber, 0) === maxDayNum - 1) : [];
+  const { targetDayNum: maxDayNum, latestRows, priorRows } = resolveTargetDaySlice(
+    rawList,
+    fridayCutoffDate
+  );
 
   const { targetIsoLabel, targetWeekNum } = resolveTargetIsoWeek(rawList, latestRows, fridayCutoffDate);
 
@@ -528,8 +601,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const hasDualTopTier = !isPolicing && Array.from(top3PrimaryNames).some((e) => top3SecondaryNames.has(e));
 
   const latestDisplayDate = latestRows[0] && latestRows[0].displayDate;
-  const masterDate = master.run_date_utc || parseDisplayDateToIso(latestDisplayDate, fridayCutoffDate);
-  const effectiveDataDate = isWeekendCarryover ? fridayCutoffDate : masterDate;
+  const effectiveDataDate = parseDisplayDateToIso(latestDisplayDate, fridayCutoffDate);
 
   // Saturday Weekly Rollup (matching Friday's ISO week / weekNumber up to maxDayNum)
   const weeklyRows = rawList.filter((r) => {
