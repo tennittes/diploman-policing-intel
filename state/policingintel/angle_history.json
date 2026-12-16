@@ -183,7 +183,7 @@
       "angle_id": "18",
       "angle_name": "oversight_audit_or_accountability_event",
       "family": "operational_event_triggers",
-      "opening_class": "process_first"
+      "opening_class": "entity_first"
     }
   ]
 }

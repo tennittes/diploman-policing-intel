@@ -19,9 +19,9 @@
   "angle_name": "oversight_audit_or_accountability_event",
   "family": "operational_event_triggers",
   "role": "standard",
-  "opening_class": "process_first",
-  "headline_skeleton": "Court Arraignments and Discipline Rulings Advance [Command] JTI Accountability",
-  "lede_rule": "Sentence 1 details the audit, arraignment, disciplinary ruling, or matchday disciplinary event; Sentence 2 shows how it reflects in the relevant score or half tally.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[Command] Posts [Score] SPS Enforcement Baseline as Court Arraignments Advance JTI Accountability",
+  "lede_rule": "Sentence 1 states the primary metric standing alongside the audit, arraignment, or disciplinary ruling; Sentence 2 shows how it reflects in secondary accountability metrics.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Osun",
