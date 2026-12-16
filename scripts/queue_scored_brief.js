@@ -317,6 +317,44 @@ function normalizeUtcDate(dateStr, fallbackDate) {
   return fallbackDate;
 }
 
+/**
+ * Deduplicates by (vertical, run_date_utc) and sorts strictly chronologically
+ * (oldest run_date_utc first -> newest run_date_utc last).
+ */
+function sortAndDedupeQueueChronologically(items) {
+  const bySlot = new Map();
+  const passthrough = [];
+
+  for (const item of items || []) {
+    if (!item || typeof item !== "object") continue;
+    const vert = String(item.vertical || "").toLowerCase();
+    const runDate = String(item.run_date_utc || "").slice(0, 10);
+    if (!vert || !runDate) {
+      passthrough.push(item);
+      continue;
+    }
+    const key = `${vert}::${runDate}`;
+    const existing = bySlot.get(key);
+    if (!existing) {
+      bySlot.set(key, item);
+    } else if (item.published === true && existing.published !== true) {
+      bySlot.set(key, item);
+    } else if (existing.published !== true && item.published !== true) {
+      bySlot.set(key, item);
+    }
+  }
+
+  return [...passthrough, ...bySlot.values()].sort((a, b) => {
+    const da = String(a.run_date_utc || "9999-99-99").slice(0, 10);
+    const db = String(b.run_date_utc || "9999-99-99").slice(0, 10);
+    if (da !== db) return da.localeCompare(db);
+    const pa = String(a.publish_after_utc || "");
+    const pb = String(b.publish_after_utc || "");
+    if (pa !== pb) return pa.localeCompare(pb);
+    return String(a.id || "").localeCompare(String(b.id || ""));
+  });
+}
+
 function getUtcDow(dateStr) {
   const clean = String(dateStr || "").slice(0, 10);
   const d = new Date(`${clean}T00:00:00Z`);
@@ -988,7 +1026,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
     const mMoverSameAsTop = sameEntity(mMover.entity, featuredCmdName);
     subP1 = mMoverSameAsTop
       ? `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${featuredCmdName} Command (CP ${mTop1Cp}) combined the top month-to-date net shift (${formatDelta(mTop1.mtd_net_delta)} SPS) with the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`
-      : `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the top month-to-date net shift at ${formatDelta(mMover.mtd_net_delta)} SPS (${formatNum(mMover.mtd_mean_primary, 2)} mean SPS), while ${featuredCmdName} maintained the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`;
+      : `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the top month-to-date net shift at ${formatDelta(mTop1.mtd_net_delta)} SPS (${formatNum(mMover.mtd_mean_primary, 2)} mean SPS), while ${featuredCmdName} maintained the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`;
     subP2 =
       `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top month-to-date average Jurisdiction Threat Index readings are recorded in ${formatList(
         [...rollupCtx.monthly.rankings].sort((a, b) => b.mtd_secondary_mean - a.mtd_secondary_mean).slice(0, 3),
@@ -1671,10 +1709,11 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   const existingList = promoteDueScheduledItems(rawList, nowIso, false);
 
   const writeQueue = (reports) => {
+    const ordered = sortAndDedupeQueueChronologically(reports);
     if (existingQueue && typeof existingQueue === "object" && !Array.isArray(existingQueue)) {
-      saveJson(queuePath, { ...existingQueue, newsReports: reports });
+      saveJson(queuePath, { ...existingQueue, newsReports: ordered });
     } else {
-      saveJson(queuePath, { newsReports: reports });
+      saveJson(queuePath, { newsReports: ordered });
     }
   };
 
@@ -1700,10 +1739,11 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   );
 
   const writeSubdomainQueue = (reports) => {
+    const ordered = sortAndDedupeQueueChronologically(reports);
     if (existingSubdomainQueue && typeof existingSubdomainQueue === "object" && !Array.isArray(existingSubdomainQueue)) {
-      saveJson(resolvedSubdomainQueuePath, { ...existingSubdomainQueue, newsReports: reports });
+      saveJson(resolvedSubdomainQueuePath, { ...existingSubdomainQueue, newsReports: ordered });
     } else {
-      saveJson(resolvedSubdomainQueuePath, { newsReports: reports });
+      saveJson(resolvedSubdomainQueuePath, { newsReports: ordered });
     }
   };
 
@@ -1767,7 +1807,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
       return !(sameVertical && sameDate && !item.published);
     });
 
-    writeSubdomainQueue([subdomainEntry, ...filteredSubList]);
+    writeSubdomainQueue([...filteredSubList, subdomainEntry]);
   }
 
   // --- 2. Queue Main Hub Brief (www.diplomantimes.com) ---
@@ -1852,7 +1892,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     return !(sameVertical && sameDate && !item.published);
   });
 
-  const updatedReports = [entry, ...filteredList];
+  const updatedReports = [...filteredList, entry];
   writeQueue(updatedReports);
 
   return {
@@ -1890,6 +1930,7 @@ module.exports = {
   buildSocialExcerpt,
   resolveScheduleFields,
   promoteDueScheduledItems,
+  sortAndDedupeQueueChronologically,
   buildRegionalMeanBullet,
   resolveCommissionerName,
   resolveCommissionerProfile,
