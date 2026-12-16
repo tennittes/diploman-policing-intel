@@ -14,21 +14,21 @@
       "publish_after_utc": "2026-12-16T06:00:00.000Z",
       "publish_window_utc": "06:00-06:59 UTC",
       "publish_window_wat": "07:00-07:59 WAT",
-      "prepared_at_utc": "2026-12-16T05:28:24.920Z",
-      "queued_at_utc": "2026-12-16T05:28:24.920Z",
+      "prepared_at_utc": "2026-12-16T05:42:56.172Z",
+      "queued_at_utc": "2026-12-16T05:42:56.172Z",
       "target_url": "https://policingintel.diplomantimes.com",
       "vertical": "policingintel",
       "state": "Osun",
       "commissioner": "Ibrahim Zungura",
       "source_domain": "https://policingintel.diplomantimes.com",
       "angle_id": "18",
-      "title": "Policing Shift Ledger (2026-12-16): Osun Climbs +0.4 to 6.10 SPS Behind Osun",
-      "summary": "Command momentum ledger highlights Osun (+0.4 to 6.10 SPS) alongside frontrunner Osun (6.10 SPS) on 2026-12-16.",
-      "social_excerpt": "Policing Shift Ledger (2026-12-16): Osun Climbs +0.4 to 6.10 SPS Behind Osun\n\nCommand momentum ledger highlights Osun (+0.4 to 6.10 SPS) alongside frontrunner Osun (6.10 SPS) on 2026-12-16.\n\nRead the full 37-jurisdiction brief: https://policingintel.diplomantimes.com",
+      "title": "Policing Shift Ledger (2026-12-16): Osun Surges +0.4 to Seize 37-Command Lead at 6.10 SPS",
+      "summary": "Command momentum ledger highlights Osun (+0.4 to 6.10 SPS) holding first place ahead of Enugu (5.80 SPS) on 2026-12-16.",
+      "social_excerpt": "Policing Shift Ledger (2026-12-16): Osun Surges +0.4 to Seize 37-Command Lead at 6.10 SPS\n\nCommand momentum ledger highlights Osun (+0.4 to 6.10 SPS) holding first place ahead of Enugu (5.80 SPS) on 2026-12-16.\n\nRead the full 37-jurisdiction brief: https://policingintel.diplomantimes.com",
       "labels": [
         "Policing Intel",
         "Diploman Policing Intel",
-        "South-East",
+        "South-West",
         "Osun",
         "37-Jurisdiction Telemetry"
       ],
@@ -38,7 +38,7 @@
         "aria_label": "Osun State Commissioner of Police Ibrahim Zungura Policing Intelligence",
         "target_url": "https://policingintel.diplomantimes.com"
       },
-      "lead_narrative": "Tracking single-session operational momentum on 2026-12-16, the <a href=\"https://policingintel.diplomantimes.com/p/daily-policing-activities-tracker.html\">Daily Policing Activities Tracker</a> highlights Osun Command (CP Ibrahim Zungura) for the sharpest upward SPS shift at +0.4 (reaching 6.10 SPS), closing ground behind national leader Osun (6.10 SPS) as contractions hit Lagos (-2.2 to 4.00 SPS).",
+      "lead_narrative": "Tracking single-session operational momentum on 2026-12-16, the <a href=\"https://policingintel.diplomantimes.com/p/daily-policing-activities-tracker.html\">Daily Policing Activities Tracker</a> shows Osun Command (CP Ibrahim Zungura) posting the federation's sharpest upward SPS shift at +0.4 to claim first place outright at 6.10 SPS ahead of Enugu (5.80 SPS), while contractions hit Lagos (-2.2 to 4.00 SPS).",
       "story_body": [
         "Across the <a href=\"https://policingintel.diplomantimes.com/p/daily-policing-macro-intelligence.html\">Daily Policing Macro Intelligence</a> grid on 2026-12-16, Regional mean SPS averages rank SE (4.44 SPS), SW (4.42 SPS), SS (4.18 SPS), NE (4.13 SPS), NC (4.10 SPS), NW (4.06 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 state and FCT commands. Second-placed Enugu Command (CP Fidelis Ndubuisi Ogarabe) holds 5.80 SPS, keeping pressure on national pace-setter Osun (6.10 SPS).",
         "On the <a href=\"https://policingintel.diplomantimes.com/p/daily-policing-activities-tracker.html\">Daily Policing Activities Tracker</a>, top Jurisdiction Threat Index readings are logged in Borno (CP Naziru Abdulmajid, 5.50 JTI), Zamfara (CP Usman Sheikh Adamu, 5.10 JTI), and Yobe (CP Usman Kamfani Jibrin, 4.80 JTI). Every state and FCT command is recalibrated daily against operational incident logs and deployment telemetry before updating the 37-jurisdiction sheet below."
