@@ -105,6 +105,21 @@ function getAngleRole(angle) {
   return "standard";
 }
 
+function isWeekendOnlyAngle(angle) {
+  const numId = parseInt(String(angle.id || ""), 10);
+  const role = getAngleRole(angle);
+  const family = String(angle.family || "").toLowerCase();
+  const hasWeekendDays = Array.isArray(angle.weekend_days) && angle.weekend_days.length > 0;
+  return (
+    (numId >= 26 && numId <= 31) ||
+    role === "saturday_deep_dive" ||
+    role === "sunday_synthesis" ||
+    family === "weekend_and_quiet_cycle_synthesis" ||
+    Boolean(angle.weekend_slot) ||
+    hasWeekendDays
+  );
+}
+
 function isAngleEligibleForPolicing(angle, cadence) {
   const numId = parseInt(String(angle.id || ""), 10);
   const role = getAngleRole(angle);
@@ -112,11 +127,15 @@ function isAngleEligibleForPolicing(angle, cadence) {
   if (numId === 23 || role === "friday_anchor") {
     return cadence.is_friday_rollover;
   }
-  if (cadence.is_saturday && Array.isArray(angle.weekend_days) && angle.weekend_days.length) {
-    return angle.weekend_days.includes("saturday");
-  }
-  if (cadence.is_sunday && Array.isArray(angle.weekend_days) && angle.weekend_days.length) {
-    return angle.weekend_days.includes("sunday");
+  if (isWeekendOnlyAngle(angle)) {
+    if (!cadence.is_weekend) return false;
+    if (cadence.is_saturday && Array.isArray(angle.weekend_days) && angle.weekend_days.length) {
+      return angle.weekend_days.includes("saturday");
+    }
+    if (cadence.is_sunday && Array.isArray(angle.weekend_days) && angle.weekend_days.length) {
+      return angle.weekend_days.includes("sunday");
+    }
+    return true;
   }
   return true;
 }
@@ -162,7 +181,9 @@ function selectDailyAngle({ vertical, runDateUtc, anglesPath, metricsPath, histo
   if (eligibleAngles.length === 0) {
     eligibleAngles = basePolicingAngles.filter((a) => {
       const numId = parseInt(String(a.id || ""), 10);
-      return !(numId === 23 && !cadence.is_friday_rollover);
+      if (numId === 23 && !cadence.is_friday_rollover) return false;
+      if (!cadence.is_weekend && isWeekendOnlyAngle(a)) return false;
+      return true;
     });
   }
   if (eligibleAngles.length === 0) {
