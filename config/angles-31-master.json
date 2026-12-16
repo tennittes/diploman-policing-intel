@@ -36,12 +36,12 @@
       "family": "baseline_deviations",
       "name": "chronic_baseline_stagnation",
       "cooldown_days": 7,
-      "opening_class": "metric_first",
+      "opening_class": "entity_first",
       "base_weight": 48,
-      "lede_rule": "Sentence 1 highlights the unchanged baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes where active movement occurred elsewhere in the table.",
+      "lede_rule": "Sentence 1 highlights the unchanged primary baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes secondary metric readings or active movement elsewhere in the table.",
       "syntax": {
         "governancescore": "Policy Output Holds Flat at +0.0 Across [State A], [State B], and [State C]",
-        "policingintel": "High-Watch Threat Baselines Hold Unchanged at [Score] JTI in [State A] and [State B]",
+        "policingintel": "Top Enforcement Baselines Hold Flat at [Score] SPS in [State A] and [State B] as [Score] JTI Threat Watch Persists",
         "footballtally": "[Club A] and [Club B] Stall on [X] DFT Points as Two-Half Drought Extends in [League]"
       }
     },
@@ -92,12 +92,12 @@
       "family": "paired_metric_tension",
       "name": "inverse_divergence_hidden_weakness",
       "cooldown_days": 7,
-      "opening_class": "contrast_first",
+      "opening_class": "entity_first",
       "base_weight": 53,
-      "lede_rule": "Sentence 1 exposes the gap between a favorable surface reading and a lagging underlying metric; Sentence 2 names the specific entity and exact figures.",
+      "lede_rule": "Sentence 1 names the primary metric entity and its lagging reading first; Sentence 2 contrasts it against the favorable secondary metric reading.",
       "syntax": {
         "governancescore": "Low Instability ([Score] SIS) Masks Sub-Baseline Policy Execution in [State]",
-        "policingintel": "Quiet Threat Reading ([Score] JTI) Contrasts With Sub-Baseline [Score] SPS Tempo in [Command]",
+        "policingintel": "[Command] Trails at [Score] SPS Despite Quiet [Score] JTI Threat Reading",
         "footballtally": "Why [Club] Trails on DFT ([X] Pts) Despite Leading [League] STD Standings"
       }
     },
@@ -108,7 +108,7 @@
       "cooldown_days": 7,
       "opening_class": "process_first",
       "base_weight": 52,
-      "lede_rule": "Sentence 1 details the operational or executive output count; Sentence 2 contrasts the follow-through or secondary index standing.",
+      "lede_rule": "Sentence 1 details the operational or executive output count and primary score; Sentence 2 contrasts the follow-through or secondary index standing.",
       "syntax": {
         "governancescore": "Executive Policy Filings Outpace Legislative Action in [State] ([Score] PSI vs. [Score] SIS)",
         "policingintel": "Tactical Arrests Lift [Command] SPS to [Score] While Judicial Throughput Lags on JTI",
@@ -120,12 +120,12 @@
       "family": "paired_metric_tension",
       "name": "stability_or_containment_led",
       "cooldown_days": 7,
-      "opening_class": "metric_first",
+      "opening_class": "entity_first",
       "base_weight": 50,
-      "lede_rule": "Sentence 1 leads with the stability, threat containment, or defensive half-control reading; Sentence 2 connects it to the overall ranking or score.",
+      "lede_rule": "Sentence 1 leads with the primary enforcement or stability standing; Sentence 2 connects it to secondary threat containment or corridor discipline.",
       "syntax": {
         "governancescore": "Low Friction Anchors [State] at [Score] SIS as Institutional Stability Holds",
-        "policingintel": "Containment Discipline Keeps [Command] at [Score] JTI Baseline Across [Corridor]",
+        "policingintel": "[Command] Holds [Score] SPS Enforcement Pace Alongside [Score] JTI Containment Across [Corridor]",
         "footballtally": "Defensive Half-Control Powers [Club] Climb in [League] Two-Half Standings"
       }
     },
@@ -190,12 +190,12 @@
       "family": "zonal_tier_league_clusters",
       "name": "bottom_tier_drag_watch",
       "cooldown_days": 7,
-      "opening_class": "cluster_first",
+      "opening_class": "entity_first",
       "base_weight": 48,
-      "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the baseline or median; Sentence 2 notes the score gap and any secondary indicator.",
+      "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the primary baseline or median; Sentence 2 notes the score gap and secondary indicator pressure.",
       "syntax": {
         "governancescore": "[State A], [State B], and [State C] Trail Subnational Policy Median at Foot of PSI Table",
-        "policingintel": "Persistent Threat Readings Keep [Command A] and [Command B] at Foot of JTI Watch",
+        "policingintel": "[Command A] and [Command B] Trail Enforcement Median at Foot of SPS Table Amid [Score] JTI Pressure",
         "footballtally": "[Club A] and [Club B] Anchor Bottom of [League] DFT Table on [X] Points"
       }
     },
@@ -246,12 +246,12 @@
       "family": "operational_event_triggers",
       "name": "oversight_audit_or_accountability_event",
       "cooldown_days": 7,
-      "opening_class": "process_first",
+      "opening_class": "entity_first",
       "base_weight": 51,
-      "lede_rule": "Sentence 1 details the audit, arraignment, disciplinary ruling, or matchday disciplinary event; Sentence 2 shows how it reflects in the relevant score or half tally.",
+      "lede_rule": "Sentence 1 states the primary metric standing alongside the audit, arraignment, or disciplinary ruling; Sentence 2 shows how it reflects in secondary accountability metrics.",
       "syntax": {
         "governancescore": "Grant Audit Compliance Lifts [State] Policy Credibility to [Score] PSI",
-        "policingintel": "Court Arraignments and Discipline Rulings Advance [Command] JTI Accountability",
+        "policingintel": "[Command] Posts [Score] SPS Enforcement Baseline as Court Arraignments Advance JTI Accountability",
         "footballtally": "Red Card and Late Discipline Swing Decisive Half-Point in [Club A] vs. [Club B]"
       }
     },
@@ -274,12 +274,12 @@
       "family": "operational_event_triggers",
       "name": "friction_incident_or_late_shock",
       "cooldown_days": 7,
-      "opening_class": "process_first",
+      "opening_class": "entity_first",
       "base_weight": 52,
-      "lede_rule": "Sentence 1 describes the friction shock, security incident, or late-game decisive goal; Sentence 2 states the exact score or point impact.",
+      "lede_rule": "Sentence 1 leads with the primary command SPS standing alongside the friction shock or security incident; Sentence 2 states the exact JTI or secondary score impact.",
       "syntax": {
         "governancescore": "[Institutional Dispute] Pushes [State] Instability Reading to [Score] SIS",
-        "policingintel": "[Security Incident] Tests [Command] Baseline as Threat Index Registers [Score] JTI",
+        "policingintel": "[Command] Holds [Score] SPS Baseline as [Security Incident] Pushes Threat Index to [Score] JTI",
         "footballtally": "Stoppage-Time Goal Strips [Club] of Second-Half Point in [League] Clash"
       }
     },
@@ -430,12 +430,12 @@
       "weekend_slot": "sunday",
       "weekend_days": ["sunday"],
       "cooldown_days": 7,
-      "opening_class": "process_first",
+      "opening_class": "entity_first",
       "base_weight": 52,
-      "lede_rule": "Sentence 1 evaluates secondary risk, accountability, or lower-table pressure across the week's baseline; Sentence 2 names the contrasting outlier entities.",
+      "lede_rule": "Sentence 1 leads with primary weekly SPS standings before evaluating secondary risk, accountability, or lower-table pressure; Sentence 2 names the contrasting outlier entities.",
       "syntax": {
         "governancescore": "Weekly Synthesis: Delivery & Stability Gaps Around [State] ([Score] SIS)",
-        "policingintel": "Weekly Synthesis: Secondary Risk & Accountability Gaps Around [Command] ([Score] JTI)",
+        "policingintel": "Weekly Synthesis: [Command] ([Score] SPS) Enforcement Pace vs. Secondary JTI Risk Gaps",
         "footballtally": "Lower-Table Audit: [Club A] ([X] DFT) and Trailing Pack in [League]"
       }
     },
