@@ -2,6 +2,75 @@
   "newsReports": [
     {
       "type": "scored_brief",
+      "id": "scored-pol-2026-12-16",
+      "run_date_utc": "2026-12-16",
+      "effective_data_date": "2026-12-16",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W51",
+      "week_number": 51,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-16T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-16T00:07:00.457Z",
+      "queued_at_utc": "2026-12-16T00:07:00.457Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "26",
+      "angle_name": "structural_asymmetry_deep_dive",
+      "angle_family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "contrast_first",
+      "headline_skeleton": "Weekend Deep-Dive: [Command] ([Score] SPS) vs. [Command B] ([Score] JTI) Asymmetry",
+      "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Osun",
+        "top_sps": 6.1,
+        "max_positive_delta": 0.4,
+        "max_negative_delta": -2.2,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": {
+        "weekly_tracked_days": 3,
+        "weekly_top_command": "Enugu",
+        "weekly_top_mean_sps": 6.3,
+        "monthly_tracked_days": 12,
+        "monthly_top_command": "Ogun",
+        "monthly_top_cumulative_sps": 63.3
+      },
+      "title": "Weekly Policing Chart-Toppers (2026-W51): Enugu (6.30 Mean SPS) Leads Mon–Fri Table",
+      "summary": "Enugu (6.30 weekly mean SPS, -0.7 net shift) tops 2026-W51 (2026-12-14 to 2026-12-16) ahead of Lagos (5.43).",
+      "social_excerpt": "Weekly Policing Chart-Toppers (2026-W51): Enugu (6.30 Mean SPS) Leads Mon–Fri Table\n\nEnugu (6.30 weekly mean SPS, -0.7 net shift) tops 2026-W51 (2026-12-14 to 2026-12-16) ahead of Lagos (5.43).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Enugu",
+        "Angle 26"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
+        "target_url": "https://policingintel.diplomantimes.com"
+      },
+      "lead_narrative": "Across the 3-session 2026-W51 cycle (2026-12-14 to 2026-12-16), Enugu Command (CP Fidelis Ndubuisi Ogarabe) finished at the top of the 37-jurisdiction Policing Intel table with a 6.30 weekly mean SPS (-0.7 weekly net shift), ahead of Lagos (5.43 mean SPS), while Borno topped secondary threat watch at 5.5 JTI.",
+      "story_body": [
+        "Monday–Friday Security Performance Score chart-toppers for 2026-W51 (2026-12-14 to 2026-12-16) stand at 1. Enugu (6.30 mean SPS, -0.7 shift, 5.8 Fri close), 2. Lagos (5.43 mean SPS, -2.1 shift, 4.0 Fri close), and 3. Delta (5.40 mean SPS, -2.1 shift, 4.5 Fri close). Osun Command (CP Ibrahim Zungura) recorded the sharpest weekly net shift at +2.1 SPS across the five sessions.",
+        "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.",
+        "Lower-ranked commands on the 2026-W51 five-session average table include Zamfara (4.00 mean SPS, 0 shift), Sokoto (4.00 mean SPS, 0 shift), and Nasarawa (4.00 mean SPS, 0 shift).",
+        "Regional mean SPS averages rank SE (4.97 SPS), SW (4.79 SPS), SS (4.56 SPS), NW (4.27 SPS), NE (4.17 SPS), NC (4.08 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
+    },
+    {
+      "type": "scored_brief",
       "id": "scored-pol-2026-12-15",
       "run_date_utc": "2026-12-15",
       "effective_data_date": "2026-12-15",

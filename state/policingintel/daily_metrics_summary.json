@@ -1,6 +1,6 @@
 {
   "schema_version": "2.1.0",
-  "run_date_utc": "2026-12-15",
+  "run_date_utc": "2026-12-16",
   "effective_data_date": "2026-12-16",
   "weekend_carryover_from_friday": false,
   "iso_week": "2026-W51",
@@ -80,7 +80,7 @@
     "weekly_summary": {
       "iso_week": "2026-W51",
       "week_number": 51,
-      "week_ending_date": "2026-12-15",
+      "week_ending_date": "2026-12-16",
       "tracked_days": 3,
       "day_numbers": [
         14,
@@ -530,7 +530,7 @@
     },
     "monthly_cumulative": {
       "month_key": "2026-12",
-      "through_date": "2026-12-15",
+      "through_date": "2026-12-16",
       "tracked_days": 12,
       "day_numbers": [
         1,

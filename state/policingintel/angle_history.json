@@ -175,6 +175,15 @@
       "angle_name": "chronic_baseline_stagnation",
       "family": "baseline_deviations",
       "opening_class": "metric_first"
+    },
+    {
+      "run_date_utc": "2026-12-16",
+      "effective_data_date": "2026-12-16",
+      "vertical": "policingintel",
+      "angle_id": "26",
+      "angle_name": "structural_asymmetry_deep_dive",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "contrast_first"
     }
   ]
 }

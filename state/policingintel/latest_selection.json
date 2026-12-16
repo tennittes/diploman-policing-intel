@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-15",
-  "effective_data_date": "2026-12-15",
-  "friday_anchor_date": "2026-12-15",
+  "run_date_utc": "2026-12-16",
+  "effective_data_date": "2026-12-16",
+  "friday_anchor_date": "2026-12-16",
   "iso_week": "2026-W51",
   "week_number": 51,
   "month_key": "2026-12",
@@ -15,13 +15,13 @@
   "is_weekend": false,
   "is_saturday": false,
   "is_sunday": false,
-  "selected_angle_id": "03",
-  "angle_name": "chronic_baseline_stagnation",
-  "family": "baseline_deviations",
-  "role": "standard",
-  "opening_class": "metric_first",
-  "headline_skeleton": "High-Watch Threat Baselines Hold Unchanged at [Score] JTI in [State A] and [State B]",
-  "lede_rule": "Sentence 1 highlights the unchanged baseline or zero-delta persistence across named jurisdictions or clubs; Sentence 2 notes where active movement occurred elsewhere in the table.",
+  "selected_angle_id": "26",
+  "angle_name": "structural_asymmetry_deep_dive",
+  "family": "weekend_and_quiet_cycle_synthesis",
+  "role": "saturday_deep_dive",
+  "opening_class": "contrast_first",
+  "headline_skeleton": "Weekend Deep-Dive: [Command] ([Score] SPS) vs. [Command B] ([Score] JTI) Asymmetry",
+  "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Osun",
@@ -56,10 +56,11 @@
     "08",
     "28",
     "30",
-    "22"
+    "22",
+    "03"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis",
-    "temporal_rollover_trajectory"
+    "temporal_rollover_trajectory",
+    "baseline_deviations"
   ]
 }
