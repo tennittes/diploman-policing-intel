@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-14",
-  "effective_data_date": "2026-12-14",
-  "friday_anchor_date": "2026-12-14",
+  "run_date_utc": "2026-12-16",
+  "effective_data_date": "2026-12-16",
+  "friday_anchor_date": "2026-12-16",
   "iso_week": "2026-W51",
   "week_number": 51,
   "month_key": "2026-12",
@@ -15,29 +15,29 @@
   "is_weekend": false,
   "is_saturday": false,
   "is_sunday": false,
-  "selected_angle_id": "13",
-  "angle_name": "top_tier_margin_compression",
-  "family": "zonal_tier_league_clusters",
+  "selected_angle_id": "18",
+  "angle_name": "oversight_audit_or_accountability_event",
+  "family": "operational_event_triggers",
   "role": "standard",
-  "opening_class": "metric_first",
-  "headline_skeleton": "Three Commands Cluster Within [Gap] SPS Points at Top of Daily Security Table",
-  "lede_rule": "Sentence 1 states how tightly the top-ranked entities are clustered; Sentence 2 lists the exact scores or point gaps separating the top tier.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "[Command] Posts [Score] SPS Enforcement Baseline as Court Arraignments Advance JTI Accountability",
+  "lede_rule": "Sentence 1 states the primary metric standing alongside the audit, arraignment, or disciplinary ruling; Sentence 2 shows how it reflects in secondary accountability metrics.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Ogun",
-    "top_sps": 6.7,
-    "max_positive_delta": 0,
-    "max_negative_delta": 0,
+    "top_command": "Osun",
+    "top_sps": 6.1,
+    "max_positive_delta": 0.4,
+    "max_negative_delta": -2.2,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 1,
-    "weekly_top_command": "Ogun",
-    "weekly_top_mean_sps": 6.7,
-    "monthly_tracked_days": 10,
+    "weekly_tracked_days": 3,
+    "weekly_top_command": "Enugu",
+    "weekly_top_mean_sps": 6.3,
+    "monthly_tracked_days": 12,
     "monthly_top_command": "Ogun",
-    "monthly_top_cumulative_sps": 55
+    "monthly_top_cumulative_sps": 63.3
   },
   "excluded_recent_ids": [
     "01",
@@ -57,10 +57,10 @@
     "28",
     "30",
     "03",
-    "18"
+    "13"
   ],
   "excluded_recent_families": [
     "baseline_deviations",
-    "operational_event_triggers"
+    "zonal_tier_league_clusters"
   ]
 }

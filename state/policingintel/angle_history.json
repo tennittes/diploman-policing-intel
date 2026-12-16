@@ -168,15 +168,6 @@
       "opening_class": "metric_first"
     },
     {
-      "run_date_utc": "2026-12-16",
-      "effective_data_date": "2026-12-16",
-      "vertical": "policingintel",
-      "angle_id": "18",
-      "angle_name": "oversight_audit_or_accountability_event",
-      "family": "operational_event_triggers",
-      "opening_class": "entity_first"
-    },
-    {
       "run_date_utc": "2026-12-14",
       "effective_data_date": "2026-12-14",
       "vertical": "policingintel",
@@ -184,6 +175,15 @@
       "angle_name": "top_tier_margin_compression",
       "family": "zonal_tier_league_clusters",
       "opening_class": "metric_first"
+    },
+    {
+      "run_date_utc": "2026-12-16",
+      "effective_data_date": "2026-12-16",
+      "vertical": "policingintel",
+      "angle_id": "18",
+      "angle_name": "oversight_audit_or_accountability_event",
+      "family": "operational_event_triggers",
+      "opening_class": "entity_first"
     }
   ]
 }
