@@ -184,6 +184,15 @@
       "angle_name": "oversight_audit_or_accountability_event",
       "family": "operational_event_triggers",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-17",
+      "effective_data_date": "2026-12-17",
+      "vertical": "policingintel",
+      "angle_id": "22",
+      "angle_name": "midweek_inflection_point",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "qualifier_first"
     }
   ]
 }

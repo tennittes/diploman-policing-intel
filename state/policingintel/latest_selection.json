@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-16",
-  "effective_data_date": "2026-12-16",
-  "friday_anchor_date": "2026-12-16",
+  "run_date_utc": "2026-12-17",
+  "effective_data_date": "2026-12-17",
+  "friday_anchor_date": "2026-12-17",
   "iso_week": "2026-W51",
   "week_number": 51,
   "month_key": "2026-12",
@@ -15,29 +15,29 @@
   "is_weekend": false,
   "is_saturday": false,
   "is_sunday": false,
-  "selected_angle_id": "18",
-  "angle_name": "oversight_audit_or_accountability_event",
-  "family": "operational_event_triggers",
+  "selected_angle_id": "22",
+  "angle_name": "midweek_inflection_point",
+  "family": "temporal_rollover_trajectory",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[Command] Posts [Score] SPS Enforcement Baseline as Court Arraignments Advance JTI Accountability",
-  "lede_rule": "Sentence 1 states the primary metric standing alongside the audit, arraignment, or disciplinary ruling; Sentence 2 shows how it reflects in secondary accountability metrics.",
+  "opening_class": "qualifier_first",
+  "headline_skeleton": "Midweek Tactical Operations Shift Command Baselines Across [Zone] Jurisdictions",
+  "lede_rule": "Sentence 1 frames the midweek shift ahead of the Thursday rollover window; Sentence 2 names the key movers and exact scores.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Osun",
-    "top_sps": 6.1,
-    "max_positive_delta": 0.4,
-    "max_negative_delta": -2.2,
+    "top_command": "Delta",
+    "top_sps": 6.6,
+    "max_positive_delta": 2.1,
+    "max_negative_delta": -2.1,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 3,
+    "weekly_tracked_days": 4,
     "weekly_top_command": "Enugu",
-    "weekly_top_mean_sps": 6.3,
-    "monthly_tracked_days": 12,
+    "weekly_top_mean_sps": 6.18,
+    "monthly_tracked_days": 13,
     "monthly_top_command": "Ogun",
-    "monthly_top_cumulative_sps": 63.3
+    "monthly_top_cumulative_sps": 69.1
   },
   "excluded_recent_ids": [
     "01",
@@ -57,10 +57,11 @@
     "28",
     "30",
     "03",
-    "13"
+    "13",
+    "18"
   ],
   "excluded_recent_families": [
-    "baseline_deviations",
-    "zonal_tier_league_clusters"
+    "zonal_tier_league_clusters",
+    "operational_event_triggers"
   ]
 }

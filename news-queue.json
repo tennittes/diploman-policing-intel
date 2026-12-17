@@ -1086,6 +1086,75 @@
         "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0), Yobe (4.0 SPS, 0), and Sokoto (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-16.",
         "Regional mean SPS averages rank SE (4.44 SPS), SW (4.42 SPS), SS (4.18 SPS), NE (4.13 SPS), NC (4.10 SPS), NW (4.06 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-17",
+      "run_date_utc": "2026-12-17",
+      "effective_data_date": "2026-12-17",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W51",
+      "week_number": 51,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-17T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-17T00:09:15.463Z",
+      "queued_at_utc": "2026-12-17T00:09:15.463Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Delta",
+      "commissioner": "Samuel Erale Etaifo",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "22",
+      "angle_name": "midweek_inflection_point",
+      "angle_family": "temporal_rollover_trajectory",
+      "opening_class": "qualifier_first",
+      "headline_skeleton": "Midweek Tactical Operations Shift Command Baselines Across [Zone] Jurisdictions",
+      "lede_rule": "Sentence 1 frames the midweek shift ahead of the Thursday rollover window; Sentence 2 names the key movers and exact scores.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Delta",
+        "top_sps": 6.6,
+        "max_positive_delta": 2.1,
+        "max_negative_delta": -2.1,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": {
+        "weekly_tracked_days": 4,
+        "weekly_top_command": "Enugu",
+        "weekly_top_mean_sps": 6.18,
+        "monthly_tracked_days": 13,
+        "monthly_top_command": "Ogun",
+        "monthly_top_cumulative_sps": 69.1
+      },
+      "title": "Midweek Tactical Operations Shift Command Baselines Across SS Jurisdictions",
+      "summary": "Midweek SPS shifts span -2.1 to +2.1 with Delta leading at 6.6 SPS.",
+      "social_excerpt": "Midweek Tactical Operations Shift Command Baselines Across SS Jurisdictions\n\nMidweek SPS shifts span -2.1 to +2.1 with Delta leading at 6.6 SPS.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Delta",
+        "Angle 22"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjyq2RQ4GC-2Gew_GaTwXRpLJOHEM3eYz8tgUBp4Y4XrBZ5KeXTMwmpzeDc_lnJv5hupWk5vNU00lZFuIVMf3_r6zVGcF_VHKPjiqIIJFTIOU6MJc0vFEY1BmHiOLrPKxAoHHpSY7JokoEfvFxuGW0otgTYMPt-pHem8bl9s0hKHVJK3ZbagvdDqOoay3s/s720-rw/Samuel%20Etaifo%20Erale%20CP%20Delta%20State.png",
+        "alt": "Delta State Commissioner of Police Samuel Erale Etaifo",
+        "aria_label": "Delta State Commissioner of Police Samuel Erale Etaifo Policing Intelligence",
+        "target_url": "https://policingintel.diplomantimes.com"
+      },
+      "lead_narrative": "Midweek telemetry across all 37 jurisdictions on 2026-12-17 records SPS shifts ranging from -2.1 to +2.1, with frontrunner Delta (+2.1) posting the sharpest gain to reach 6.6 SPS.",
+      "story_body": [
+        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-17 stand at 1. Delta (6.6 SPS, +2.1), 2. Ogun (5.8 SPS, +1.8), and 3. Enugu (5.8 SPS, 0). Delta holds a 0.8-point margin over Ogun in the primary ranking.",
+        "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0), Zamfara (5.1 JTI, 0), and Yobe (4.8 JTI, 0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.",
+        "Lower-ranked jurisdictions on the SPS board include Yobe (4.0 SPS, 0), Taraba (4.0 SPS, -0.2), and Sokoto (4.0 SPS, 0), illustrating the spread between frontrunners and trailing commands as of 2026-12-17.",
+        "Regional mean SPS averages rank SS (4.68 SPS), SW (4.53 SPS), SE (4.42 SPS), NE (4.20 SPS), NW (4.11 SPS), NC (4.07 SPS), while mean JTI ranges from NE (3.90 JTI) to SW (1.80 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }
