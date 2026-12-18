@@ -1171,12 +1171,12 @@
       "publish_after_utc": "2026-12-18T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2026-12-18T10:33:24.097Z",
-      "queued_at_utc": "2026-12-18T10:33:24.097Z",
+      "prepared_at_utc": "2026-12-18T11:22:56.841Z",
+      "queued_at_utc": "2026-12-18T11:22:56.841Z",
       "target_url": "https://www.diplomantimes.com",
       "vertical": "policingintel",
-      "state": "Bauchi",
-      "commissioner": "Sani-Omolori Aliyu",
+      "state": "Ogun",
+      "commissioner": "Bode Ojajuni",
       "source_domain": "https://policingintel.diplomantimes.com/",
       "angle_id": "23",
       "angle_name": "friday_weekly_rollover_anchor",
@@ -1194,28 +1194,27 @@
         "threat_watch_count": 3
       },
       "weekend_rollup_context": null,
-      "title": "Weekly Policing Rollover: Bauchi Closes Friday at 6.2 SPS Ahead of Weekend Audit",
-      "summary": "Friday weekly rollover on 2026-12-18 closes with Bauchi leading at 6.2 SPS ahead of Ogun (6.0 SPS), as command shifts span -2.6 to +2.2.",
-      "social_excerpt": "Weekly Policing Rollover: Bauchi Closes Friday at 6.2 SPS Ahead of Weekend Audit\n\nFriday weekly rollover on 2026-12-18 closes with Bauchi leading at 6.2 SPS ahead of Ogun (6.0 SPS), as command shifts span -2.6 to +2.2.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "title": "Weekly Policing Rollover: South-West (4.68 Avg SPS) Closes Friday Ahead of Weekend Audit",
+      "summary": "Friday rollover closes with South-West leading 6 geopolitical zones (4.68 avg SPS) ahead of North-East (4.37), as 3/6 zones advance.",
+      "social_excerpt": "Weekly Policing Rollover: South-West (4.68 Avg SPS) Closes Friday Ahead of Weekend Audit\n\nFriday rollover closes with South-West leading 6 geopolitical zones (4.68 avg SPS) ahead of North-East (4.37), as 3/6 zones advance.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
         "Policing Intel",
-        "Bauchi",
+        "Zonal Assessment",
         "Angle 23"
       ],
       "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiIYcaItcpjqtHgiRph5hjHvzOKjrJ_ABzvpn0H1XscNPHnIFpA9p1aQYAZ2xKY-s3bgCh7josb6qMbyJJ4apwyi2oVwlsmRUR7mQLnAZzhuAqKT7KdGKfHIeeWmnkffxcmIMbxxAoTYsZ9TO2b_oFuE1RBxpOAE9R2SGgGxh4OPvNpr_uJmIHmMod1A80/s720-rw/Sani-Omolori%20Aliyu%20CP%20Bauchi%20State.png",
-        "alt": "Bauchi State Commissioner of Police Sani-Omolori Aliyu",
-        "aria_label": "Bauchi State Commissioner of Police Sani-Omolori Aliyu Policing Intelligence",
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1D7mLXYBOeF2iaRGsv8Xm3SsvZrLrisXWN88BMVst0OkrrdOKXfNpljWkEgdsXujbk5IhV3JoBuwyD33kyG6IGjaqKXaAnC6LvgFTULy4AJjURhhzl-rlHNnHWN1263d1VspYm-I-RNQKjyKIFVyvninujUSYRgBExElZriy1SyLBgEhREskqfRFOEcM/s720-rw/Bode%20Ojajuni%20CP%20Ogun%20State.png",
+        "alt": "Ogun State Commissioner of Police Bode Ojajuni",
+        "aria_label": "Ogun State Commissioner of Police Bode Ojajuni Policing Intelligence",
         "target_url": "https://policingintel.diplomantimes.com"
       },
-      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-18, Bauchi finishes atop the 37-jurisdiction Security Performance Score standings at 6.2 SPS ahead of Ogun (6.0 SPS), while Borno registers 5.5 JTI.",
+      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-18, collective aggregation across all 37 police commands places South-West (SW) atop the 6-zone Security Performance Score matrix at 4.68 average SPS ahead of North-East (4.37 avg SPS), while North-East carries the highest regional threat mean at 3.90 JTI.",
       "story_body": [
-        "Leading Security Performance Score positions across the 37 jurisdictions on 2026-12-18 stand at 1. Bauchi (6.2 SPS, +2.2), 2. Ogun (6.0 SPS, +0.2), and 3. Lagos (5.7 SPS, +1.7). Bauchi holds a 0.2-point margin over Ogun in the primary ranking.",
-        "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0.0), Zamfara (5.1 JTI, 0.0), and Yobe (4.8 JTI, 0.0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.",
-        "Lower-ranked jurisdictions on the SPS board include Zamfara (4.0 SPS, 0.0), Yobe (4.0 SPS, 0.0), and Taraba (4.0 SPS, 0.0), illustrating the spread between frontrunners and trailing commands as of 2026-12-18.",
-        "Regional mean SPS averages rank SW (4.7 SPS), NE (4.4 SPS), SE (4.3 SPS), SS (4.1 SPS), NC (4.0 SPS), NW (4.0 SPS), while mean JTI ranges from NE (3.9 JTI) to SW (1.8 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+        "Across Nigeria's six geopolitical zones on 2026-12-18, mean Security Performance Score standings ranked SW (4.68 avg SPS, +0.15 Δ), NE (4.37 avg SPS, +0.17 Δ), SE (4.32 avg SPS, +0.06 Δ), SS (4.08 avg SPS, -0.60 Δ), NW (4.03 avg SPS, -0.03 Δ), NC (4.01 avg SPS, -0.06 Δ), creating a 0.67-point spread between SW and NC.",
+        "In collective daily momentum, North-East (NE) recorded the widest average regional shift at +0.17 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.90 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Bauchi (6.2 SPS) and Bauchi (+2.2 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
     }
   ]
