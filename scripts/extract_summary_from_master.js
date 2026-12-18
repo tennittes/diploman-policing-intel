@@ -49,6 +49,10 @@ function toNum(val, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
+function round1(n) {
+  return Math.round((Number(n) + Number.EPSILON) * 10) / 10;
+}
+
 function round2(n) {
   return Math.round(n * 100) / 100;
 }
@@ -281,14 +285,18 @@ function buildReconstructedDailyGrid(dayRows, expectedEntities, isPolicing) {
     const PRI = toNum(m.pri ?? item.PRI, 5.8);
     const CDI = toNum(m.cdi ?? item.CDI, 5.8);
     const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, 5.8);
-    const computedSps = round2(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
+    const computedSps = round1(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
 
-    const primary = isPolicing
-      ? toNum(m.sps ?? item.SPS, computedSps)
-      : toNum(item.psi ?? item.PSI ?? item.score, 6.0);
-    const secondary = isPolicing
-      ? toNum(m.jti ?? item.JTI, 3.2)
-      : toNum(item.sis ?? item.SIS, 2.2);
+    const primary = round1(
+      isPolicing
+        ? toNum(m.sps ?? item.SPS, computedSps)
+        : toNum(item.psi ?? item.PSI ?? item.score, 6.0)
+    );
+    const secondary = round1(
+      isPolicing
+        ? toNum(m.jti ?? item.JTI, 3.2)
+        : toNum(item.sis ?? item.SIS, 2.2)
+    );
 
     if (!byEnt.has(ent) || primary > byEnt.get(ent).primary) {
       byEnt.set(ent, {
@@ -353,17 +361,17 @@ function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
 
     for (const dg of dailyGrids) {
       const rec = dg.grid.get(ent);
-      sumPrimary += rec ? rec.primary : isPolicing ? 5.8 : 6.0;
-      sumSecondary += rec ? rec.secondary : isPolicing ? 3.2 : 2.2;
+      sumPrimary += round1(rec ? rec.primary : isPolicing ? 5.8 : 6.0);
+      sumSecondary += round1(rec ? rec.secondary : isPolicing ? 3.2 : 2.2);
     }
 
-    const startPrimary = firstGrid.get(ent).primary;
-    const endPrimary = lastGrid.get(ent).primary;
-    const meanPrimary = round2(sumPrimary / countDays);
-    const cumPrimary = round2(sumPrimary);
-    const netDelta = round2(endPrimary - startPrimary);
-    const meanSecondary = round2(sumSecondary / countDays);
-    const cumSecondary = round2(sumSecondary);
+    const startPrimary = round1(firstGrid.get(ent).primary);
+    const endPrimary = round1(lastGrid.get(ent).primary);
+    const meanPrimary = round1(sumPrimary / countDays);
+    const cumPrimary = round1(sumPrimary);
+    const netDelta = round1(endPrimary - startPrimary);
+    const meanSecondary = round1(sumSecondary / countDays);
+    const cumSecondary = round1(sumSecondary);
     const zone = lastGrid.get(ent).zone || ZONE_MAP[ent] || "NC";
 
     if (mode === "weekly") {
@@ -410,8 +418,8 @@ function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
     .map((z) => ({
       zone: z.zone,
       jurisdiction_count: z.count,
-      zone_mean_score: round2(z.sumScore / z.count),
-      zone_mean_delta: round2(z.sumDelta / z.count)
+      zone_mean_score: round1(z.sumScore / z.count),
+      zone_mean_delta: round1(z.sumDelta / z.count)
     }))
     .sort((a, b) => b.zone_mean_score - a.zone_mean_score);
 
@@ -452,12 +460,16 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   for (const p of priorRows) {
     const pName = cleanEntityName(p.stateName || p.state || p.command || p.stateKey);
     if (!pName) continue;
-    const pScore = isPolicing
-      ? toNum(p.metrics && p.metrics.sps, 0)
-      : toNum(p.psi ?? p.PSI, 0);
-    const pSec = isPolicing
-      ? toNum(p.metrics && p.metrics.jti, 0)
-      : toNum(p.sis ?? p.SIS, 0);
+    const pScore = round1(
+      isPolicing
+        ? toNum(p.metrics && p.metrics.sps, 0)
+        : toNum(p.psi ?? p.PSI, 0)
+    );
+    const pSec = round1(
+      isPolicing
+        ? toNum(p.metrics && p.metrics.jti, 0)
+        : toNum(p.sis ?? p.SIS, 0)
+    );
     priorByEntity.set(pName, { primary: pScore, secondary: pSec });
   }
 
@@ -475,28 +487,32 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
     const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, 5.8);
     const CCI = toNum(m.cciScore ?? m.cci ?? item.CCI, 5.8);
 
-    const computedSps = round2(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
-    const primaryScore = isPolicing
-      ? toNum(m.sps ?? item.SPS, computedSps)
-      : toNum(item.psi ?? item.PSI ?? item.score, 6.0);
+    const computedSps = round1(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
+    const primaryScore = round1(
+      isPolicing
+        ? toNum(m.sps ?? item.SPS, computedSps)
+        : toNum(item.psi ?? item.PSI ?? item.score, 6.0)
+    );
 
     const prior = priorByEntity.get(entity);
     const primaryDelta =
       item[`${primaryKey}_delta`] !== undefined
-        ? toNum(item[`${primaryKey}_delta`], 0)
+        ? round1(toNum(item[`${primaryKey}_delta`], 0))
         : prior
-        ? round2(primaryScore - prior.primary)
+        ? round1(primaryScore - prior.primary)
         : 0;
 
-    const secondaryScore = isPolicing
-      ? toNum(m.jti ?? item.JTI, 3.2)
-      : toNum(item.sis ?? item.SIS, 2.2);
+    const secondaryScore = round1(
+      isPolicing
+        ? toNum(m.jti ?? item.JTI, 3.2)
+        : toNum(item.sis ?? item.SIS, 2.2)
+    );
 
     const secondaryDelta =
       item[`${secondaryKey}_delta`] !== undefined
-        ? toNum(item[`${secondaryKey}_delta`], 0)
+        ? round1(toNum(item[`${secondaryKey}_delta`], 0))
         : prior
-        ? round2(secondaryScore - prior.secondary)
+        ? round1(secondaryScore - prior.secondary)
         : 0;
 
     const row = isPolicing
@@ -581,7 +597,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
 
   const topPrimary = byPrimary[0] || { entity: "Lagos", [primaryKey]: 6.0 };
   const thirdPrimary = byPrimary[2] || topPrimary;
-  const topMargin = round2(topPrimary[primaryKey] - thirdPrimary[primaryKey]);
+  const topMargin = round1(topPrimary[primaryKey] - thirdPrimary[primaryKey]);
 
   const zoneCounts = {};
   for (const r of normalized) {
