@@ -426,15 +426,16 @@ function resolveRollupContext(selection, metrics, runDate) {
     angleId === 23 ||
     /friday_rollover|weekly_rollup/i.test(String(cadenceMode || ""));
 
+  // Weekly toppers ledger runs strictly on Saturday (dow === 6)
   const isSaturdayWeekly =
-    isWeeklyRollover ||
-    (isWeekendDay &&
-      (dow === 6 ||
-        role === "saturday_weekly_summary" ||
-        cadenceMode === "weekend_weekly_summary" ||
-        summaryType === "weekly_ending_friday" ||
-        (angleId >= 26 && angleId <= 28)));
+    isWeekendDay &&
+    (dow === 6 ||
+      role === "saturday_weekly_summary" ||
+      cadenceMode === "weekend_weekly_summary" ||
+      summaryType === "weekly_ending_friday" ||
+      (angleId >= 26 && angleId <= 28));
 
+  // Month-to-date rendition runs strictly on Sunday (dow === 0)
   const isSundayMonthly =
     isWeekendDay &&
     !isSaturdayWeekly &&
@@ -637,7 +638,7 @@ function resolveRollupContext(selection, metrics, runDate) {
 
 /**
  * Post-build safeguard preventing daily single-day leaders from leaking into
- * weekly rollover headlines (e.g., Angle 23 / Friday rollover / Saturday weekly).
+ * Saturday weekly headlines.
  */
 function assertNoScopeLeak(entry) {
   const title = String(entry?.title || "");
@@ -737,7 +738,7 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
     Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
   </div>`;
 
-  // WEEKLY ROLLUP TABLE (FRIDAY ROLLOVER & SATURDAY WEEKLY)
+  // WEEKLY ROLLUP TABLE (SATURDAY WEEKLY ONLY)
   if (rollupCtx && rollupCtx.isSaturdayWeekly && Array.isArray(rollupCtx.weekly.rankings) && rollupCtx.weekly.rankings.length) {
     const wLabel = rollupCtx.isoWeek || "Weekly";
     const rowsHtml = rollupCtx.weekly.rankings
@@ -1191,7 +1192,6 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
 
   const rollupCtx = resolveRollupContext(selection, metrics, dateStr);
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
-  const isWeeklyAngle23 = angleId === "23";
   const topEntity = metrics.top_primary_entity || "Lagos";
   const topScore = metrics.top_primary_score ?? 0;
   const maxPos = formatDelta(metrics.maxPositiveDelta);
@@ -1288,7 +1288,6 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
 
   const wTop1 = (rollupCtx.weekly.top3 && rollupCtx.weekly.top3[0]) || null;
   const wTop2 = (rollupCtx.weekly.top3 && rollupCtx.weekly.top3[1]) || wTop1;
-  const wTop3 = (rollupCtx.weekly.top3 && rollupCtx.weekly.top3[2]) || wTop2;
   const wMover = rollupCtx.weekly.top_mover || wTop1;
   const wLow1 = (rollupCtx.weekly.bottom3 && rollupCtx.weekly.bottom3[0]) || tailOne;
   const wLow2 = (rollupCtx.weekly.bottom3 && rollupCtx.weekly.bottom3[1]) || tailTwo;
@@ -1305,12 +1304,11 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const moverIsLeader = sameEntity(leadMover.entity, topEntity);
   const dropperIsLeader = sameEntity(dropper.entity, topEntity);
 
-  // Featured entity & portrait always follow the SPS leader/mover/tier rather than static JTI leader
+  // Featured entity & portrait follow Saturday weekly / Sunday monthly only on weekends;
+  // on Friday (including Angle 23) it uses the daily SPS leader (topEntity).
   const featuredState =
-    (rollupCtx.isSaturdayWeekly || isWeeklyAngle23) && wTop1
+    rollupCtx.isSaturdayWeekly && wTop1
       ? wTop1.entity
-      : isWeeklyAngle23 && selection.weekend_rollup_context?.weekly_top_command
-      ? selection.weekend_rollup_context.weekly_top_command
       : rollupCtx.isSundayMonthly && mTop1
       ? mTop1.entity
       : ["01", "08", "12", "17", "19", "25"].includes(angleId)
@@ -1498,17 +1496,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "23": {
-      const leadName = wTop1 ? wTop1.entity : (selection.weekend_rollup_context?.weekly_top_command || topEntity);
-      const leadMean = wTop1
-        ? formatNum(wTop1.weekly_mean_primary, 1)
-        : formatNum(selection.weekend_rollup_context?.weekly_top_mean_sps ?? topScore, 1);
-      const leadDays = Number(
-        rollupCtx.weekly.tracked_days ?? selection.weekend_rollup_context?.weekly_tracked_days ?? 5
-      );
-      const leadShift = wTop1 ? formatDelta(wTop1.weekly_net_delta) : "";
-      title = `Weekly Policing Rollover: ${leadName} Tops ${leadDays}-Day Enforcement at ${leadMean} Mean SPS`;
-      summary = `Friday weekly rollover (${leadDays} tracked days) confirms ${leadName} at ${leadMean} mean SPS${leadShift ? ` (${leadShift} net shift)` : ""} across the 37 jurisdictions.`;
-      leadNarrative = `Closing the Friday weekly rollover window on ${dataRefPhrase} (${leadDays} tracked sessions), ${leadName} finishes atop the 37-jurisdiction ${metricLabel} standings at ${leadMean} mean SPS, while ${secWatchLeader.entity} registers ${secScoreFmt} JTI.`;
+      title = `Weekly Policing Rollover: ${topEntity} Closes Friday at ${topScoreFmt} SPS Ahead of Weekend Audit`;
+      summary = `Friday weekly rollover on ${dataRefPhrase} closes with ${topEntity} leading at ${topScoreFmt} SPS ahead of ${runnerUp.entity} (${runnerUpScoreFmt} SPS), as command shifts span ${maxNeg} to ${maxPos}.`;
+      leadNarrative = `Closing the Friday weekly rollover window on ${dataRefPhrase}, ${topEntity} finishes atop the 37-jurisdiction ${metricLabel} standings at ${topScoreFmt} SPS ahead of ${runnerUp.entity} (${runnerUpScoreFmt} SPS), while ${secWatchLeader.entity} registers ${secScoreFmt} JTI.`;
       break;
     }
     case "24": {
@@ -1744,6 +1734,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   const prefix = sched.prefix;
   const subPrefix = sched.subdomainPrefix;
   const runDate = normalizeUtcDate(selection.run_date_utc || metrics.run_date_utc, todayUtc);
+  const runDow = getUtcDow(runDate);
+  const isWeekendRollupDay = runDow === 0 || runDow === 6;
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
   const dailySlotId = `${prefix}-${runDate}`;
   const subDailySlotId = `${subPrefix}-${runDate}`;
@@ -1838,7 +1830,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
       source_domain: POLICING_SUBDOMAIN_URL,
       angle_id: angleId,
       ...(selection.policing_context ? { policing_context: selection.policing_context } : {}),
-      ...(selection.weekend_rollup_context ? { weekend_rollup_context: selection.weekend_rollup_context } : {}),
+      weekend_rollup_context: isWeekendRollupDay ? (selection.weekend_rollup_context || null) : null,
       title: subDraft.title,
       summary: subDraft.summary,
       social_excerpt: subSocialExcerpt,
@@ -1926,7 +1918,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     headline_skeleton: selection.headline_skeleton || "",
     lede_rule: selection.lede_rule || "",
     ...(selection.policing_context ? { policing_context: selection.policing_context } : {}),
-    ...(selection.weekend_rollup_context ? { weekend_rollup_context: selection.weekend_rollup_context } : {}),
+    weekend_rollup_context: isWeekendRollupDay ? (selection.weekend_rollup_context || null) : null,
     title: draft.title,
     summary: draft.summary,
     social_excerpt: socialExcerpt,
