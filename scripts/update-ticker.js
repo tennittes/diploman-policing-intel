@@ -117,9 +117,22 @@ function runTicker() {
         (rec.metrics && rec.metrics.controlRating) ||
         rec.controlRating ||
         'ACTIVE';
-      const sps = formatSps(rec.metrics ? rec.metrics.sps : rec.sps);
+      const rawSps = rec.metrics ? rec.metrics.sps : rec.sps;
+      const spsNum = Number(rawSps);
+      const sps = formatSps(rawSps);
       const headlineText = rec.headline || rec.summary || 'Operational telemetry update compiled.';
       const itemDate = safeDateString(rec.incidenceDate || rec.date || rec.run_date_utc, fallbackIsoDate);
+
+      const normalizedRating = String(controlRating).trim().toUpperCase();
+      const normalizedHeadline = String(headlineText).toUpperCase();
+      const isDormantBaseline =
+        (Number.isFinite(spsNum) && spsNum === 4.0) ||
+        normalizedRating === 'BASIC CONTROL' ||
+        normalizedRating === 'DORMANT' ||
+        normalizedHeadline.includes('UNDER REGISTERED BASELINE TELEMETRY') ||
+        normalizedHeadline.includes('NO QUALIFYING REPORT');
+
+      if (isDormantBaseline) continue;
 
       headlines.push({
         date: itemDate,
