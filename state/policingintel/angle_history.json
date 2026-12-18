@@ -193,6 +193,15 @@
       "angle_name": "midweek_inflection_point",
       "family": "temporal_rollover_trajectory",
       "opening_class": "qualifier_first"
+    },
+    {
+      "run_date_utc": "2026-12-18",
+      "effective_data_date": "2026-12-18",
+      "vertical": "policingintel",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }
