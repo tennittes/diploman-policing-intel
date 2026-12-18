@@ -421,13 +421,18 @@ function resolveRollupContext(selection, metrics, runDate) {
         ? "weekend_monthly_average"
         : "weekday_active");
 
+  const isWeeklyRollover =
+    angleId === 23 ||
+    /friday_rollover|weekly_rollup/i.test(String(cadenceMode || ""));
+
   const isSaturdayWeekly =
-    isWeekendDay &&
-    (dow === 6 ||
-      role === "saturday_weekly_summary" ||
-      cadenceMode === "weekend_weekly_summary" ||
-      summaryType === "weekly_ending_friday" ||
-      (angleId >= 26 && angleId <= 28));
+    isWeeklyRollover ||
+    (isWeekendDay &&
+      (dow === 6 ||
+        role === "saturday_weekly_summary" ||
+        cadenceMode === "weekend_weekly_summary" ||
+        summaryType === "weekly_ending_friday" ||
+        (angleId >= 26 && angleId <= 28)));
 
   const isSundayMonthly =
     isWeekendDay &&
@@ -471,10 +476,18 @@ function resolveRollupContext(selection, metrics, runDate) {
     : deriveMondayOfWeek(weekEndDate);
 
   const trackedDaysWeek = Number(
-    rollups.days_tracked_in_week ?? legacyWeekly.tracked_days ?? rollupCtxRaw.days_tracked_in_week ?? 5
+    rollups.days_tracked_in_week ??
+      legacyWeekly.tracked_days ??
+      rollupCtxRaw.days_tracked_in_week ??
+      rollupCtxRaw.weekly_tracked_days ??
+      5
   );
   const trackedDaysMonth = Number(
-    rollups.days_tracked_in_month ?? legacyMonthly.tracked_days ?? rollupCtxRaw.days_tracked_in_month ?? 9
+    rollups.days_tracked_in_month ??
+      legacyMonthly.tracked_days ??
+      rollupCtxRaw.days_tracked_in_month ??
+      rollupCtxRaw.monthly_tracked_days ??
+      9
   );
 
   const rawWeeklyList = Array.isArray(rollups.weekly_rankings) && rollups.weekly_rankings.length
@@ -591,6 +604,7 @@ function resolveRollupContext(selection, metrics, runDate) {
 
   return {
     cadenceMode,
+    isWeeklyRollover,
     isSaturdayWeekly,
     isSundayMonthly,
     isoWeek: selection.iso_week || metrics.iso_week || rollups.iso_week || legacyWeekly.iso_week || "",
@@ -618,6 +632,25 @@ function resolveRollupContext(selection, metrics, runDate) {
       zone_rankings: monthlyZoneRankings
     }
   };
+}
+
+/**
+ * Post-build safeguard preventing daily single-day leaders from leaking into
+ * weekly rollover headlines (e.g., Angle 23 / Friday rollover / Saturday weekly).
+ */
+function assertNoScopeLeak(entry) {
+  const title = String(entry?.title || "");
+  const isWeeklyTitle = /\b(weekly|7-day|rollover)\b/i.test(title);
+  const dailyTop = String(entry?.policing_context?.top_command || "").trim();
+  const weeklyTop = String(entry?.weekend_rollup_context?.weekly_top_command || "").trim();
+
+  if (isWeeklyTitle && weeklyTop && dailyTop && !sameEntity(weeklyTop, dailyTop)) {
+    if (title.includes(dailyTop) && !title.includes(weeklyTop)) {
+      throw new Error(
+        `[SCOPE-LEAK BLOCKED] Weekly headline "${title}" mentions daily leader "${dailyTop}" instead of weekly leader "${weeklyTop}".`
+      );
+    }
+  }
 }
 
 function getVerticalSchedule(vertical) {
@@ -703,7 +736,7 @@ function buildPolicingSubdomainTableHtml(jurisdictions, dateStr, registryMap = {
     Track live command operations on the <a href="${POLICING_TRACKER_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Activities Tracker</a> or inspect regional macro spreads on <a href="${POLICING_MACRO_URL}" style="color: #1d4ed8; font-weight: 600;">Daily Policing Macro Intelligence</a>.
   </div>`;
 
-  // SATURDAY WEEKLY ROLLUP TABLE (MON-FRI AVERAGES & DELTAS)
+  // WEEKLY ROLLUP TABLE (FRIDAY ROLLOVER & SATURDAY WEEKLY)
   if (rollupCtx && rollupCtx.isSaturdayWeekly && Array.isArray(rollupCtx.weekly.rankings) && rollupCtx.weekly.rankings.length) {
     const wLabel = rollupCtx.isoWeek || "Weekly";
     const rowsHtml = rollupCtx.weekly.rankings
@@ -975,12 +1008,13 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
     const wTop3 = rollupCtx.weekly.top3[2] || wTop2;
     const wMover = rollupCtx.weekly.top_mover || wTop1;
     const wLabel = rollupCtx.isoWeek || `Week ${rollupCtx.weekNumber || ""}`.trim();
-    featuredCmdName = wTop1.entity || topCmdName;
+    const wDays = rollupCtx.weekly.tracked_days;
+    featuredCmdName = wTop1.entity || selection.weekend_rollup_context?.weekly_top_command || topCmdName;
     const wTop1Cp = resolveCommissionerName(featuredCmdName, registryMap);
 
     title = `Weekly Policing Intel Ledger (${wLabel}, ${rollupCtx.weekStartDate}–${rollupCtx.weekEndDate}): ${featuredCmdName} (${formatNum(wTop1.weekly_mean_primary, 2)} Mean SPS, ${formatDelta(wTop1.weekly_net_delta)} Shift) & Full 37-Command Table`;
-    summary = `Monday–Friday average and shift summary for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ranks ${featuredCmdName} (${formatNum(wTop1.weekly_mean_primary, 2)} mean SPS), ${wTop2.entity} (${formatNum(wTop2.weekly_mean_primary, 2)}), and ${wTop3.entity} (${formatNum(wTop3.weekly_mean_primary, 2)}) across 37 commands.`;
-    leadNarrative = `Closing the ${rollupCtx.weekly.tracked_days}-session ${wLabel} operational cycle (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), the <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> weekly chart crowns ${featuredCmdName} Command—headed by CP ${wTop1Cp}—first with a ${formatNum(wTop1.weekly_mean_primary, 2)} weekly mean SPS (${formatDelta(wTop1.weekly_net_delta)} weekly net shift), ahead of ${wTop2.entity} (${formatNum(wTop2.weekly_mean_primary, 2)} mean SPS, ${formatDelta(wTop2.weekly_net_delta)} shift) and ${wTop3.entity} (${formatNum(wTop3.weekly_mean_primary, 2)} mean SPS, ${formatDelta(wTop3.weekly_net_delta)} shift).`;
+    summary = `${wDays}-session weekly average and shift summary for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ranks ${featuredCmdName} (${formatNum(wTop1.weekly_mean_primary, 2)} mean SPS), ${wTop2.entity} (${formatNum(wTop2.weekly_mean_primary, 2)}), and ${wTop3.entity} (${formatNum(wTop3.weekly_mean_primary, 2)}) across 37 commands.`;
+    leadNarrative = `Closing the ${wDays}-session ${wLabel} operational cycle (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), the <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> weekly chart crowns ${featuredCmdName} Command—headed by CP ${wTop1Cp}—first with a ${formatNum(wTop1.weekly_mean_primary, 2)} weekly mean SPS (${formatDelta(wTop1.weekly_net_delta)} weekly net shift), ahead of ${wTop2.entity} (${formatNum(wTop2.weekly_mean_primary, 2)} mean SPS, ${formatDelta(wTop2.weekly_net_delta)} shift) and ${wTop3.entity} (${formatNum(wTop3.weekly_mean_primary, 2)} mean SPS, ${formatDelta(wTop3.weekly_net_delta)} shift).`;
 
     const regionalWeeklySentence = buildRegionalMeanBullet(rollupCtx.weekly.rankings, {
       primaryKeys: ["weekly_mean_primary"],
@@ -992,13 +1026,13 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
 
     const wMoverSameAsTop = sameEntity(wMover.entity, featuredCmdName);
     subP1 = wMoverSameAsTop
-      ? `Across the Monday–Friday sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${featuredCmdName} Command (CP ${wTop1Cp}) paired the highest five-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS) with the strongest net weekly gain at ${formatDelta(wTop1.weekly_net_delta)} to close Friday at ${formatNum(wTop1.friday_score, 1)} SPS. ${regionalWeeklySentence}`
-      : `Across the Monday–Friday sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) logged the strongest net weekly SPS shift at ${formatDelta(wMover.weekly_net_delta)} to close Friday at ${formatNum(wMover.friday_score, 1)} SPS (${formatNum(wMover.weekly_mean_primary, 2)} weekly mean), while ${featuredCmdName} sustained the highest five-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS). ${regionalWeeklySentence}`;
+      ? `Across the ${wDays} sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${featuredCmdName} Command (CP ${wTop1Cp}) paired the highest ${wDays}-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS) with the strongest net weekly gain at ${formatDelta(wTop1.weekly_net_delta)} to close Friday at ${formatNum(wTop1.friday_score, 1)} SPS. ${regionalWeeklySentence}`
+      : `Across the ${wDays} sessions tracked in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) logged the strongest net weekly SPS shift at ${formatDelta(wMover.weekly_net_delta)} to close Friday at ${formatNum(wMover.friday_score, 1)} SPS (${formatNum(wMover.weekly_mean_primary, 2)} weekly mean), while ${featuredCmdName} sustained the highest ${wDays}-day average (${formatNum(wTop1.weekly_mean_primary, 2)} SPS). ${regionalWeeklySentence}`;
     subP2 =
       `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top weekly Jurisdiction Threat Index averages are logged in ${formatList(
         [...rollupCtx.weekly.rankings].sort((a, b) => b.secondary_mean - a.secondary_mean).slice(0, 3),
         (r) => `${r.entity} (CP ${resolveCommissionerName(r.entity, registryMap)}, ${formatNum(r.secondary_mean, 2)} avg JTI)`
-      )}. Inspect the complete 37-jurisdiction Monday–Friday average and shift ledger below.`;
+      )}. Inspect the complete 37-jurisdiction weekly average and shift ledger below.`;
   } else if (
     rollupCtx.isSundayMonthly &&
     Array.isArray(rollupCtx.monthly.top3) &&
@@ -1026,7 +1060,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
     const mMoverSameAsTop = sameEntity(mMover.entity, featuredCmdName);
     subP1 = mMoverSameAsTop
       ? `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${featuredCmdName} Command (CP ${mTop1Cp}) combined the top month-to-date net shift (${formatDelta(mTop1.mtd_net_delta)} SPS) with the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`
-      : `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the top month-to-date net shift at ${formatDelta(mTop1.mtd_net_delta)} SPS (${formatNum(mMover.mtd_mean_primary, 2)} mean SPS), while ${featuredCmdName} maintained the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`;
+      : `Across all ${rollupCtx.monthly.tracked_days} active ${rollupCtx.monthKey} sessions in <a href="${POLICING_MACRO_URL}">Daily Policing Macro Intelligence</a>, ${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the top month-to-date net shift at ${formatDelta(mMover.mtd_net_delta)} SPS (${formatNum(mMover.mtd_mean_primary, 2)} mean SPS), while ${featuredCmdName} maintained the highest period mean (${formatNum(mTop1.mtd_mean_primary, 2)} SPS). ${regionalMonthlySentence}`;
     subP2 =
       `On the <a href="${POLICING_TRACKER_URL}">Daily Policing Activities Tracker</a>, top month-to-date average Jurisdiction Threat Index readings are recorded in ${formatList(
         [...rollupCtx.monthly.rankings].sort((a, b) => b.mtd_secondary_mean - a.mtd_secondary_mean).slice(0, 3),
@@ -1156,6 +1190,7 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
 
   const rollupCtx = resolveRollupContext(selection, metrics, dateStr);
   const angleId = String(selection.selected_angle_id || "01").padStart(2, "0");
+  const isWeeklyAngle23 = angleId === "23";
   const topEntity = metrics.top_primary_entity || "Lagos";
   const topScore = metrics.top_primary_score ?? 0;
   const maxPos = formatDelta(metrics.maxPositiveDelta);
@@ -1271,8 +1306,10 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
 
   // Featured entity & portrait always follow the SPS leader/mover/tier rather than static JTI leader
   const featuredState =
-    rollupCtx.isSaturdayWeekly && wTop1
+    (rollupCtx.isSaturdayWeekly || isWeeklyAngle23) && wTop1
       ? wTop1.entity
+      : isWeeklyAngle23 && selection.weekend_rollup_context?.weekly_top_command
+      ? selection.weekend_rollup_context.weekly_top_command
       : rollupCtx.isSundayMonthly && mTop1
       ? mTop1.entity
       : ["01", "08", "12", "17", "19", "25"].includes(angleId)
@@ -1460,9 +1497,17 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       break;
     }
     case "23": {
-      title = `Weekly Policing Rollover: ${topEntity} Tops 7-Day Enforcement at ${topScoreFmt} SPS`;
-      summary = `Friday weekly rollover confirms ${topEntity} at ${topScoreFmt} SPS across the 37 jurisdictions.`;
-      leadNarrative = `Closing the Friday weekly rollover window on ${dataRefPhrase}, ${topEntity} finishes atop the 37-jurisdiction ${metricLabel} standings at ${topScoreFmt} SPS, while ${secWatchLeader.entity} registers ${secScoreFmt} JTI.`;
+      const leadName = wTop1 ? wTop1.entity : (selection.weekend_rollup_context?.weekly_top_command || topEntity);
+      const leadMean = wTop1
+        ? formatNum(wTop1.weekly_mean_primary, 2)
+        : formatNum(selection.weekend_rollup_context?.weekly_top_mean_sps ?? topScore, 2);
+      const leadDays = Number(
+        rollupCtx.weekly.tracked_days ?? selection.weekend_rollup_context?.weekly_tracked_days ?? 5
+      );
+      const leadShift = wTop1 ? formatDelta(wTop1.weekly_net_delta) : "";
+      title = `Weekly Policing Rollover: ${leadName} Tops ${leadDays}-Day Enforcement at ${leadMean} Mean SPS`;
+      summary = `Friday weekly rollover (${leadDays} tracked days) confirms ${leadName} at ${leadMean} mean SPS${leadShift ? ` (${leadShift} net shift)` : ""} across the 37 jurisdictions.`;
+      leadNarrative = `Closing the Friday weekly rollover window on ${dataRefPhrase} (${leadDays} tracked sessions), ${leadName} finishes atop the 37-jurisdiction ${metricLabel} standings at ${leadMean} mean SPS, while ${secWatchLeader.entity} registers ${secScoreFmt} JTI.`;
       break;
     }
     case "24": {
@@ -1489,9 +1534,10 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       const secondName = wTop2 ? wTop2.entity : runnerUp.entity;
       const secondMean = wTop2 ? formatNum(wTop2.weekly_mean_primary, 2) : runnerUpScoreFmt;
       const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
-      title = `Weekly Policing Chart-Toppers (${wLabel}): ${leadName} (${leadMean} Mean SPS) Leads Mon–Fri Table`;
+      const wDays = rollupCtx.weekly.tracked_days;
+      title = `Weekly Policing Chart-Toppers (${wLabel}): ${leadName} (${leadMean} Mean SPS) Leads ${wDays}-Session Table`;
       summary = `${leadName} (${leadMean} weekly mean SPS, ${formatDelta(wTop1?.weekly_net_delta ?? 0)} net shift) tops ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ahead of ${secondName} (${secondMean}).`;
-      leadNarrative = `Across the ${rollupCtx.weekly.tracked_days}-session ${wLabel} cycle (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) finished at the top of the 37-jurisdiction Policing Intel table with a ${leadMean} weekly mean SPS (${formatDelta(wTop1?.weekly_net_delta ?? 0)} weekly net shift), ahead of ${secondName} (${secondMean} mean SPS), while ${secWatchLeader.entity} topped secondary threat watch at ${secScoreFmt} JTI.`;
+      leadNarrative = `Across the ${wDays}-session ${wLabel} cycle (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) finished at the top of the 37-jurisdiction Policing Intel table with a ${leadMean} weekly mean SPS (${formatDelta(wTop1?.weekly_net_delta ?? 0)} weekly net shift), ahead of ${secondName} (${secondMean} mean SPS), while ${secWatchLeader.entity} topped secondary threat watch at ${secScoreFmt} JTI.`;
       break;
     }
     case "27": {
@@ -1500,14 +1546,15 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       const moverName = wMover ? wMover.entity : leadMover.entity;
       const moverNet = wMover ? formatDelta(wMover.weekly_net_delta) : moverDelta;
       const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
+      const wDays = rollupCtx.weekly.tracked_days;
       const wSame = sameEntity(leadName, moverName);
       title = wSame
         ? `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS, ${moverNet} Shift) Paces 37 Commands`
         : `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Pace 37 Commands`;
-      summary = `Monday–Friday weekly rollup for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) contrasts chart-topper ${leadName} (${leadMean} mean SPS) with lower-tier ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} SPS).`;
+      summary = `${wDays}-session weekly rollup for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) contrasts chart-topper ${leadName} (${leadMean} mean SPS) with lower-tier ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} SPS).`;
       leadNarrative = wSame
-        ? `Auditing full Monday–Friday movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors both the summit at ${leadMean} weekly mean SPS and top net gain at ${moverNet} SPS, contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`
-        : `Auditing full Monday–Friday movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors the summit at ${leadMean} weekly mean SPS alongside top net gainer ${moverName} (${moverNet} SPS), contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`;
+        ? `Auditing full ${wDays}-session movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors both the summit at ${leadMean} weekly mean SPS and top net gain at ${moverNet} SPS, contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`
+        : `Auditing full ${wDays}-session movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors the summit at ${leadMean} weekly mean SPS alongside top net gainer ${moverName} (${moverNet} SPS), contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS).`;
       break;
     }
     case "28": {
@@ -1517,9 +1564,10 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       const zoneCode = wZone ? wZone.zone : topZoneObj.zone;
       const zoneMean = wZone ? formatNum(wZone.zone_mean_score, 2) : topZoneLeaderScoreFmt;
       const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
+      const wDays = rollupCtx.weekly.tracked_days;
       title = `Weekly Zonal Policing Chart (${wLabel}): ${zoneCode} (${zoneMean} Mean SPS) & ${leadName} Lead Federation`;
-      summary = `Monday–Friday zonal summary for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ranks ${zoneCode} (${zoneMean} mean SPS) first behind chart-topper ${leadName} (${leadMean} mean SPS).`;
-      leadNarrative = `Aggregating Monday–Friday command telemetry across all six geopolitical zones for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${zoneCode} leads regional averages at ${zoneMean} mean SPS while ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) tops the national weekly table at ${leadMean} mean SPS.`;
+      summary = `${wDays}-session zonal summary for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ranks ${zoneCode} (${zoneMean} mean SPS) first behind chart-topper ${leadName} (${leadMean} mean SPS).`;
+      leadNarrative = `Aggregating ${wDays}-session command telemetry across all six geopolitical zones for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${zoneCode} leads regional averages at ${zoneMean} mean SPS while ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) tops the national weekly table at ${leadMean} mean SPS.`;
       break;
     }
     case "29": {
@@ -1585,8 +1633,9 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
         )
       : `${topEntity} (${topScoreFmt} SPS)`;
 
+  const wDaysText = rollupCtx.weekly.tracked_days;
   const p1 = rollupCtx.isSaturdayWeekly
-    ? `Monday–Friday ${metricLabel} chart-toppers for ${rollupCtx.isoWeek || "the week"} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) stand at ${top3Text}. ${wMover ? `${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) recorded the sharpest weekly net shift at ${formatDelta(wMover.weekly_net_delta)} SPS across the five sessions.` : ""}`.trim()
+    ? `${wDaysText}-session ${metricLabel} chart-toppers for ${rollupCtx.isoWeek || "the week"} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) stand at ${top3Text}. ${wMover ? `${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) recorded the sharpest weekly net shift at ${formatDelta(wMover.weekly_net_delta)} SPS across the ${wDaysText} sessions.` : ""}`.trim()
     : rollupCtx.isSundayMonthly
     ? `Month-to-date mean ${metricLabel} leaders for ${rollupCtx.monthKey} (${rollupCtx.monthly.tracked_days} sessions through ${rollupCtx.monthly.end_date}) stand at ${top3Text}. ${mMover ? `${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the steepest month-to-date net shift at ${formatDelta(mMover.mtd_net_delta)} SPS.` : ""}`.trim()
     : `Leading ${metricLabel} positions across the 37 jurisdictions on ${dataRefPhrase} stand at ${top3Text}. ` +
@@ -1607,7 +1656,7 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
     : `Secondary JTI readings across the 37 jurisdictions continue to be tracked alongside SPS movement.`;
 
   const p3 = rollupCtx.isSaturdayWeekly
-    ? `Lower-ranked commands on the ${rollupCtx.isoWeek || "weekly"} five-session average table include ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS, ${formatDelta(wLow1.weekly_net_delta ?? tailOne[`${primaryKey}_delta`])} shift), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS, ${formatDelta(wLow2.weekly_net_delta ?? tailTwo[`${primaryKey}_delta`])} shift), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS, ${formatDelta(wLow3.weekly_net_delta ?? tailThree[`${primaryKey}_delta`])} shift).`
+    ? `Lower-ranked commands on the ${rollupCtx.isoWeek || "weekly"} ${wDaysText}-session average table include ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 2)} mean SPS, ${formatDelta(wLow1.weekly_net_delta ?? tailOne[`${primaryKey}_delta`])} shift), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS, ${formatDelta(wLow2.weekly_net_delta ?? tailTwo[`${primaryKey}_delta`])} shift), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 2)} mean SPS, ${formatDelta(wLow3.weekly_net_delta ?? tailThree[`${primaryKey}_delta`])} shift).`
     : rollupCtx.isSundayMonthly
     ? `Lower-ranked commands on the ${rollupCtx.monthKey} mean-score table include ${mLow1.entity} (${formatNum(mLow1.mtd_mean_primary ?? tailOne[primaryKey], 2)} mean SPS, ${formatDelta(mLow1.mtd_net_delta ?? tailOne[`${primaryKey}_delta`])} shift), ${mLow2.entity} (${formatNum(mLow2.mtd_mean_primary ?? tailTwo[primaryKey], 2)} mean SPS, ${formatDelta(mLow2.mtd_net_delta ?? tailTwo[`${primaryKey}_delta`])} shift), and ${mLow3.entity} (${formatNum(mLow3.mtd_mean_primary ?? tailThree[primaryKey], 2)} mean SPS, ${formatDelta(mLow3.mtd_net_delta ?? tailThree[`${primaryKey}_delta`])} shift).`
     : trailing.length
@@ -1787,6 +1836,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
       commissioner: subDraft.commissioner,
       source_domain: POLICING_SUBDOMAIN_URL,
       angle_id: angleId,
+      ...(selection.policing_context ? { policing_context: selection.policing_context } : {}),
+      ...(selection.weekend_rollup_context ? { weekend_rollup_context: selection.weekend_rollup_context } : {}),
       title: subDraft.title,
       summary: subDraft.summary,
       social_excerpt: subSocialExcerpt,
@@ -1796,6 +1847,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
       story_body: subDraft.storyBody,
       table_html: subDraft.tableHtml
     };
+
+    assertNoScopeLeak(subdomainEntry);
 
     const filteredSubList = existingSubList.filter((item) => {
       if (!item) return false;
@@ -1882,6 +1935,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     story_body: draft.storyBody
   };
 
+  assertNoScopeLeak(entry);
+
   const filteredList = existingList.filter((item) => {
     if (!item) return false;
     const sameVertical = String(item.vertical || "").toLowerCase() === activeVertical;
@@ -1934,5 +1989,6 @@ module.exports = {
   buildRegionalMeanBullet,
   resolveCommissionerName,
   resolveCommissionerProfile,
-  loadCommissionersRegistry
+  loadCommissionersRegistry,
+  assertNoScopeLeak
 };
