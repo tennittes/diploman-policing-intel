@@ -275,54 +275,48 @@ function resolveTargetDaySlice(rawList, fridayCutoffDate) {
   return { targetDayNum, latestRows, priorRows };
 }
 
-function buildReconstructedDailyGrid(dayRows, expectedEntities, isPolicing) {
+/**
+ * Matches dtWeeklyComputeAverages:
+ * - Uses raw unrounded daily SPS / JTI floats
+ * - Keeps the first deduped record per entity per day
+ * - Does NOT pad missing entities/days with a default 5.8
+ */
+function buildReconstructedDailyGrid(dayRows, isPolicing) {
   const byEnt = new Map();
   for (const item of dayRows) {
     const ent = cleanEntityName(item.stateName || item.state || item.stateKey || item.command);
     if (!ent) continue;
+    if (byEnt.has(ent)) continue;
 
     const m = item.metrics || {};
     const PRI = toNum(m.pri ?? item.PRI, 5.8);
     const CDI = toNum(m.cdi ?? item.CDI, 5.8);
     const RPI = toNum(m.rpiScore ?? m.rpi ?? item.RPI, 5.8);
-    const computedSps = round1(PRI * 0.35 + CDI * 0.40 + RPI * 0.25);
+    const computedSps = PRI * 0.35 + CDI * 0.40 + RPI * 0.25;
 
-    const primary = round1(
-      isPolicing
-        ? toNum(m.sps ?? item.SPS, computedSps)
-        : toNum(item.psi ?? item.PSI ?? item.score, 6.0)
-    );
-    const secondary = round1(
-      isPolicing
-        ? toNum(m.jti ?? item.JTI, 3.2)
-        : toNum(item.sis ?? item.SIS, 2.2)
-    );
+    const primary = isPolicing
+      ? toNum(m.sps ?? m.spsScore ?? item.SPS ?? item.sps, computedSps)
+      : toNum(item.psi ?? item.PSI ?? item.score, 6.0);
+    const secondary = isPolicing
+      ? toNum(m.jti ?? m.jtiScore ?? item.JTI ?? item.jti, 3.2)
+      : toNum(item.sis ?? item.SIS, 2.2);
 
-    if (!byEnt.has(ent) || primary > byEnt.get(ent).primary) {
-      byEnt.set(ent, {
-        entity: ent,
-        zone: item.zone || ZONE_MAP[ent] || "NC",
-        primary,
-        secondary
-      });
-    }
-  }
-
-  for (const rawEnt of expectedEntities) {
-    const ent = cleanEntityName(rawEnt) || rawEnt;
-    if (!byEnt.has(ent)) {
-      byEnt.set(ent, {
-        entity: ent,
-        zone: ZONE_MAP[ent] || "NC",
-        primary: isPolicing ? 5.8 : 6.0,
-        secondary: isPolicing ? 3.2 : 2.2
-      });
-    }
+    byEnt.set(ent, {
+      entity: ent,
+      zone: item.zone || ZONE_MAP[ent] || "NC",
+      primary,
+      secondary
+    });
   }
 
   return byEnt;
 }
 
+/**
+ * Matches dtWeeklyComputeAverages:
+ * - Averages ONLY the actual present days (spsVals.length) for each entity
+ * - Sums raw daily floats and applies round1() once at the end
+ */
 function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
   const dayNums = Array.from(
     new Set(periodRows.map((r) => toNum(r.dayNumber, 0)).filter((d) => d > 0))
@@ -344,35 +338,40 @@ function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
     dayNumber: dn,
     grid: buildReconstructedDailyGrid(
       periodRows.filter((r) => toNum(r.dayNumber, 0) === dn),
-      expectedEntities,
       isPolicing
     )
   }));
 
-  const firstGrid = dailyGrids[0].grid;
-  const lastGrid = dailyGrids[dailyGrids.length - 1].grid;
   const countDays = dailyGrids.length;
-
   const entities = [];
+
   for (const rawEnt of expectedEntities) {
     const ent = cleanEntityName(rawEnt) || rawEnt;
-    let sumPrimary = 0;
-    let sumSecondary = 0;
+    const spsVals = [];
+    const jtiVals = [];
+    let startPrimary = null;
+    let endPrimary = null;
+    let zone = ZONE_MAP[ent] || "NC";
 
     for (const dg of dailyGrids) {
       const rec = dg.grid.get(ent);
-      sumPrimary += round1(rec ? rec.primary : isPolicing ? 5.8 : 6.0);
-      sumSecondary += round1(rec ? rec.secondary : isPolicing ? 3.2 : 2.2);
+      if (!rec) continue;
+      spsVals.push(rec.primary);
+      jtiVals.push(rec.secondary);
+      if (startPrimary === null) startPrimary = rec.primary;
+      endPrimary = rec.primary;
+      zone = rec.zone || zone;
     }
 
-    const startPrimary = round1(firstGrid.get(ent).primary);
-    const endPrimary = round1(lastGrid.get(ent).primary);
-    const meanPrimary = round1(sumPrimary / countDays);
+    if (spsVals.length === 0) continue;
+
+    const sumPrimary = spsVals.reduce((a, b) => a + b, 0);
+    const sumSecondary = jtiVals.reduce((a, b) => a + b, 0);
+    const meanPrimary = round1(sumPrimary / spsVals.length);
     const cumPrimary = round1(sumPrimary);
     const netDelta = round1(endPrimary - startPrimary);
-    const meanSecondary = round1(sumSecondary / countDays);
+    const meanSecondary = round1(sumSecondary / jtiVals.length);
     const cumSecondary = round1(sumSecondary);
-    const zone = lastGrid.get(ent).zone || ZONE_MAP[ent] || "NC";
 
     if (mode === "weekly") {
       entities.push({
@@ -382,7 +381,7 @@ function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
         weekly_cumulative_primary: cumPrimary,
         weekly_net_delta: netDelta,
         weekly_mean_secondary: meanSecondary,
-        friday_primary: endPrimary
+        friday_primary: round1(endPrimary)
       });
     } else {
       entities.push({
@@ -393,7 +392,7 @@ function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
         mtd_net_delta: netDelta,
         mtd_cumulative_secondary: cumSecondary,
         mtd_mean_secondary: meanSecondary,
-        friday_primary: endPrimary
+        friday_primary: round1(endPrimary)
       });
     }
   }
