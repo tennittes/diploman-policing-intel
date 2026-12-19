@@ -1216,6 +1216,75 @@
         "In collective daily momentum, North-East (NE) recorded the widest average regional shift at +0.17 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.90 JTI (North-East).",
         "Individual command leaders anchoring the top of the table include Bauchi (6.2 SPS) and Bauchi (+2.2 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-19",
+      "run_date_utc": "2026-12-19",
+      "effective_data_date": "2026-12-18",
+      "weekend_carryover_from_friday": true,
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W51",
+      "week_number": 51,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-19T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-19T01:22:20.054Z",
+      "queued_at_utc": "2026-12-19T01:22:20.054Z",
+      "target_url": "https://www.diplomantimes.com",
+      "vertical": "policingintel",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "26",
+      "angle_name": "structural_asymmetry_deep_dive",
+      "angle_family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "contrast_first",
+      "headline_skeleton": "Weekend Deep-Dive: [Command] ([Score] SPS) vs. [Command B] ([Score] JTI) Asymmetry",
+      "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Bauchi",
+        "top_sps": 6.2,
+        "max_positive_delta": 2.2,
+        "max_negative_delta": -2.6,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": {
+        "weekly_tracked_days": 5,
+        "weekly_top_command": "Enugu",
+        "weekly_top_mean_sps": 6,
+        "monthly_tracked_days": 14,
+        "monthly_top_command": "Ogun",
+        "monthly_top_cumulative_sps": 75.1
+      },
+      "title": "Weekly Policing Chart-Toppers (2026-W51): Enugu (6.0 Mean SPS) Leads 5-Session Table",
+      "summary": "Enugu (6.0 weekly mean SPS, -1.5 net shift) tops 2026-W51 (2026-12-14 to 2026-12-18) ahead of Delta (5.4).",
+      "social_excerpt": "Weekly Policing Chart-Toppers (2026-W51): Enugu (6.0 Mean SPS) Leads 5-Session Table\n\nEnugu (6.0 weekly mean SPS, -1.5 net shift) tops 2026-W51 (2026-12-14 to 2026-12-18) ahead of Delta (5.4).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Enugu",
+        "Angle 26"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
+        "target_url": "https://policingintel.diplomantimes.com"
+      },
+      "lead_narrative": "Across the 5-session 2026-W51 cycle (2026-12-14 to 2026-12-18), Enugu Command (CP Fidelis Ndubuisi Ogarabe) finished at the top of the 37-jurisdiction Policing Intel table with a 6.0 weekly mean SPS (-1.5 weekly net shift), ahead of Delta (5.4 mean SPS), while Borno topped secondary threat watch at 5.5 JTI.",
+      "story_body": [
+        "5-session Security Performance Score chart-toppers for 2026-W51 (2026-12-14 to 2026-12-18) stand at 1. Enugu (6.0 mean SPS, -1.5 shift, 5.0 Fri close), 2. Delta (5.4 mean SPS, -2.6 shift, 4.0 Fri close), and 3. Ogun (5.4 mean SPS, -0.7 shift, 6.0 Fri close). Bauchi Command (CP Sani-Omolori Aliyu) recorded the sharpest weekly net shift at +1.9 SPS across the 5 sessions.",
+        "On the Jurisdiction Threat Index side, notable readings include Borno (5.5 JTI, 0.0), Zamfara (5.1 JTI, 0.0), and Yobe (4.8 JTI, 0.0), highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.",
+        "Lower-ranked commands on the 2026-W51 5-session average table include Taraba (4.0 mean SPS, 0.0 shift), Sokoto (4.0 mean SPS, 0.0 shift), and Nasarawa (4.0 mean SPS, 0.0 shift).",
+        "Regional mean SPS averages rank SE (4.7 SPS), SW (4.7 SPS), SS (4.5 SPS), NE (4.2 SPS), NW (4.2 SPS), NC (4.1 SPS), while mean JTI ranges from NE (3.9 JTI) to SW (1.8 JTI) across all 37 commands. Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }

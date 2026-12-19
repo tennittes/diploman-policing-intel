@@ -202,6 +202,15 @@
       "angle_name": "friday_weekly_rollover_anchor",
       "family": "temporal_rollover_trajectory",
       "opening_class": "rollover_first"
+    },
+    {
+      "run_date_utc": "2026-12-19",
+      "effective_data_date": "2026-12-18",
+      "vertical": "policingintel",
+      "angle_id": "26",
+      "angle_name": "structural_asymmetry_deep_dive",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "contrast_first"
     }
   ]
 }
