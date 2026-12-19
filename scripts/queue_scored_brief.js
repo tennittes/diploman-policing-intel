@@ -327,8 +327,19 @@ function normalizeUtcDate(dateStr, fallbackDate) {
   return fallbackDate;
 }
 
+function getItemPortalScope(item) {
+  const portal = String(item?.target_portal || "").toLowerCase();
+  if (portal === "subdomain" || portal === "main") return portal;
+  const type = String(item?.type || "").toLowerCase();
+  if (type === "subdomain_dispatch") return "subdomain";
+  if (type === "scored_brief") return "main";
+  const id = String(item?.id || "").toLowerCase();
+  if (id.startsWith("sub-")) return "subdomain";
+  return "main";
+}
+
 /**
- * Deduplicates by (vertical, run_date_utc) and sorts strictly chronologically
+ * Deduplicates by (vertical, portal, run_date_utc) and sorts strictly chronologically
  * (oldest run_date_utc first -> newest run_date_utc last).
  */
 function sortAndDedupeQueueChronologically(items) {
@@ -338,19 +349,24 @@ function sortAndDedupeQueueChronologically(items) {
   for (const item of items || []) {
     if (!item || typeof item !== "object") continue;
     const vert = String(item.vertical || "").toLowerCase();
+    const portal = getItemPortalScope(item);
     const runDate = String(item.run_date_utc || "").slice(0, 10);
     if (!vert || !runDate) {
       passthrough.push(item);
       continue;
     }
-    const key = `${vert}::${runDate}`;
+    const key = `${vert}|${portal}|${runDate}`;
     const existing = bySlot.get(key);
     if (!existing) {
       bySlot.set(key, item);
     } else if (item.published === true && existing.published !== true) {
       bySlot.set(key, item);
     } else if (existing.published !== true && item.published !== true) {
-      bySlot.set(key, item);
+      const itemTs = String(item.prepared_at_utc || item.queued_at_utc || "");
+      const existTs = String(existing.prepared_at_utc || existing.queued_at_utc || "");
+      if (itemTs >= existTs) {
+        bySlot.set(key, item);
+      }
     }
   }
 
@@ -435,7 +451,6 @@ function resolveRollupContext(selection, metrics, runDate) {
     angleId === 23 ||
     /friday_rollover|weekly_rollup/i.test(String(cadenceMode || ""));
 
-  // Weekly toppers ledger runs strictly on Saturday (dow === 6)
   const isSaturdayWeekly =
     isWeekendDay &&
     (dow === 6 ||
@@ -444,7 +459,6 @@ function resolveRollupContext(selection, metrics, runDate) {
       summaryType === "weekly_ending_friday" ||
       (angleId >= 26 && angleId <= 28));
 
-  // Month-to-date rendition runs strictly on Sunday (dow === 0)
   const isSundayMonthly =
     isWeekendDay &&
     !isSaturdayWeekly &&
@@ -1162,7 +1176,7 @@ function buildPolicingSubdomainDispatch(selection, metrics, dateStr, registryMap
 }
 
 /* ===========================
-   MAIN DOMAIN BRIEF (COLLECTIVE 6-ZONE ASSESSMENT ON WEEKDAYS)
+   MAIN DOMAIN BRIEF (COLLECTIVE 6-ZONE SYNTHESIS)
    =========================== */
 function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const primaryKey = "SPS";
@@ -1185,7 +1199,6 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const topEntity = metrics.top_primary_entity || "Lagos";
   const topScore = metrics.top_primary_score ?? 0;
   const maxPos = formatDelta(metrics.maxPositiveDelta);
-  const maxNeg = formatDelta(metrics.maxNegativeDelta);
 
   const leaders = metrics.leaders || {};
   const primaryTop3 = Array.isArray(leaders.primary_top3) ? leaders.primary_top3 : [];
@@ -1214,15 +1227,11 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
     [secondaryKey]: 0,
     delta: 0
   };
-  const secWatchSecond = secondaryTop[1] || sortedBySecondary[1] || secWatchLeader;
   const tailOne = trailing[0] || { entity: "Yobe", [primaryKey]: 0, [`${primaryKey}_delta`]: 0 };
   const tailTwo = trailing[1] || tailOne;
   const tailThree = trailing[2] || tailTwo;
 
   const topScoreFmt = formatNum(topScore, 1);
-  const runnerUpScoreFmt = formatNum(runnerUp.score ?? topScore, 1);
-  const thirdPlaceScoreFmt = formatNum(thirdPlace.score ?? topScore, 1);
-  const secScoreFmt = formatNum(secWatchLeader.score ?? secWatchLeader[secondaryKey] ?? 0, 1);
   const moverDelta = formatDelta(leadMover[`${primaryKey}_delta`]);
 
   // Collective 6-zone telemetry for Main Domain weekdays
@@ -1259,15 +1268,12 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   const wMover = rollupCtx.weekly.top_mover || wTop1;
   const wLow1 = (rollupCtx.weekly.bottom3 && rollupCtx.weekly.bottom3[0]) || tailOne;
   const wLow2 = (rollupCtx.weekly.bottom3 && rollupCtx.weekly.bottom3[1]) || tailTwo;
-  const wLow3 = (rollupCtx.weekly.bottom3 && rollupCtx.weekly.bottom3[2]) || tailThree;
 
   const mTop1 = (rollupCtx.monthly.top3 && rollupCtx.monthly.top3[0]) || null;
   const mTop2 = (rollupCtx.monthly.top3 && rollupCtx.monthly.top3[1]) || mTop1;
-  const mTop3 = (rollupCtx.monthly.top3 && rollupCtx.monthly.top3[2]) || mTop2;
   const mMover = rollupCtx.monthly.top_mover || mTop1;
   const mLow1 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[0]) || tailOne;
   const mLow2 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[1]) || tailTwo;
-  const mLow3 = (rollupCtx.monthly.bottom3 && rollupCtx.monthly.bottom3[2]) || tailThree;
 
   const isWeekend = rollupCtx.isSaturdayWeekly || rollupCtx.isSundayMonthly;
   const angleNum = Number(angleId || 0);
@@ -1282,129 +1288,72 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
   let storyBody;
 
   if (rollupCtx.isSaturdayWeekly) {
-    featuredState = wTop1 ? wTop1.entity : topEntity;
-    if (angleId === "27") {
-      const leadName = wTop1 ? wTop1.entity : topEntity;
-      const leadMean = wTop1 ? formatNum(wTop1.weekly_mean_primary, 1) : topScoreFmt;
-      const moverName = wMover ? wMover.entity : leadMover.entity;
-      const moverNet = wMover ? formatDelta(wMover.weekly_net_delta) : moverDelta;
-      const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
-      const wDays = rollupCtx.weekly.tracked_days;
-      const wSame = sameEntity(leadName, moverName);
-      title = wSame
-        ? `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS, ${moverNet} Shift) Paces 37 Commands`
-        : `Weekly Policing Rollup (${wLabel}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Pace 37 Commands`;
-      summary = `${wDays}-session weekly rollup for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) contrasts chart-topper ${leadName} (${leadMean} mean SPS) with lower-tier ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 1)} SPS).`;
-      leadNarrative = wSame
-        ? `Auditing full ${wDays}-session movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors both the summit at ${leadMean} weekly mean SPS and top net gain at ${moverNet} SPS, contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 1)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 1)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 1)} mean SPS).`
-        : `Auditing full ${wDays}-session movement for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) anchors the summit at ${leadMean} weekly mean SPS alongside top net gainer ${moverName} (${moverNet} SPS), contrasting with lower-tier commands ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 1)} mean SPS), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 1)} mean SPS), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 1)} mean SPS).`;
-    } else if (angleId === "28") {
-      const leadName = wTop1 ? wTop1.entity : topEntity;
-      const leadMean = wTop1 ? formatNum(wTop1.weekly_mean_primary, 1) : topScoreFmt;
-      const wZone = (rollupCtx.weekly.zone_rankings && rollupCtx.weekly.zone_rankings[0]) || null;
-      const zoneCode = wZone ? wZone.zone : topZone.zone;
-      const zoneMean = wZone ? formatNum(wZone.zone_mean_score, 1) : formatNum(topZone.pMean, 1);
-      const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
-      const wDays = rollupCtx.weekly.tracked_days;
-      title = `Weekly Zonal Policing Chart (${wLabel}): ${zoneCode} (${zoneMean} Mean SPS) & ${leadName} Lead Federation`;
-      summary = `${wDays}-session zonal summary for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ranks ${zoneCode} (${zoneMean} mean SPS) first behind chart-topper ${leadName} (${leadMean} mean SPS).`;
-      leadNarrative = `Aggregating ${wDays}-session command telemetry across all six geopolitical zones for ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${zoneCode} leads regional averages at ${zoneMean} mean SPS while ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) tops the national weekly table at ${leadMean} mean SPS.`;
-    } else {
-      const leadName = wTop1 ? wTop1.entity : topEntity;
-      const leadMean = wTop1 ? formatNum(wTop1.weekly_mean_primary, 1) : topScoreFmt;
-      const secondName = wTop2 ? wTop2.entity : runnerUp.entity;
-      const secondMean = wTop2 ? formatNum(wTop2.weekly_mean_primary, 1) : runnerUpScoreFmt;
-      const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
-      const wDays = rollupCtx.weekly.tracked_days;
-      title = `Weekly Policing Chart-Toppers (${wLabel}): ${leadName} (${leadMean} Mean SPS) Leads ${wDays}-Session Table`;
-      summary = `${leadName} (${leadMean} weekly mean SPS, ${formatDelta(wTop1?.weekly_net_delta ?? 0)} net shift) tops ${wLabel} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) ahead of ${secondName} (${secondMean}).`;
-      leadNarrative = `Across the ${wDays}-session ${wLabel} cycle (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) finished at the top of the 37-jurisdiction Policing Intel table with a ${leadMean} weekly mean SPS (${formatDelta(wTop1?.weekly_net_delta ?? 0)} weekly net shift), ahead of ${secondName} (${secondMean} mean SPS), while ${secWatchLeader.entity} topped secondary threat watch at ${secScoreFmt} JTI.`;
-    }
+    // Saturday Main Domain: 6-Zone Weekly Synthesis (individual leaders strictly as supporting context)
+    const wZones = rollupCtx.weekly.zone_rankings || [];
+    const wTopZone = wZones[0] || { zone: topZone.zone, zone_mean_score: topZone.pMean, entity_count: topZone.count };
+    const wLowZone = wZones[wZones.length - 1] || { zone: lowZone.zone, zone_mean_score: lowZone.pMean, entity_count: lowZone.count };
+    const wTopZoneLabel = ZONE_LABELS[wTopZone.zone] || wTopZone.zone;
+    const wLowZoneLabel = ZONE_LABELS[wLowZone.zone] || wLowZone.zone;
+    const wZoneSummary = wZones.length
+      ? wZones.map((z) => `${z.zone} (${formatNum(z.zone_mean_score, 1)} avg SPS)`).join(", ")
+      : zonesBySps.map((z) => `${z.zone} (${formatNum(z.pMean, 1)} avg SPS)`).join(", ");
 
-    const wDaysText = rollupCtx.weekly.tracked_days;
-    const top3Text = Array.isArray(rollupCtx.weekly.top3) && rollupCtx.weekly.top3.length
-      ? formatList(
-          rollupCtx.weekly.top3,
-          (r, idx) => `${idx + 1}. ${r.entity} (${formatNum(r.weekly_mean_primary, 1)} mean SPS, ${formatDelta(r.weekly_net_delta)} shift, ${formatNum(r.friday_score, 1)} Fri close)`
-        )
-      : `${topEntity} (${topScoreFmt} SPS)`;
-    const secText = secondaryTop.length
-      ? formatList(secondaryTop, (r) => `${r.entity} (${formatNum(r.score, 1)} JTI, ${formatDelta(r.delta)})`)
-      : "";
+    const wTopZoneStats = computeZoneStats(rollupCtx.weekly.rankings, {
+      primaryKeys: ["weekly_mean_primary"],
+      secondaryKeys: ["secondary_mean"]
+    }).sort((a, b) => b.pMean - a.pMean)[0];
+    featuredState = (wTopZoneStats?.leader?.entity) || (wTop1 ? wTop1.entity : topEntity);
+
+    const wLabel = rollupCtx.isoWeek || "Week Ending Friday";
+    const wDays = rollupCtx.weekly.tracked_days;
+    const leadName = wTop1 ? wTop1.entity : topEntity;
+    const leadMean = wTop1 ? formatNum(wTop1.weekly_mean_primary, 1) : topScoreFmt;
+    const secondName = wTop2 ? wTop2.entity : runnerUp.entity;
+    const secondMean = wTop2 ? formatNum(wTop2.weekly_mean_primary, 1) : formatNum(runnerUp.score ?? topScore, 1);
+    const moverName = wMover ? wMover.entity : leadMover.entity;
+    const moverNet = wMover ? formatDelta(wMover.weekly_net_delta) : moverDelta;
+
+    title = `6-Zone Weekly Policing Synthesis (${wLabel}, ${rollupCtx.weekStartDate}–${rollupCtx.weekEndDate}): ${wTopZoneLabel} Leads at ${formatNum(wTopZone.zone_mean_score, 1)} Avg SPS`;
+    summary = `Weekly 6-zone rollup for ${wLabel}: ${wTopZoneLabel} leads regional averages (${formatNum(wTopZone.zone_mean_score, 1)} avg SPS) across ${wZoneSummary}, while ${leadName} anchors the 37-command table.`;
+    leadNarrative = `Across the ${wDays}-session ${wLabel} cycle (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}), regional aggregation on <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> places ${wTopZoneLabel} (${wTopZone.zone}) at the top of Nigeria's six geopolitical zones (${formatNum(wTopZone.zone_mean_score, 1)} avg SPS), framing ${wZoneSummary}.`;
 
     storyBody = [
-      `${wDaysText}-session ${metricLabel} chart-toppers for ${rollupCtx.isoWeek || "the week"} (${rollupCtx.weekStartDate} to ${rollupCtx.weekEndDate}) stand at ${top3Text}. ${wMover ? `${wMover.entity} Command (CP ${resolveCommissionerName(wMover.entity, registryMap)}) recorded the sharpest weekly net shift at ${formatDelta(wMover.weekly_net_delta)} SPS across the ${wDaysText} sessions.` : ""}`.trim(),
-      secText
-        ? `On the ${secLabel} side, notable readings include ${secText}, highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.`
-        : `Secondary JTI readings across the 37 jurisdictions continue to be tracked alongside SPS movement.`,
-      `Lower-ranked commands on the ${rollupCtx.isoWeek || "weekly"} ${wDaysText}-session average table include ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 1)} mean SPS, ${formatDelta(wLow1.weekly_net_delta ?? tailOne[`${primaryKey}_delta`])} shift), ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 1)} mean SPS, ${formatDelta(wLow2.weekly_net_delta ?? tailTwo[`${primaryKey}_delta`])} shift), and ${wLow3.entity} (${formatNum(wLow3.weekly_mean_primary ?? tailThree[primaryKey], 1)} mean SPS, ${formatDelta(wLow3.weekly_net_delta ?? tailThree[`${primaryKey}_delta`])} shift).`,
-      buildRegionalMeanBullet(rollupCtx.weekly.rankings, {
-        primaryKeys: ["weekly_mean_primary"],
-        secondaryKeys: ["secondary_mean"],
-        primaryUnit: primaryKey,
-        secondaryUnit: secondaryKey,
-        entityLabel: "commands"
-      }) + ` Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a>.`
+      `Geopolitical zone ${wDays}-session averages rank ${wZoneSummary} across all 37 commands, with ${wTopZoneLabel} pacing the federation ahead of baseline zone ${wLowZoneLabel} (${formatNum(wLowZone.zone_mean_score, 1)} avg SPS).`,
+      `Individual chart-toppers supporting the weekly synthesis include ${leadName} (${leadMean} avg SPS, ${formatDelta(wTop1?.weekly_net_delta ?? 0)} weekly net), ${secondName} (${secondMean} avg SPS), and ${moverName} (${moverNet} weekly shift), alongside lower-tier baselines ${wLow1.entity} (${formatNum(wLow1.weekly_mean_primary ?? tailOne[primaryKey], 1)} mean SPS) and ${wLow2.entity} (${formatNum(wLow2.weekly_mean_primary ?? tailTwo[primaryKey], 1)} mean SPS).`,
+      `Inspect the full Monday–Friday 37-jurisdiction command ledger on <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a>.`
     ];
   } else if (rollupCtx.isSundayMonthly) {
-    featuredState = mTop1 ? mTop1.entity : topEntity;
-    if (angleId === "30") {
-      const leadName = mTop1 ? mTop1.entity : topEntity;
-      const leadMean = mTop1 ? formatNum(mTop1.mtd_mean_primary, 1) : topScoreFmt;
-      title = `Monthly Mean & Threat Watch (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS) vs. ${secWatchLeader.entity} (${secScoreFmt} JTI)`;
-      summary = `Sunday monthly synthesis pairs mean leader ${leadName} (${leadMean} SPS) with JTI watch frontrunner ${secWatchLeader.entity} (${secScoreFmt} JTI).`;
-      leadNarrative = `Reviewing month-to-date mean enforcement alongside secondary threat pressure through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthKey}, ${rollupCtx.monthly.tracked_days} sessions), ${leadName} Command holds the mean enforcement lead at ${leadMean} SPS while ${secWatchLeader.entity} (${secScoreFmt} JTI) and ${secWatchSecond.entity} anchor the threat watch board.`;
-    } else if (angleId === "29") {
-      const leadName = mTop1 ? mTop1.entity : topEntity;
-      const leadMean = mTop1 ? formatNum(mTop1.mtd_mean_primary, 1) : topScoreFmt;
-      const leadShift = mTop1 ? formatDelta(mTop1.mtd_net_delta) : moverDelta;
-      const secondName = mTop2 ? mTop2.entity : runnerUp.entity;
-      const secondMean = mTop2 ? formatNum(mTop2.mtd_mean_primary, 1) : runnerUpScoreFmt;
-      const thirdName = mTop3 ? mTop3.entity : thirdPlace.entity;
-      const thirdMean = mTop3 ? formatNum(mTop3.mtd_mean_primary, 1) : thirdPlaceScoreFmt;
-      title = `Month-to-Date Policing Average Chart (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS, ${leadShift} Shift) Leads ${rollupCtx.monthly.tracked_days}-Session Table`;
-      summary = `${leadName} (${leadMean} MTD mean SPS, ${leadShift} net shift) tops the ${rollupCtx.monthKey} standings through ${rollupCtx.monthly.end_date} ahead of ${secondName} (${secondMean}) and ${thirdName} (${thirdMean}).`;
-      leadNarrative = `Synthesizing ${rollupCtx.monthly.tracked_days} active tracking days in ${rollupCtx.monthKey} through Friday ${rollupCtx.monthly.end_date}, ${leadName} Command (CP ${resolveCommissionerName(leadName, registryMap)}) tops the ${metricLabel} average chart with ${leadMean} mean SPS (${leadShift} MTD net shift), ahead of ${secondName} (${secondMean} mean SPS) and ${thirdName} (${thirdMean} mean SPS).`;
-    } else {
-      const leadName = mTop1 ? mTop1.entity : topEntity;
-      const leadMean = mTop1 ? formatNum(mTop1.mtd_mean_primary, 1) : topScoreFmt;
-      const moverName = mMover ? mMover.entity : leadMover.entity;
-      const moverNet = mMover ? formatDelta(mMover.mtd_net_delta) : moverDelta;
-      const mSame = sameEntity(leadName, moverName);
-      title = mSame
-        ? `Pre-Monday Monthly Policing Benchmark (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS, ${moverNet} Shift) Sets Pace`
-        : `Pre-Monday Monthly Policing Benchmark (${rollupCtx.monthKey}): ${leadName} (${leadMean} Mean SPS) & ${moverName} (${moverNet}) Set Pace`;
-      summary = mSame
-        ? `Sunday pre-Monday benchmark (${rollupCtx.monthKey}) highlights mean and shift leader ${leadName} (${leadMean} SPS, ${moverNet}).`
-        : `Sunday pre-Monday benchmark (${rollupCtx.monthKey}) highlights mean leader ${leadName} (${leadMean} SPS) and top monthly shift ${moverName} (${moverNet}).`;
-      leadNarrative = mSame
-        ? `Setting baseline reference thresholds ahead of Monday's active cycle, ${rollupCtx.monthKey} session telemetry through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthly.tracked_days} sessions) places ${leadName} Command first on both ${leadMean} mean SPS and month-to-date net shift (${moverNet} SPS).`
-        : `Setting baseline reference thresholds ahead of Monday's active cycle, ${rollupCtx.monthKey} session telemetry through Friday ${rollupCtx.monthly.end_date} (${rollupCtx.monthly.tracked_days} sessions) places ${leadName} Command first on ${leadMean} mean SPS while ${moverName} leads month-to-date net shift at ${moverNet} SPS.`;
-    }
+    // Sunday Main Domain: 6-Zone MTD Average & Shift Matrix (individual leaders strictly as supporting context)
+    const mZones = rollupCtx.monthly.zone_rankings || [];
+    const mTopZone = mZones[0] || { zone: topZone.zone, zone_mean_score: topZone.pMean, entity_count: topZone.count };
+    const mTopZoneLabel = ZONE_LABELS[mTopZone.zone] || mTopZone.zone;
+    const mZoneSummary = mZones.length
+      ? mZones.map((z) => `${z.zone} (${formatNum(z.zone_mean_score, 1)} avg SPS)`).join(", ")
+      : zonesBySps.map((z) => `${z.zone} (${formatNum(z.pMean, 1)} avg SPS)`).join(", ");
 
-    const top3Text = Array.isArray(rollupCtx.monthly.top3) && rollupCtx.monthly.top3.length
-      ? formatList(
-          rollupCtx.monthly.top3,
-          (r, idx) => `${idx + 1}. ${r.entity} (${formatNum(r.mtd_mean_primary, 1)} mean SPS, ${formatDelta(r.mtd_net_delta)} shift, ${formatNum(r.friday_score, 1)} Fri close)`
-        )
-      : `${topEntity} (${topScoreFmt} SPS)`;
-    const secText = secondaryTop.length
-      ? formatList(secondaryTop, (r) => `${r.entity} (${formatNum(r.score, 1)} JTI, ${formatDelta(r.delta)})`)
-      : "";
+    const mTopZoneStats = computeZoneStats(rollupCtx.monthly.rankings, {
+      primaryKeys: ["mtd_mean_primary"],
+      secondaryKeys: ["mtd_secondary_mean"]
+    }).sort((a, b) => b.pMean - a.pMean)[0];
+    featuredState = (mTopZoneStats?.leader?.entity) || (mTop1 ? mTop1.entity : topEntity);
+
+    const leadName = mTop1 ? mTop1.entity : topEntity;
+    const leadMean = mTop1 ? formatNum(mTop1.mtd_mean_primary, 1) : topScoreFmt;
+    const leadShift = mTop1 ? formatDelta(mTop1.mtd_net_delta) : moverDelta;
+    const moverName = mMover ? mMover.entity : leadMover.entity;
+    const moverNet = mMover ? formatDelta(mMover.mtd_net_delta) : moverDelta;
+    const isPreMondayBenchmark = angleId === "31";
+
+    title = isPreMondayBenchmark
+      ? `Pre-Monday 6-Zone Policing Benchmark (${rollupCtx.monthKey}): ${mTopZoneLabel} Sets Regional Threshold (${formatNum(mTopZone.zone_mean_score, 1)} Avg SPS)`
+      : `6-Zone ${rollupCtx.monthKey} Policing Matrix (${rollupCtx.monthly.tracked_days} Sessions): ${mTopZoneLabel} Leads at ${formatNum(mTopZone.zone_mean_score, 1)} Avg SPS`;
+    summary = `Month-to-date 6-zone average synthesis through ${rollupCtx.monthly.end_date}: ${mTopZoneLabel} tops zonal averages (${formatNum(mTopZone.zone_mean_score, 1)} avg SPS) across ${mZoneSummary}.`;
+    leadNarrative = `Aggregating ${rollupCtx.monthly.tracked_days} tracked operational sessions in ${rollupCtx.monthKey} through ${rollupCtx.monthly.end_date} (carryover from ${effectiveDataDate}), <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a> places ${mTopZoneLabel} (${mTopZone.zone}) first among Nigeria's six geopolitical zones (${formatNum(mTopZone.zone_mean_score, 1)} avg SPS), framing ${mZoneSummary}.`;
 
     storyBody = [
-      `Month-to-date mean ${metricLabel} leaders for ${rollupCtx.monthKey} (${rollupCtx.monthly.tracked_days} sessions through ${rollupCtx.monthly.end_date}) stand at ${top3Text}. ${mMover ? `${mMover.entity} Command (CP ${resolveCommissionerName(mMover.entity, registryMap)}) posted the steepest month-to-date net shift at ${formatDelta(mMover.mtd_net_delta)} SPS.` : ""}`.trim(),
-      secText
-        ? `On the ${secLabel} side, notable readings include ${secText}, highlighting jurisdictions where secondary threat or accountability indicators behave differently from top SPS readings.`
-        : `Secondary JTI readings across the 37 jurisdictions continue to be tracked alongside SPS movement.`,
-      `Lower-ranked commands on the ${rollupCtx.monthKey} mean-score table include ${mLow1.entity} (${formatNum(mLow1.mtd_mean_primary ?? tailOne[primaryKey], 1)} mean SPS, ${formatDelta(mLow1.mtd_net_delta ?? tailOne[`${primaryKey}_delta`])} shift), ${mLow2.entity} (${formatNum(mLow2.mtd_mean_primary ?? tailTwo[primaryKey], 1)} mean SPS, ${formatDelta(mLow2.mtd_net_delta ?? tailTwo[`${primaryKey}_delta`])} shift), and ${mLow3.entity} (${formatNum(mLow3.mtd_mean_primary ?? tailThree[primaryKey], 1)} mean SPS, ${formatDelta(mLow3.mtd_net_delta ?? tailThree[`${primaryKey}_delta`])} shift).`,
-      buildRegionalMeanBullet(rollupCtx.monthly.rankings, {
-        primaryKeys: ["mtd_mean_primary"],
-        secondaryKeys: ["mtd_secondary_mean"],
-        primaryUnit: primaryKey,
-        secondaryUnit: secondaryKey,
-        entityLabel: "commands"
-      }) + ` Full 37-jurisdiction command scores and daily operational trackers are maintained on <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a>.`
+      `Geopolitical zone month-to-date averages rank ${mZoneSummary} across all 37 commands, with ${mLow1.entity} (${formatNum(mLow1.mtd_mean_primary ?? tailOne[primaryKey], 1)} mean SPS) and ${mLow2.entity} (${formatNum(mLow2.mtd_mean_primary ?? tailTwo[primaryKey], 1)} mean SPS) anchoring lower-tier baselines.`,
+      `Top individual leaders supporting the ${rollupCtx.monthKey} synthesis remain ${leadName} (${leadMean} avg SPS, ${leadShift} shift) and ${moverName} (${moverNet} MTD shift), while secondary threat watch is tracked against ${secWatchLeader.entity} (${formatNum(secWatchLeader.score ?? secWatchLeader[secondaryKey] ?? 0, 1)} JTI).`,
+      `Full period ledgers are archived on <a href="${POLICING_SUBDOMAIN_URL}/">Diploman Policing Intel</a>.`
     ];
   } else {
     // WEEKDAY MAIN DOMAIN: Collective 6-Zone Assessment (Macro / Regional Synthesis)
@@ -1461,16 +1410,29 @@ function buildPolicingDraft(selection, metrics, dateStr, registryMap = {}) {
       "News Report",
       "Diploman Times",
       verticalTag,
-      isWeekend ? featuredState : "Zonal Assessment",
+      "Macro Synthesis",
+      isWeekend ? "Weekend Rollup" : "Zonal Assessment",
       `Angle ${angleId}`
     ],
     featuredImage: {
       src: featuredCpProfile.src,
       alt: featuredCpProfile.alt,
       aria_label: featuredCpProfile.aria_label,
-      target_url: POLICING_SUBDOMAIN_URL
+      target_url: DIPLOMAN_TIMES_URL
     }
   };
+}
+
+function isSameVerticalAndDate(item, slotId, runDate, vertical, expectedType = "") {
+  if (!item) return false;
+  const sameVertical = String(item.vertical || "").toLowerCase() === vertical;
+  const sameType = !expectedType || !item.type || String(item.type).toLowerCase() === expectedType;
+  const sameDate =
+    item.id === slotId ||
+    String(item.id || "").startsWith(`${slotId}-`) ||
+    item.run_date_utc === runDate ||
+    item.published_utc_date === runDate;
+  return sameVertical && sameType && sameDate;
 }
 
 function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPath, queuePath, subdomainQueuePath }) {
@@ -1536,13 +1498,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   const existingSubList = promoteDueScheduledItems(rawSubList, nowIso, true);
   const subAlreadyPublished = existingSubList.find(
     (item) =>
-      item &&
-      String(item.vertical || "").toLowerCase() === activeVertical &&
-      item.published === true &&
-      (item.id === subDailySlotId ||
-        String(item.id || "").startsWith(`${subDailySlotId}-`) ||
-        item.run_date_utc === runDate ||
-        item.published_utc_date === runDate)
+      isSameVerticalAndDate(item, subDailySlotId, runDate, activeVertical, "subdomain_dispatch") &&
+      item.published === true
   );
 
   const writeSubdomainQueue = (reports) => {
@@ -1589,6 +1546,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
       prepared_at_utc: subScheduleMeta.prepared_at_utc,
       queued_at_utc: subScheduleMeta.queued_at_utc,
       target_url: POLICING_SUBDOMAIN_URL,
+      target_portal: "subdomain",
       vertical: activeVertical,
       state: subDraft.state,
       commissioner: subDraft.commissioner,
@@ -1608,15 +1566,13 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
 
     assertNoScopeLeak(subdomainEntry);
 
-    const filteredSubList = existingSubList.filter((item) => {
-      if (!item) return false;
-      const sameVertical = String(item.vertical || "").toLowerCase() === activeVertical;
-      const sameDate =
-        item.id === subDailySlotId ||
-        String(item.id || "").startsWith(`${subDailySlotId}-`) ||
-        item.run_date_utc === runDate;
-      return !(sameVertical && sameDate && !item.published);
-    });
+    const filteredSubList = existingSubList.filter(
+      (item) =>
+        !(
+          isSameVerticalAndDate(item, subDailySlotId, runDate, activeVertical, "subdomain_dispatch") &&
+          !item.published
+        )
+    );
 
     writeSubdomainQueue([...filteredSubList, subdomainEntry]);
   }
@@ -1624,13 +1580,8 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
   // --- 2. Queue Main Hub Brief (www.diplomantimes.com) ---
   const alreadyPublishedForDate = existingList.find(
     (item) =>
-      item &&
-      String(item.vertical || "").toLowerCase() === activeVertical &&
-      item.published === true &&
-      (item.id === dailySlotId ||
-        String(item.id || "").startsWith(`${dailySlotId}-`) ||
-        item.run_date_utc === runDate ||
-        item.published_utc_date === runDate)
+      isSameVerticalAndDate(item, dailySlotId, runDate, activeVertical, "scored_brief") &&
+      item.published === true
   );
 
   if (alreadyPublishedForDate) {
@@ -1672,6 +1623,7 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
     prepared_at_utc: scheduleMeta.prepared_at_utc,
     queued_at_utc: scheduleMeta.queued_at_utc,
     target_url: DIPLOMAN_TIMES_URL,
+    target_portal: "main",
     vertical: activeVertical,
     state: draft.state,
     commissioner: draft.commissioner,
@@ -1695,15 +1647,13 @@ function queueScoredBrief({ vertical = "policingintel", selectionPath, metricsPa
 
   assertNoScopeLeak(entry);
 
-  const filteredList = existingList.filter((item) => {
-    if (!item) return false;
-    const sameVertical = String(item.vertical || "").toLowerCase() === activeVertical;
-    const sameDate =
-      item.id === dailySlotId ||
-      String(item.id || "").startsWith(`${dailySlotId}-`) ||
-      item.run_date_utc === runDate;
-    return !(sameVertical && sameDate && !item.published);
-  });
+  const filteredList = existingList.filter(
+    (item) =>
+      !(
+        isSameVerticalAndDate(item, dailySlotId, runDate, activeVertical, "scored_brief") &&
+        !item.published
+      )
+  );
 
   const updatedReports = [...filteredList, entry];
   writeQueue(updatedReports);
@@ -1744,6 +1694,8 @@ module.exports = {
   resolveScheduleFields,
   promoteDueScheduledItems,
   sortAndDedupeQueueChronologically,
+  getItemPortalScope,
+  isSameVerticalAndDate,
   computeZoneStats,
   buildRegionalMeanBullet,
   resolveCommissionerName,
