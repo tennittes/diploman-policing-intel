@@ -1,27 +1,27 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-19",
+  "run_date_utc": "2026-12-20",
   "effective_data_date": "2026-12-18",
   "friday_anchor_date": "2026-12-18",
   "iso_week": "2026-W51",
   "week_number": 51,
   "month_key": "2026-12",
-  "cadence_mode": "weekend_weekly_summary",
+  "cadence_mode": "weekend_monthly_cumulative",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": true,
   "is_weekend": true,
-  "is_saturday": true,
-  "is_sunday": false,
-  "selected_angle_id": "26",
-  "angle_name": "structural_asymmetry_deep_dive",
+  "is_saturday": false,
+  "is_sunday": true,
+  "selected_angle_id": "31",
+  "angle_name": "pre_cycle_threshold_benchmark",
   "family": "weekend_and_quiet_cycle_synthesis",
-  "role": "saturday_deep_dive",
-  "opening_class": "contrast_first",
-  "headline_skeleton": "Weekend Deep-Dive: [Command] ([Score] SPS) vs. [Command B] ([Score] JTI) Asymmetry",
-  "lede_rule": "Sentence 1 examines structural divergence between primary leaders and secondary pressure or Weak Points without repeating Friday's headline; Sentence 2 cites exact comparative readings.",
+  "role": "sunday_synthesis",
+  "opening_class": "metric_first",
+  "headline_skeleton": "Pre-Monday Benchmark: [Command] ([Score] SPS) Sets Threshold Across 37 Commands",
+  "lede_rule": "Sentence 1 establishes the threshold scores and point margins heading into the next active data cycle; Sentence 2 lists the top three pacesetters.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Bauchi",
@@ -59,10 +59,11 @@
     "03",
     "13",
     "18",
-    "22"
+    "22",
+    "26"
   ],
   "excluded_recent_families": [
     "temporal_rollover_trajectory",
-    "operational_event_triggers"
+    "weekend_and_quiet_cycle_synthesis"
   ]
 }
