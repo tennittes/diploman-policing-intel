@@ -1,7 +1,31 @@
 {
-  "lastUpdated": "2026-12-21T13:46:03.894Z",
+  "lastUpdated": "2026-12-21T23:17:22.559Z",
   "sourceFile": "dec2026/master-data.json",
   "items": [
+    {
+      "date": "2026-12-21",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Osun Command (HIGH CONTROL - SPS: 7.1): Osun Police Rescue Seven Kidnapped Victims Unhurt Along Expressway Corridor",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Zamfara Command (HIGH CONTROL - SPS: 7.1): Zamfara Joint Forces Neutralise Bandits in Anka and Seize IED Materials",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Bauchi Command (MODERATE CONTROL - SPS: 5.6): Bauchi Police Confirm Viral-Video Girl Safely in Custody Amid Ongoing Investigation",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Imo Command (MODERATE CONTROL - SPS: 5.2): Imo Police Appeal for Parents of Four-Year-Old Boy Recovered in Owerri",
+      "url": "/p/state-policing-intelligence.html"
+    },
     {
       "date": "2026-12-18",
       "category": "POLICING INTELLIGENCE",
@@ -96,30 +120,6 @@
       "date": "2026-12-14",
       "category": "POLICING INTELLIGENCE",
       "text": "Ogun Command (MODERATE CONTROL - SPS: 5.8): Ogun Police Arrest Suspect At Ita Marun Junction With Two Pistols And Cartridges",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-13",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Delta Command (MODERATE CONTROL - SPS: 6.6): Delta Police Arrest Two Suspected Cultists In Agbor And Recover Firearms In Asaba",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-13",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Abia Command (MODERATE CONTROL - SPS: 6.0): Abia Police Dismantle Illegal Checkpoints Along Major Highways And Arrest Suspects",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-13",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Osun Command (MODERATE CONTROL - SPS: 5.7): Osun Police Rescue Four Kidnap Victims At Sekona And Intensify Oke-Ila Forest Search",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-12",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Anambra Command (MODERATE CONTROL - SPS: 6.5): Anambra Police Raid Amichi Hideout, Arrest Four Suspected Cultists And Kidnappers",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
