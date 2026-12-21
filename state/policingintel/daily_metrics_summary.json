@@ -1,58 +1,58 @@
 {
   "schema_version": "2.1.0",
   "run_date_utc": "2026-12-21",
-  "effective_data_date": "2026-12-18",
+  "effective_data_date": "2026-12-21",
   "weekend_carryover_from_friday": false,
-  "iso_week": "2026-W51",
-  "week_number": 51,
+  "iso_week": "2026-W52",
+  "week_number": 52,
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
   "vertical": "policingintel",
   "jurisdiction_count": 37,
-  "top_primary_entity": "Bauchi",
-  "top_primary_score": 6.2,
-  "maxPositiveDelta": 2.2,
-  "maxNegativeDelta": -2.6,
+  "top_primary_entity": "Delta",
+  "top_primary_score": 6.9,
+  "maxPositiveDelta": 0,
+  "maxNegativeDelta": 0,
   "flatTopWatchCount": 3,
   "hasPostSpikeReversion": false,
   "creepStreakDays": 5,
-  "hasPrimarySecondarySplit": true,
+  "hasPrimarySecondarySplit": false,
   "hasInverseDivergence": false,
   "hasThroughputGap": true,
   "hasStabilityLead": false,
   "hasDualTopTier": false,
-  "maxZoneClusterCount": 1,
+  "maxZoneClusterCount": 0,
   "hasCorridorOrDerbyDriver": true,
   "isTopMarginTight": false,
   "hasBottomTierDrag": true,
-  "hasTierCrossover": true,
+  "hasTierCrossover": false,
   "hasFiscalOrFundingTrigger": false,
   "hasLeadershipOrTacticalShift": false,
   "hasAccountabilityOrDisciplineEvent": true,
-  "hasExecutionOrSweepMilestone": true,
-  "hasFrictionOrLateShock": true,
+  "hasExecutionOrSweepMilestone": false,
+  "hasFrictionOrLateShock": false,
   "hasFiveDayCrossover": true,
   "hasMidweekShift": false,
   "leaderStreakRuns": 1,
   "leaders": {
     "primary_top3": [
       {
+        "entity": "Delta",
+        "zone": "SS",
+        "score": 6.9,
+        "delta": 0
+      },
+      {
+        "entity": "Oyo",
+        "zone": "SW",
+        "score": 6.7,
+        "delta": 0
+      },
+      {
         "entity": "Bauchi",
         "zone": "NE",
-        "score": 6.2,
-        "delta": 2.2
-      },
-      {
-        "entity": "Ogun",
-        "zone": "SW",
-        "score": 6,
-        "delta": 0.2
-      },
-      {
-        "entity": "Lagos",
-        "zone": "SW",
-        "score": 5.7,
-        "delta": 1.7
+        "score": 6.5,
+        "delta": 0
       }
     ],
     "secondary_top_watch": [
@@ -78,52 +78,57 @@
   },
   "weekend_rollups": {
     "weekly_summary": {
-      "iso_week": "2026-W51",
-      "week_number": 51,
+      "iso_week": "2026-W52",
+      "week_number": 52,
       "week_ending_date": "2026-12-21",
-      "tracked_days": 5,
+      "tracked_days": 1,
       "day_numbers": [
-        14,
-        15,
-        16,
-        17,
-        18
+        21
       ],
       "top3": [
         {
-          "entity": "Enugu",
-          "zone": "SE",
-          "weekly_mean_primary": 6,
-          "weekly_cumulative_primary": 18.1,
-          "weekly_net_delta": -1.5,
-          "weekly_mean_secondary": 2.7,
-          "friday_primary": 5
-        },
-        {
           "entity": "Delta",
           "zone": "SS",
-          "weekly_mean_primary": 5.4,
-          "weekly_cumulative_primary": 26.8,
-          "weekly_net_delta": -2.6,
+          "weekly_mean_primary": 6.9,
+          "weekly_cumulative_primary": 6.9,
+          "weekly_net_delta": 0,
           "weekly_mean_secondary": 2.9,
-          "friday_primary": 4
+          "friday_primary": 6.9
         },
         {
-          "entity": "Ogun",
+          "entity": "Oyo",
           "zone": "SW",
-          "weekly_mean_primary": 5.4,
-          "weekly_cumulative_primary": 26.8,
-          "weekly_net_delta": -0.7,
-          "weekly_mean_secondary": 1.7,
-          "friday_primary": 6
+          "weekly_mean_primary": 6.7,
+          "weekly_cumulative_primary": 6.7,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 2,
+          "friday_primary": 6.7
+        },
+        {
+          "entity": "Bauchi",
+          "zone": "NE",
+          "weekly_mean_primary": 6.5,
+          "weekly_cumulative_primary": 6.5,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.3,
+          "friday_primary": 6.5
         }
       ],
       "bottom3": [
         {
+          "entity": "Yobe",
+          "zone": "NE",
+          "weekly_mean_primary": 4,
+          "weekly_cumulative_primary": 4,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 4.8,
+          "friday_primary": 4
+        },
+        {
           "entity": "Taraba",
           "zone": "NE",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20.2,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 3.9,
           "friday_primary": 4
@@ -132,299 +137,254 @@
           "entity": "Sokoto",
           "zone": "NW",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 4.6,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Nasarawa",
-          "zone": "NC",
-          "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
-          "weekly_net_delta": 0,
-          "weekly_mean_secondary": 2.9,
           "friday_primary": 4
         }
       ],
       "top_mover": {
-        "entity": "Bauchi",
-        "zone": "NE",
-        "weekly_mean_primary": 4.6,
-        "weekly_cumulative_primary": 23.2,
-        "weekly_net_delta": 1.9,
-        "weekly_mean_secondary": 3.3,
-        "friday_primary": 6.2
+        "entity": "Abia",
+        "zone": "SE",
+        "weekly_mean_primary": 4.3,
+        "weekly_cumulative_primary": 4.3,
+        "weekly_net_delta": 0,
+        "weekly_mean_secondary": 3.2,
+        "friday_primary": 4.3
       },
       "zone_rankings": [
         {
-          "zone": "SE",
-          "jurisdiction_count": 5,
-          "zone_mean_score": 4.7,
-          "zone_mean_delta": -1.5
-        },
-        {
-          "zone": "SW",
-          "jurisdiction_count": 6,
-          "zone_mean_score": 4.7,
-          "zone_mean_delta": -0.4
+          "zone": "NC",
+          "jurisdiction_count": 7,
+          "zone_mean_score": 5,
+          "zone_mean_delta": 0
         },
         {
           "zone": "SS",
           "jurisdiction_count": 6,
-          "zone_mean_score": 4.5,
-          "zone_mean_delta": -1.2
+          "zone_mean_score": 4.8,
+          "zone_mean_delta": 0
+        },
+        {
+          "zone": "SW",
+          "jurisdiction_count": 6,
+          "zone_mean_score": 4.8,
+          "zone_mean_delta": 0
         },
         {
           "zone": "NE",
           "jurisdiction_count": 6,
-          "zone_mean_score": 4.2,
-          "zone_mean_delta": 0.1
+          "zone_mean_score": 4.7,
+          "zone_mean_delta": 0
+        },
+        {
+          "zone": "SE",
+          "jurisdiction_count": 5,
+          "zone_mean_score": 4.3,
+          "zone_mean_delta": 0
         },
         {
           "zone": "NW",
           "jurisdiction_count": 7,
           "zone_mean_score": 4.2,
-          "zone_mean_delta": -0.7
-        },
-        {
-          "zone": "NC",
-          "jurisdiction_count": 7,
-          "zone_mean_score": 4.1,
           "zone_mean_delta": 0
         }
       ],
       "jurisdictions": [
         {
-          "entity": "Enugu",
-          "zone": "SE",
-          "weekly_mean_primary": 6,
-          "weekly_cumulative_primary": 18.1,
-          "weekly_net_delta": -1.5,
-          "weekly_mean_secondary": 2.7,
-          "friday_primary": 5
-        },
-        {
           "entity": "Delta",
           "zone": "SS",
-          "weekly_mean_primary": 5.4,
-          "weekly_cumulative_primary": 26.8,
-          "weekly_net_delta": -2.6,
-          "weekly_mean_secondary": 2.9,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Ogun",
-          "zone": "SW",
-          "weekly_mean_primary": 5.4,
-          "weekly_cumulative_primary": 26.8,
-          "weekly_net_delta": -0.7,
-          "weekly_mean_secondary": 1.7,
-          "friday_primary": 6
-        },
-        {
-          "entity": "Lagos",
-          "zone": "SW",
-          "weekly_mean_primary": 5.2,
-          "weekly_cumulative_primary": 26,
-          "weekly_net_delta": -0.4,
-          "weekly_mean_secondary": 1.5,
-          "friday_primary": 5.7
-        },
-        {
-          "entity": "Edo",
-          "zone": "SS",
-          "weekly_mean_primary": 4.8,
-          "weekly_cumulative_primary": 24.1,
-          "weekly_net_delta": -2.6,
-          "weekly_mean_secondary": 2.7,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Osun",
-          "zone": "SW",
-          "weekly_mean_primary": 4.8,
-          "weekly_cumulative_primary": 23.8,
+          "weekly_mean_primary": 6.9,
+          "weekly_cumulative_primary": 6.9,
           "weekly_net_delta": 0,
-          "weekly_mean_secondary": 1.9,
-          "friday_primary": 4
+          "weekly_mean_secondary": 2.9,
+          "friday_primary": 6.9
         },
         {
-          "entity": "Abia",
-          "zone": "SE",
-          "weekly_mean_primary": 4.7,
-          "weekly_cumulative_primary": 23.5,
-          "weekly_net_delta": -1.6,
-          "weekly_mean_secondary": 3.2,
-          "friday_primary": 4.4
+          "entity": "Oyo",
+          "zone": "SW",
+          "weekly_mean_primary": 6.7,
+          "weekly_cumulative_primary": 6.7,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 2,
+          "friday_primary": 6.7
         },
         {
           "entity": "Bauchi",
           "zone": "NE",
-          "weekly_mean_primary": 4.6,
-          "weekly_cumulative_primary": 23.2,
-          "weekly_net_delta": 1.9,
+          "weekly_mean_primary": 6.5,
+          "weekly_cumulative_primary": 6.5,
+          "weekly_net_delta": 0,
           "weekly_mean_secondary": 3.3,
-          "friday_primary": 6.2
+          "friday_primary": 6.5
+        },
+        {
+          "entity": "Niger",
+          "zone": "NC",
+          "weekly_mean_primary": 6.3,
+          "weekly_cumulative_primary": 6.3,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 4.3,
+          "friday_primary": 6.3
+        },
+        {
+          "entity": "Benue",
+          "zone": "NC",
+          "weekly_mean_primary": 6,
+          "weekly_cumulative_primary": 6,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 4.2,
+          "friday_primary": 6
         },
         {
           "entity": "Cross River",
           "zone": "SS",
-          "weekly_mean_primary": 4.6,
-          "weekly_cumulative_primary": 22.9,
-          "weekly_net_delta": -2,
+          "weekly_mean_primary": 5.7,
+          "weekly_cumulative_primary": 5.7,
+          "weekly_net_delta": 0,
           "weekly_mean_secondary": 2.2,
+          "friday_primary": 5.7
+        },
+        {
+          "entity": "Adamawa",
+          "zone": "NE",
+          "weekly_mean_primary": 5.5,
+          "weekly_cumulative_primary": 5.5,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.5,
+          "friday_primary": 5.5
+        },
+        {
+          "entity": "Lagos",
+          "zone": "SW",
+          "weekly_mean_primary": 5.3,
+          "weekly_cumulative_primary": 5.3,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 1.5,
+          "friday_primary": 5.3
+        },
+        {
+          "entity": "FCT",
+          "zone": "NC",
+          "weekly_mean_primary": 5.2,
+          "weekly_cumulative_primary": 5.2,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 1.8,
+          "friday_primary": 5.2
+        },
+        {
+          "entity": "Anambra",
+          "zone": "SE",
+          "weekly_mean_primary": 5.1,
+          "weekly_cumulative_primary": 5.1,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.4,
+          "friday_primary": 5.1
+        },
+        {
+          "entity": "Kogi",
+          "zone": "NC",
+          "weekly_mean_primary": 4.9,
+          "weekly_cumulative_primary": 4.9,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.8,
+          "friday_primary": 4.9
+        },
+        {
+          "entity": "Nasarawa",
+          "zone": "NC",
+          "weekly_mean_primary": 4.8,
+          "weekly_cumulative_primary": 4.8,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 2.9,
+          "friday_primary": 4.8
+        },
+        {
+          "entity": "Zamfara",
+          "zone": "NW",
+          "weekly_mean_primary": 4.8,
+          "weekly_cumulative_primary": 4.8,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 5.1,
+          "friday_primary": 4.8
+        },
+        {
+          "entity": "Katsina",
+          "zone": "NW",
+          "weekly_mean_primary": 4.7,
+          "weekly_cumulative_primary": 4.7,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 4.4,
+          "friday_primary": 4.7
+        },
+        {
+          "entity": "Ekiti",
+          "zone": "SW",
+          "weekly_mean_primary": 4.6,
+          "weekly_cumulative_primary": 4.6,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 1.8,
+          "friday_primary": 4.6
+        },
+        {
+          "entity": "Abia",
+          "zone": "SE",
+          "weekly_mean_primary": 4.3,
+          "weekly_cumulative_primary": 4.3,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.2,
           "friday_primary": 4.3
+        },
+        {
+          "entity": "Edo",
+          "zone": "SS",
+          "weekly_mean_primary": 4.2,
+          "weekly_cumulative_primary": 4.2,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 2.7,
+          "friday_primary": 4.2
+        },
+        {
+          "entity": "Imo",
+          "zone": "SE",
+          "weekly_mean_primary": 4.2,
+          "weekly_cumulative_primary": 4.2,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.7,
+          "friday_primary": 4.2
         },
         {
           "entity": "Kano",
           "zone": "NW",
-          "weekly_mean_primary": 4.6,
-          "weekly_cumulative_primary": 23.2,
-          "weekly_net_delta": -2.2,
+          "weekly_mean_primary": 4.2,
+          "weekly_cumulative_primary": 4.2,
+          "weekly_net_delta": 0,
           "weekly_mean_secondary": 2.4,
+          "friday_primary": 4.2
+        },
+        {
+          "entity": "Ogun",
+          "zone": "SW",
+          "weekly_mean_primary": 4.2,
+          "weekly_cumulative_primary": 4.2,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 1.7,
           "friday_primary": 4.2
         },
         {
           "entity": "Ondo",
           "zone": "SW",
-          "weekly_mean_primary": 4.6,
-          "weekly_cumulative_primary": 23.2,
-          "weekly_net_delta": -1,
+          "weekly_mean_primary": 4.2,
+          "weekly_cumulative_primary": 4.2,
+          "weekly_net_delta": 0,
           "weekly_mean_secondary": 1.9,
           "friday_primary": 4.2
-        },
-        {
-          "entity": "Anambra",
-          "zone": "SE",
-          "weekly_mean_primary": 4.5,
-          "weekly_cumulative_primary": 22.5,
-          "weekly_net_delta": -2.5,
-          "weekly_mean_secondary": 3.4,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Kebbi",
-          "zone": "NW",
-          "weekly_mean_primary": 4.5,
-          "weekly_cumulative_primary": 22.6,
-          "weekly_net_delta": -2.4,
-          "weekly_mean_secondary": 3,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Adamawa",
-          "zone": "NE",
-          "weekly_mean_primary": 4.4,
-          "weekly_cumulative_primary": 21.8,
-          "weekly_net_delta": -0.4,
-          "weekly_mean_secondary": 3.5,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Imo",
-          "zone": "SE",
-          "weekly_mean_primary": 4.4,
-          "weekly_cumulative_primary": 22.2,
-          "weekly_net_delta": -1.8,
-          "weekly_mean_secondary": 3.7,
-          "friday_primary": 4.2
-        },
-        {
-          "entity": "Oyo",
-          "zone": "SW",
-          "weekly_mean_primary": 4.4,
-          "weekly_cumulative_primary": 21.8,
-          "weekly_net_delta": -0.2,
-          "weekly_mean_secondary": 2,
-          "friday_primary": 4.2
-        },
-        {
-          "entity": "Niger",
-          "zone": "NC",
-          "weekly_mean_primary": 4.2,
-          "weekly_cumulative_primary": 21.2,
-          "weekly_net_delta": -0.1,
-          "weekly_mean_secondary": 4.3,
-          "friday_primary": 4.1
-        },
-        {
-          "entity": "Yobe",
-          "zone": "NE",
-          "weekly_mean_primary": 4.2,
-          "weekly_cumulative_primary": 21.2,
-          "weekly_net_delta": -1.2,
-          "weekly_mean_secondary": 4.8,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Ebonyi",
-          "zone": "SE",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.3,
-          "weekly_net_delta": 0,
-          "weekly_mean_secondary": 2.8,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Jigawa",
-          "zone": "NW",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.4,
-          "weekly_net_delta": -0.2,
-          "weekly_mean_secondary": 2.2,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Kogi",
-          "zone": "NC",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.3,
-          "weekly_net_delta": 0,
-          "weekly_mean_secondary": 3.8,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Kwara",
-          "zone": "NC",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.3,
-          "weekly_net_delta": 0,
-          "weekly_mean_secondary": 2,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Plateau",
-          "zone": "NC",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.5,
-          "weekly_net_delta": 0,
-          "weekly_mean_secondary": 3.9,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Rivers",
-          "zone": "SS",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.6,
-          "weekly_net_delta": -0.3,
-          "weekly_mean_secondary": 3.1,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Zamfara",
-          "zone": "NW",
-          "weekly_mean_primary": 4.1,
-          "weekly_cumulative_primary": 20.4,
-          "weekly_net_delta": 0,
-          "weekly_mean_secondary": 5.1,
-          "friday_primary": 4
         },
         {
           "entity": "Akwa Ibom",
           "zone": "SS",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 2.5,
           "friday_primary": 4
@@ -433,88 +393,115 @@
           "entity": "Bayelsa",
           "zone": "SS",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20.2,
-          "weekly_net_delta": 0.2,
-          "weekly_mean_secondary": 3,
-          "friday_primary": 4.2
-        },
-        {
-          "entity": "Benue",
-          "zone": "NC",
-          "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
-          "weekly_mean_secondary": 4.2,
+          "weekly_mean_secondary": 3,
           "friday_primary": 4
         },
         {
           "entity": "Borno",
           "zone": "NE",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 5.5,
           "friday_primary": 4
         },
         {
-          "entity": "Ekiti",
-          "zone": "SW",
+          "entity": "Ebonyi",
+          "zone": "SE",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
-          "weekly_mean_secondary": 1.8,
+          "weekly_mean_secondary": 2.8,
           "friday_primary": 4
         },
         {
-          "entity": "FCT",
-          "zone": "NC",
+          "entity": "Enugu",
+          "zone": "SE",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
-          "weekly_mean_secondary": 1.8,
+          "weekly_mean_secondary": 3,
           "friday_primary": 4
         },
         {
           "entity": "Gombe",
           "zone": "NE",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 2.4,
+          "friday_primary": 4
+        },
+        {
+          "entity": "Jigawa",
+          "zone": "NW",
+          "weekly_mean_primary": 4,
+          "weekly_cumulative_primary": 4,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 2.2,
           "friday_primary": 4
         },
         {
           "entity": "Kaduna",
           "zone": "NW",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 4.1,
           "friday_primary": 4
         },
         {
-          "entity": "Katsina",
+          "entity": "Kebbi",
           "zone": "NW",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
-          "weekly_mean_secondary": 4.4,
+          "weekly_mean_secondary": 3,
           "friday_primary": 4
         },
         {
-          "entity": "Nasarawa",
+          "entity": "Kwara",
           "zone": "NC",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
-          "weekly_mean_secondary": 2.9,
+          "weekly_mean_secondary": 2,
+          "friday_primary": 4
+        },
+        {
+          "entity": "Osun",
+          "zone": "SW",
+          "weekly_mean_primary": 4,
+          "weekly_cumulative_primary": 4,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 1.9,
+          "friday_primary": 4
+        },
+        {
+          "entity": "Plateau",
+          "zone": "NC",
+          "weekly_mean_primary": 4,
+          "weekly_cumulative_primary": 4,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.9,
+          "friday_primary": 4
+        },
+        {
+          "entity": "Rivers",
+          "zone": "SS",
+          "weekly_mean_primary": 4,
+          "weekly_cumulative_primary": 4,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 3.1,
           "friday_primary": 4
         },
         {
           "entity": "Sokoto",
           "zone": "NW",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 4.6,
           "friday_primary": 4
@@ -523,9 +510,18 @@
           "entity": "Taraba",
           "zone": "NE",
           "weekly_mean_primary": 4,
-          "weekly_cumulative_primary": 20.2,
+          "weekly_cumulative_primary": 4,
           "weekly_net_delta": 0,
           "weekly_mean_secondary": 3.9,
+          "friday_primary": 4
+        },
+        {
+          "entity": "Yobe",
+          "zone": "NE",
+          "weekly_mean_primary": 4,
+          "weekly_cumulative_primary": 4,
+          "weekly_net_delta": 0,
+          "weekly_mean_secondary": 4.8,
           "friday_primary": 4
         }
       ]
@@ -533,7 +529,7 @@
     "monthly_cumulative": {
       "month_key": "2026-12",
       "through_date": "2026-12-21",
-      "tracked_days": 14,
+      "tracked_days": 15,
       "day_numbers": [
         1,
         2,
@@ -548,488 +544,489 @@
         15,
         16,
         17,
-        18
+        18,
+        21
       ],
       "top3": [
         {
           "entity": "Ogun",
           "zone": "SW",
-          "mtd_cumulative_primary": 75.1,
-          "mtd_mean_primary": 5.4,
-          "mtd_net_delta": 2,
-          "mtd_cumulative_secondary": 24,
+          "mtd_cumulative_primary": 79.3,
+          "mtd_mean_primary": 5.3,
+          "mtd_net_delta": 0.2,
+          "mtd_cumulative_secondary": 25.7,
           "mtd_mean_secondary": 1.7,
-          "friday_primary": 6
+          "friday_primary": 4.2
         },
         {
           "entity": "Bauchi",
           "zone": "NE",
-          "mtd_cumulative_primary": 71.6,
-          "mtd_mean_primary": 5.1,
-          "mtd_net_delta": 2.2,
-          "mtd_cumulative_secondary": 41.2,
-          "mtd_mean_secondary": 2.9,
-          "friday_primary": 6.2
+          "mtd_cumulative_primary": 78.1,
+          "mtd_mean_primary": 5.2,
+          "mtd_net_delta": 2.5,
+          "mtd_cumulative_secondary": 44.5,
+          "mtd_mean_secondary": 3,
+          "friday_primary": 6.5
         },
         {
-          "entity": "Kano",
-          "zone": "NW",
-          "mtd_cumulative_primary": 70.9,
-          "mtd_mean_primary": 5.1,
-          "mtd_net_delta": -2.8,
-          "mtd_cumulative_secondary": 33.6,
-          "mtd_mean_secondary": 2.4,
-          "friday_primary": 4.2
+          "entity": "Lagos",
+          "zone": "SW",
+          "mtd_cumulative_primary": 75.2,
+          "mtd_mean_primary": 5,
+          "mtd_net_delta": 1.3,
+          "mtd_cumulative_secondary": 22.5,
+          "mtd_mean_secondary": 1.5,
+          "friday_primary": 5.3
         }
       ],
       "bottom3": [
         {
           "entity": "Kwara",
           "zone": "NC",
-          "mtd_cumulative_primary": 52.5,
+          "mtd_cumulative_primary": 56.5,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 26.5,
+          "mtd_cumulative_secondary": 28.5,
           "mtd_mean_secondary": 2,
           "friday_primary": 4
         },
         {
-          "entity": "Nasarawa",
-          "zone": "NC",
-          "mtd_cumulative_primary": 56,
+          "entity": "Kaduna",
+          "zone": "NW",
+          "mtd_cumulative_primary": 60,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 40.6,
-          "mtd_mean_secondary": 2.9,
+          "mtd_cumulative_secondary": 61.5,
+          "mtd_mean_secondary": 4.1,
           "friday_primary": 4
         },
         {
-          "entity": "Katsina",
-          "zone": "NW",
-          "mtd_cumulative_primary": 56,
+          "entity": "Taraba",
+          "zone": "NE",
+          "mtd_cumulative_primary": 60.2,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 61.6,
-          "mtd_mean_secondary": 4.4,
+          "mtd_cumulative_secondary": 58.5,
+          "mtd_mean_secondary": 3.9,
           "friday_primary": 4
         }
       ],
       "top_mover": {
-        "entity": "Bauchi",
-        "zone": "NE",
-        "mtd_cumulative_primary": 71.6,
-        "mtd_mean_primary": 5.1,
-        "mtd_net_delta": 2.2,
-        "mtd_cumulative_secondary": 41.2,
+        "entity": "Delta",
+        "zone": "SS",
+        "mtd_cumulative_primary": 74.7,
+        "mtd_mean_primary": 5,
+        "mtd_net_delta": 2.9,
+        "mtd_cumulative_secondary": 43.5,
         "mtd_mean_secondary": 2.9,
-        "friday_primary": 6.2
+        "friday_primary": 6.9
       },
       "zone_rankings": [
         {
           "zone": "SW",
           "jurisdiction_count": 6,
-          "zone_mean_score": 65.1,
-          "zone_mean_delta": 0.7
-        },
-        {
-          "zone": "SE",
-          "jurisdiction_count": 5,
-          "zone_mean_score": 61.4,
-          "zone_mean_delta": 0.3
+          "zone_mean_score": 69.9,
+          "zone_mean_delta": 0.8
         },
         {
           "zone": "NE",
           "jurisdiction_count": 6,
-          "zone_mean_score": 61.4,
-          "zone_mean_delta": 0
+          "zone_mean_score": 66,
+          "zone_mean_delta": 0.3
+        },
+        {
+          "zone": "SE",
+          "jurisdiction_count": 5,
+          "zone_mean_score": 65.7,
+          "zone_mean_delta": 0.3
         },
         {
           "zone": "SS",
           "jurisdiction_count": 6,
-          "zone_mean_score": 60.8,
-          "zone_mean_delta": 0.1
+          "zone_mean_score": 65.6,
+          "zone_mean_delta": 0.8
         },
         {
           "zone": "NW",
           "jurisdiction_count": 7,
-          "zone_mean_score": 59.1,
-          "zone_mean_delta": -0.4
+          "zone_mean_score": 63.4,
+          "zone_mean_delta": -0.2
         },
         {
           "zone": "NC",
           "jurisdiction_count": 7,
-          "zone_mean_score": 57.7,
-          "zone_mean_delta": 0
+          "zone_mean_score": 62.7,
+          "zone_mean_delta": 1
         }
       ],
       "jurisdictions": [
         {
           "entity": "Ogun",
           "zone": "SW",
-          "mtd_cumulative_primary": 75.1,
-          "mtd_mean_primary": 5.4,
-          "mtd_net_delta": 2,
-          "mtd_cumulative_secondary": 24,
+          "mtd_cumulative_primary": 79.3,
+          "mtd_mean_primary": 5.3,
+          "mtd_net_delta": 0.2,
+          "mtd_cumulative_secondary": 25.7,
           "mtd_mean_secondary": 1.7,
-          "friday_primary": 6
+          "friday_primary": 4.2
         },
         {
           "entity": "Bauchi",
           "zone": "NE",
-          "mtd_cumulative_primary": 71.6,
-          "mtd_mean_primary": 5.1,
-          "mtd_net_delta": 2.2,
-          "mtd_cumulative_secondary": 41.2,
-          "mtd_mean_secondary": 2.9,
-          "friday_primary": 6.2
-        },
-        {
-          "entity": "Kano",
-          "zone": "NW",
-          "mtd_cumulative_primary": 70.9,
-          "mtd_mean_primary": 5.1,
-          "mtd_net_delta": -2.8,
-          "mtd_cumulative_secondary": 33.6,
-          "mtd_mean_secondary": 2.4,
-          "friday_primary": 4.2
+          "mtd_cumulative_primary": 78.1,
+          "mtd_mean_primary": 5.2,
+          "mtd_net_delta": 2.5,
+          "mtd_cumulative_secondary": 44.5,
+          "mtd_mean_secondary": 3,
+          "friday_primary": 6.5
         },
         {
           "entity": "Lagos",
           "zone": "SW",
-          "mtd_cumulative_primary": 69.9,
+          "mtd_cumulative_primary": 75.2,
           "mtd_mean_primary": 5,
-          "mtd_net_delta": 1.7,
-          "mtd_cumulative_secondary": 21,
+          "mtd_net_delta": 1.3,
+          "mtd_cumulative_secondary": 22.5,
           "mtd_mean_secondary": 1.5,
-          "friday_primary": 5.7
+          "friday_primary": 5.3
+        },
+        {
+          "entity": "Kano",
+          "zone": "NW",
+          "mtd_cumulative_primary": 75.1,
+          "mtd_mean_primary": 5,
+          "mtd_net_delta": -2.8,
+          "mtd_cumulative_secondary": 36,
+          "mtd_mean_secondary": 2.4,
+          "friday_primary": 4.2
         },
         {
           "entity": "Delta",
           "zone": "SS",
-          "mtd_cumulative_primary": 67.8,
-          "mtd_mean_primary": 4.8,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 40.6,
+          "mtd_cumulative_primary": 74.7,
+          "mtd_mean_primary": 5,
+          "mtd_net_delta": 2.9,
+          "mtd_cumulative_secondary": 43.5,
           "mtd_mean_secondary": 2.9,
-          "friday_primary": 4
+          "friday_primary": 6.9
+        },
+        {
+          "entity": "Niger",
+          "zone": "NC",
+          "mtd_cumulative_primary": 69.5,
+          "mtd_mean_primary": 4.6,
+          "mtd_net_delta": 2.3,
+          "mtd_cumulative_secondary": 64.5,
+          "mtd_mean_secondary": 4.3,
+          "friday_primary": 6.3
+        },
+        {
+          "entity": "Anambra",
+          "zone": "SE",
+          "mtd_cumulative_primary": 68.2,
+          "mtd_mean_primary": 4.5,
+          "mtd_net_delta": 1.1,
+          "mtd_cumulative_secondary": 51,
+          "mtd_mean_secondary": 3.4,
+          "friday_primary": 5.1
+        },
+        {
+          "entity": "Oyo",
+          "zone": "SW",
+          "mtd_cumulative_primary": 68.1,
+          "mtd_mean_primary": 4.5,
+          "mtd_net_delta": 2.7,
+          "mtd_cumulative_secondary": 30,
+          "mtd_mean_secondary": 2,
+          "friday_primary": 6.7
         },
         {
           "entity": "Imo",
           "zone": "SE",
-          "mtd_cumulative_primary": 63.5,
+          "mtd_cumulative_primary": 67.7,
           "mtd_mean_primary": 4.5,
           "mtd_net_delta": 0.2,
-          "mtd_cumulative_secondary": 51.8,
+          "mtd_cumulative_secondary": 55.5,
           "mtd_mean_secondary": 3.7,
           "friday_primary": 4.2
         },
         {
           "entity": "Abia",
           "zone": "SE",
-          "mtd_cumulative_primary": 63.2,
+          "mtd_cumulative_primary": 67.5,
           "mtd_mean_primary": 4.5,
-          "mtd_net_delta": 0.4,
-          "mtd_cumulative_secondary": 44.8,
+          "mtd_net_delta": 0.3,
+          "mtd_cumulative_secondary": 48,
           "mtd_mean_secondary": 3.2,
-          "friday_primary": 4.4
+          "friday_primary": 4.3
         },
         {
-          "entity": "Niger",
-          "zone": "NC",
-          "mtd_cumulative_primary": 63.2,
+          "entity": "Cross River",
+          "zone": "SS",
+          "mtd_cumulative_primary": 67.5,
           "mtd_mean_primary": 4.5,
-          "mtd_net_delta": 0.1,
-          "mtd_cumulative_secondary": 60.2,
-          "mtd_mean_secondary": 4.3,
-          "friday_primary": 4.1
-        },
-        {
-          "entity": "Anambra",
-          "zone": "SE",
-          "mtd_cumulative_primary": 63.1,
-          "mtd_mean_primary": 4.5,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 47.6,
-          "mtd_mean_secondary": 3.4,
-          "friday_primary": 4
+          "mtd_net_delta": 1.7,
+          "mtd_cumulative_secondary": 33,
+          "mtd_mean_secondary": 2.2,
+          "friday_primary": 5.7
         },
         {
           "entity": "Ondo",
           "zone": "SW",
-          "mtd_cumulative_primary": 62.9,
+          "mtd_cumulative_primary": 67.1,
           "mtd_mean_primary": 4.5,
           "mtd_net_delta": 0.2,
-          "mtd_cumulative_secondary": 26.6,
+          "mtd_cumulative_secondary": 28.5,
           "mtd_mean_secondary": 1.9,
           "friday_primary": 4.2
         },
         {
           "entity": "Osun",
           "zone": "SW",
-          "mtd_cumulative_primary": 62.3,
-          "mtd_mean_primary": 4.5,
+          "mtd_cumulative_primary": 66.3,
+          "mtd_mean_primary": 4.4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 27,
+          "mtd_cumulative_secondary": 28.9,
           "mtd_mean_secondary": 1.9,
           "friday_primary": 4
         },
         {
-          "entity": "Cross River",
-          "zone": "SS",
-          "mtd_cumulative_primary": 61.8,
+          "entity": "Adamawa",
+          "zone": "NE",
+          "mtd_cumulative_primary": 65.9,
           "mtd_mean_primary": 4.4,
-          "mtd_net_delta": 0.3,
-          "mtd_cumulative_secondary": 30.8,
-          "mtd_mean_secondary": 2.2,
-          "friday_primary": 4.3
+          "mtd_net_delta": -0.8,
+          "mtd_cumulative_secondary": 52.5,
+          "mtd_mean_secondary": 3.5,
+          "friday_primary": 5.5
         },
         {
           "entity": "Gombe",
           "zone": "NE",
-          "mtd_cumulative_primary": 61.5,
+          "mtd_cumulative_primary": 65.5,
           "mtd_mean_primary": 4.4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 33.6,
+          "mtd_cumulative_secondary": 36,
           "mtd_mean_secondary": 2.4,
           "friday_primary": 4
         },
         {
-          "entity": "Oyo",
-          "zone": "SW",
-          "mtd_cumulative_primary": 61.4,
+          "entity": "Kogi",
+          "zone": "NC",
+          "mtd_cumulative_primary": 65.3,
           "mtd_mean_primary": 4.4,
-          "mtd_net_delta": 0.2,
-          "mtd_cumulative_secondary": 28,
-          "mtd_mean_secondary": 2,
-          "friday_primary": 4.2
+          "mtd_net_delta": 0.9,
+          "mtd_cumulative_secondary": 52.1,
+          "mtd_mean_secondary": 3.5,
+          "friday_primary": 4.9
         },
         {
           "entity": "Akwa Ibom",
           "zone": "SS",
-          "mtd_cumulative_primary": 61.2,
-          "mtd_mean_primary": 4.4,
+          "mtd_cumulative_primary": 65.2,
+          "mtd_mean_primary": 4.3,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 32.2,
+          "mtd_cumulative_secondary": 34.7,
           "mtd_mean_secondary": 2.3,
           "friday_primary": 4
         },
         {
           "entity": "Edo",
           "zone": "SS",
-          "mtd_cumulative_primary": 60.9,
-          "mtd_mean_primary": 4.4,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 38.2,
+          "mtd_cumulative_primary": 65.1,
+          "mtd_mean_primary": 4.3,
+          "mtd_net_delta": 0.2,
+          "mtd_cumulative_secondary": 40.9,
           "mtd_mean_secondary": 2.7,
-          "friday_primary": 4
+          "friday_primary": 4.2
         },
         {
           "entity": "Ebonyi",
           "zone": "SE",
-          "mtd_cumulative_primary": 60.7,
+          "mtd_cumulative_primary": 64.7,
           "mtd_mean_primary": 4.3,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 39.2,
+          "mtd_cumulative_secondary": 42,
           "mtd_mean_secondary": 2.8,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Adamawa",
-          "zone": "NE",
-          "mtd_cumulative_primary": 60.4,
-          "mtd_mean_primary": 4.3,
-          "mtd_net_delta": -2.3,
-          "mtd_cumulative_secondary": 49,
-          "mtd_mean_secondary": 3.5,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Kogi",
-          "zone": "NC",
-          "mtd_cumulative_primary": 60.4,
-          "mtd_mean_primary": 4.3,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 48.3,
-          "mtd_mean_secondary": 3.4,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Yobe",
-          "zone": "NE",
-          "mtd_cumulative_primary": 60.1,
-          "mtd_mean_primary": 4.3,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 66.4,
-          "mtd_mean_secondary": 4.7,
           "friday_primary": 4
         },
         {
           "entity": "FCT",
           "zone": "NC",
-          "mtd_cumulative_primary": 59.3,
-          "mtd_mean_primary": 4.2,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 25.2,
+          "mtd_cumulative_primary": 64.5,
+          "mtd_mean_primary": 4.3,
+          "mtd_net_delta": 1.2,
+          "mtd_cumulative_secondary": 27,
           "mtd_mean_secondary": 1.8,
+          "friday_primary": 5.2
+        },
+        {
+          "entity": "Yobe",
+          "zone": "NE",
+          "mtd_cumulative_primary": 64.1,
+          "mtd_mean_primary": 4.3,
+          "mtd_net_delta": 0,
+          "mtd_cumulative_secondary": 71.2,
+          "mtd_mean_secondary": 4.7,
           "friday_primary": 4
         },
         {
           "entity": "Ekiti",
           "zone": "SW",
-          "mtd_cumulative_primary": 59,
+          "mtd_cumulative_primary": 63.6,
           "mtd_mean_primary": 4.2,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 25.2,
+          "mtd_net_delta": 0.6,
+          "mtd_cumulative_secondary": 27,
           "mtd_mean_secondary": 1.8,
-          "friday_primary": 4
+          "friday_primary": 4.6
         },
         {
           "entity": "Sokoto",
           "zone": "NW",
-          "mtd_cumulative_primary": 59,
+          "mtd_cumulative_primary": 63,
           "mtd_mean_primary": 4.2,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 63.8,
+          "mtd_cumulative_secondary": 68.4,
           "mtd_mean_secondary": 4.6,
           "friday_primary": 4
         },
         {
           "entity": "Kebbi",
           "zone": "NW",
-          "mtd_cumulative_primary": 58.8,
+          "mtd_cumulative_primary": 62.8,
           "mtd_mean_primary": 4.2,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 42,
+          "mtd_cumulative_secondary": 45,
           "mtd_mean_secondary": 3,
           "friday_primary": 4
         },
         {
           "entity": "Borno",
           "zone": "NE",
-          "mtd_cumulative_primary": 58.4,
+          "mtd_cumulative_primary": 62.4,
           "mtd_mean_primary": 4.2,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 74.6,
+          "mtd_cumulative_secondary": 80.1,
           "mtd_mean_secondary": 5.3,
           "friday_primary": 4
         },
         {
-          "entity": "Rivers",
-          "zone": "SS",
-          "mtd_cumulative_primary": 56.9,
+          "entity": "Benue",
+          "zone": "NC",
+          "mtd_cumulative_primary": 62,
           "mtd_mean_primary": 4.1,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 43.4,
-          "mtd_mean_secondary": 3.1,
-          "friday_primary": 4
+          "mtd_net_delta": 2,
+          "mtd_cumulative_secondary": 63,
+          "mtd_mean_secondary": 4.2,
+          "friday_primary": 6
         },
         {
           "entity": "Zamfara",
           "zone": "NW",
-          "mtd_cumulative_primary": 56.9,
+          "mtd_cumulative_primary": 61.7,
+          "mtd_mean_primary": 4.1,
+          "mtd_net_delta": 0.8,
+          "mtd_cumulative_secondary": 76.5,
+          "mtd_mean_secondary": 5.1,
+          "friday_primary": 4.8
+        },
+        {
+          "entity": "Rivers",
+          "zone": "SS",
+          "mtd_cumulative_primary": 60.9,
           "mtd_mean_primary": 4.1,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 71.4,
-          "mtd_mean_secondary": 5.1,
+          "mtd_cumulative_secondary": 46.5,
+          "mtd_mean_secondary": 3.1,
           "friday_primary": 4
+        },
+        {
+          "entity": "Nasarawa",
+          "zone": "NC",
+          "mtd_cumulative_primary": 60.8,
+          "mtd_mean_primary": 4.1,
+          "mtd_net_delta": 0.8,
+          "mtd_cumulative_secondary": 43.5,
+          "mtd_mean_secondary": 2.9,
+          "friday_primary": 4.8
+        },
+        {
+          "entity": "Katsina",
+          "zone": "NW",
+          "mtd_cumulative_primary": 60.7,
+          "mtd_mean_primary": 4,
+          "mtd_net_delta": 0.7,
+          "mtd_cumulative_secondary": 66,
+          "mtd_mean_secondary": 4.4,
+          "friday_primary": 4.7
         },
         {
           "entity": "Plateau",
           "zone": "NC",
-          "mtd_cumulative_primary": 56.5,
+          "mtd_cumulative_primary": 60.5,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 54.6,
+          "mtd_cumulative_secondary": 58.5,
           "mtd_mean_secondary": 3.9,
           "friday_primary": 4
         },
         {
           "entity": "Jigawa",
           "zone": "NW",
-          "mtd_cumulative_primary": 56.4,
+          "mtd_cumulative_primary": 60.4,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 30.8,
+          "mtd_cumulative_secondary": 33,
           "mtd_mean_secondary": 2.2,
           "friday_primary": 4
         },
         {
           "entity": "Enugu",
           "zone": "SE",
-          "mtd_cumulative_primary": 56.3,
-          "mtd_mean_primary": 4.7,
-          "mtd_net_delta": 1,
-          "mtd_cumulative_secondary": 30.5,
-          "mtd_mean_secondary": 2.5,
-          "friday_primary": 5
+          "mtd_cumulative_primary": 60.3,
+          "mtd_mean_primary": 4.6,
+          "mtd_net_delta": 0,
+          "mtd_cumulative_secondary": 33.5,
+          "mtd_mean_secondary": 2.6,
+          "friday_primary": 4
         },
         {
           "entity": "Bayelsa",
           "zone": "SS",
-          "mtd_cumulative_primary": 56.2,
+          "mtd_cumulative_primary": 60.2,
           "mtd_mean_primary": 4,
-          "mtd_net_delta": 0.2,
-          "mtd_cumulative_secondary": 42,
+          "mtd_net_delta": 0,
+          "mtd_cumulative_secondary": 45,
           "mtd_mean_secondary": 3,
-          "friday_primary": 4.2
+          "friday_primary": 4
         },
         {
           "entity": "Taraba",
           "zone": "NE",
-          "mtd_cumulative_primary": 56.2,
+          "mtd_cumulative_primary": 60.2,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 54.6,
+          "mtd_cumulative_secondary": 58.5,
           "mtd_mean_secondary": 3.9,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Benue",
-          "zone": "NC",
-          "mtd_cumulative_primary": 56,
-          "mtd_mean_primary": 4,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 58.8,
-          "mtd_mean_secondary": 4.2,
           "friday_primary": 4
         },
         {
           "entity": "Kaduna",
           "zone": "NW",
-          "mtd_cumulative_primary": 56,
+          "mtd_cumulative_primary": 60,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 57.4,
+          "mtd_cumulative_secondary": 61.5,
           "mtd_mean_secondary": 4.1,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Katsina",
-          "zone": "NW",
-          "mtd_cumulative_primary": 56,
-          "mtd_mean_primary": 4,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 61.6,
-          "mtd_mean_secondary": 4.4,
-          "friday_primary": 4
-        },
-        {
-          "entity": "Nasarawa",
-          "zone": "NC",
-          "mtd_cumulative_primary": 56,
-          "mtd_mean_primary": 4,
-          "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 40.6,
-          "mtd_mean_secondary": 2.9,
           "friday_primary": 4
         },
         {
           "entity": "Kwara",
           "zone": "NC",
-          "mtd_cumulative_primary": 52.5,
+          "mtd_cumulative_primary": 56.5,
           "mtd_mean_primary": 4,
           "mtd_net_delta": 0,
-          "mtd_cumulative_secondary": 26.5,
+          "mtd_cumulative_secondary": 28.5,
           "mtd_mean_secondary": 2,
           "friday_primary": 4
         }
@@ -1038,185 +1035,297 @@
   },
   "jurisdictions": [
     {
+      "entity": "Delta",
+      "zone": "SS",
+      "command": "Delta State Command - Otu-Jeremi / Oleh Divisions / SCID Asaba",
+      "headline": "Delta Police Arrest Three Suspects Over Murder Of Family Of Three In Ughelli South",
+      "PRI": 7.6,
+      "CDI": 6.4,
+      "RPI": 6.6,
+      "CCI": 6.5,
+      "SPS": 6.9,
+      "SPS_delta": 0,
+      "JTI": 2.9,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Oyo",
+      "zone": "SW",
+      "command": "Oyo State Command - Atiba Division / AKS / VCRU",
+      "headline": "Oyo Police Arrest Two Kidnap Suspects, Rescue Victim And Dismantle Bike Syndicate",
+      "PRI": 7.4,
+      "CDI": 6.3,
+      "RPI": 6.5,
+      "CCI": 8.8,
+      "SPS": 6.7,
+      "SPS_delta": 0,
+      "JTI": 2,
+      "JTI_delta": 0
+    },
+    {
       "entity": "Bauchi",
       "zone": "NE",
-      "command": "Bauchi State Command - Safer Highway Patrol (SHP) / SCID",
-      "headline": "Bauchi Police Foil Interstate Arms Trafficking, Arrest Two And Recover 12 Guns",
-      "PRI": 7.1,
-      "CDI": 5.5,
-      "RPI": 6,
+      "command": "Bauchi State Command - Kirfi Division",
+      "headline": "Bauchi Police Rescue Kidnap Victim Under 24 Hours Without Ransom, Nab Suspect In Kirfi",
+      "PRI": 7.2,
+      "CDI": 6,
+      "RPI": 6.3,
       "CCI": 5.5,
-      "SPS": 6.2,
-      "SPS_delta": 2.2,
+      "SPS": 6.5,
+      "SPS_delta": 0,
       "JTI": 3.3,
       "JTI_delta": 0
     },
     {
-      "entity": "Ogun",
-      "zone": "SW",
-      "command": "Ogun State Command - Tactical Squad",
-      "headline": "Ogun Police Recover Stolen ₦25m Highlander In Kaduna And Nab Two Suspects",
-      "PRI": 6.7,
-      "CDI": 5.4,
-      "RPI": 5.8,
-      "CCI": 9.5,
-      "SPS": 6,
-      "SPS_delta": 0.2,
-      "JTI": 1.7,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Lagos",
-      "zone": "SW",
-      "command": "Lagos State Command",
-      "headline": "Lagos Police Arrest Traffic Robber In Mushin And Recover Two Cutlasses",
-      "PRI": 6.4,
-      "CDI": 5.2,
-      "RPI": 5.5,
-      "CCI": 10,
-      "SPS": 5.7,
-      "SPS_delta": 1.7,
-      "JTI": 1.5,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Enugu",
-      "zone": "SE",
-      "command": "Enugu State Command",
-      "headline": "Enugu Police Clarify Eke Agbani Market Clash, Say Four Released On Bail",
-      "PRI": 5.5,
-      "CDI": 4.6,
-      "RPI": 4.9,
-      "CCI": 6.4,
-      "SPS": 5,
+      "entity": "Niger",
+      "zone": "NC",
+      "command": "Niger State Command - Rally Security / Gawu-Babangida / Maje / Mokwa / Kontagora",
+      "headline": "Niger Police Arrest 35 Rally Suspects With Weapons And Crack Theft Syndicates",
+      "PRI": 7,
+      "CDI": 5.8,
+      "RPI": 6.1,
+      "CCI": 4,
+      "SPS": 6.3,
       "SPS_delta": 0,
-      "JTI": 3,
+      "JTI": 4.3,
       "JTI_delta": 0
     },
     {
-      "entity": "Abia",
-      "zone": "SE",
-      "command": "Abia State Command",
-      "headline": "Abia Police Chief Meets Traditional Rulers And Holds Strategic Yuletide Conference",
-      "PRI": 4.8,
-      "CDI": 4,
-      "RPI": 4.5,
-      "CCI": 5.8,
-      "SPS": 4.4,
-      "SPS_delta": 0.1,
-      "JTI": 3.2,
+      "entity": "Benue",
+      "zone": "NC",
+      "command": "Benue State Command - Katsina-Ala / SCID Makurdi",
+      "headline": "Benue Police Neutralise Bandit In Katsina-Ala And Arrest Three Over Doctor's Murder",
+      "PRI": 6.7,
+      "CDI": 5.5,
+      "RPI": 5.8,
+      "CCI": 3.2,
+      "SPS": 6,
+      "SPS_delta": 0,
+      "JTI": 4.2,
       "JTI_delta": 0
     },
     {
       "entity": "Cross River",
       "zone": "SS",
-      "command": "Cross River State Command",
-      "headline": "Cross River Police Intensify Crackdown On Illegal Roadblocks With CRIRS",
-      "PRI": 4.6,
-      "CDI": 4,
-      "RPI": 4.4,
+      "command": "Cross River State Command - Surveillance Team / Ogoja Division",
+      "headline": "Cross River Police Nab Calabar Robbery Suspect And Recover Firearm In Ogoja",
+      "PRI": 6.3,
+      "CDI": 5.2,
+      "RPI": 5.5,
       "CCI": 8.2,
-      "SPS": 4.3,
-      "SPS_delta": 0.3,
+      "SPS": 5.7,
+      "SPS_delta": 0,
       "JTI": 2.2,
       "JTI_delta": 0
     },
     {
-      "entity": "Bayelsa",
+      "entity": "Adamawa",
+      "zone": "NE",
+      "command": "Adamawa State Command - Doubeli Division",
+      "headline": "Adamawa Police Raid Jimeta Hideouts, Arrest Three Shila Boys And Recover Phones",
+      "PRI": 6.1,
+      "CDI": 5,
+      "RPI": 5.3,
+      "CCI": 5,
+      "SPS": 5.5,
+      "SPS_delta": 0,
+      "JTI": 3.5,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Lagos",
+      "zone": "SW",
+      "command": "Lagos State Command - SCID Panti",
+      "headline": "Lagos Police Recover Taser Gun In Burna Boy Viral Video Probe, Launch Manhunt",
+      "PRI": 5.8,
+      "CDI": 4.9,
+      "RPI": 5.2,
+      "CCI": 10,
+      "SPS": 5.3,
+      "SPS_delta": 0,
+      "JTI": 1.5,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "FCT",
+      "zone": "NC",
+      "command": "FCT Abuja Command - CID Abuja / VCRU",
+      "headline": "FCT Police Arrest Homicide, Theft And Car-Theft Suspects Across Abuja",
+      "PRI": 5.7,
+      "CDI": 4.8,
+      "RPI": 5.1,
+      "CCI": 9.2,
+      "SPS": 5.2,
+      "SPS_delta": 0,
+      "JTI": 1.8,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Anambra",
+      "zone": "SE",
+      "command": "Anambra State Command - Rapid Response Squad (RRS)",
+      "headline": "Anambra RRS Foils Kidnap Attempt In Ogbunike, Rescues Victim And Arrests Suspect",
+      "PRI": 5.5,
+      "CDI": 4.7,
+      "RPI": 5,
+      "CCI": 5.2,
+      "SPS": 5.1,
+      "SPS_delta": 0,
+      "JTI": 3.4,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Kogi",
+      "zone": "NC",
+      "command": "Kogi State Command - SCID Lokoja",
+      "headline": "Kogi Joint Forces Rescue Eight Bus Passengers After Benue-Kogi Highway Attack",
+      "PRI": 5.4,
+      "CDI": 4.5,
+      "RPI": 4.8,
+      "CCI": 4.2,
+      "SPS": 4.9,
+      "SPS_delta": 0,
+      "JTI": 3.8,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Zamfara",
+      "zone": "NW",
+      "command": "Zamfara State Command - Zurmi / Bukkuyum",
+      "headline": "Zamfara Forces Rescue Two Abducted Women In Zurmi And Deploy For Yuletide",
+      "PRI": 5.3,
+      "CDI": 4.4,
+      "RPI": 4.7,
+      "CCI": 1,
+      "SPS": 4.8,
+      "SPS_delta": 0,
+      "JTI": 5.1,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Nasarawa",
+      "zone": "NC",
+      "command": "Nasarawa State Command - VCRU / SCID Lafia",
+      "headline": "Nasarawa Police Arrest Four Suspects Over Kidnap Plot In Obi LGA",
+      "PRI": 5.2,
+      "CDI": 4.4,
+      "RPI": 4.7,
+      "CCI": 6.5,
+      "SPS": 4.8,
+      "SPS_delta": 0,
+      "JTI": 2.9,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Katsina",
+      "zone": "NW",
+      "command": "Katsina State Command - Malumfashi Division / SCID Katsina",
+      "headline": "Katsina Tactical Team Averts Planned Reprisal Attack In Malumfashi LGA",
+      "PRI": 5.1,
+      "CDI": 4.3,
+      "RPI": 4.6,
+      "CCI": 2.8,
+      "SPS": 4.7,
+      "SPS_delta": 0,
+      "JTI": 4.4,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Ekiti",
+      "zone": "SW",
+      "command": "Ekiti State Command - VCRU / SCID Ado-Ekiti",
+      "headline": "Ekiti VCRU Arrests Two Suspected Cultists Selling Drugs In Iluomoba",
+      "PRI": 5,
+      "CDI": 4.2,
+      "RPI": 4.5,
+      "CCI": 9.2,
+      "SPS": 4.6,
+      "SPS_delta": 0,
+      "JTI": 1.8,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Abia",
+      "zone": "SE",
+      "command": "Abia State Command - Bende / Eastern Ngwa Divisions",
+      "headline": "Abia Police Issue 14-Day Auction Notice On Exhibits And Host POCACOV",
+      "PRI": 4.6,
+      "CDI": 4,
+      "RPI": 4.4,
+      "CCI": 5.8,
+      "SPS": 4.3,
+      "SPS_delta": 0,
+      "JTI": 3.2,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Edo",
       "zone": "SS",
-      "command": "Bayelsa State Command",
-      "headline": "Bayelsa Police Chief Chairs NANS Campus Security Summit Ahead Of 2027 Polls",
+      "command": "Edo State Command - Rapid Response Squad (RRS)",
+      "headline": "Edo Commissions 100 Patrol Vehicles, Launches RRS And Relaunches POCACOV",
       "PRI": 4.5,
       "CDI": 4,
       "RPI": 4.4,
-      "CCI": 6.2,
+      "CCI": 7,
       "SPS": 4.2,
-      "SPS_delta": 0.2,
-      "JTI": 3,
+      "SPS_delta": 0,
+      "JTI": 2.7,
       "JTI_delta": 0
     },
     {
       "entity": "Imo",
       "zone": "SE",
       "command": "Imo State Command",
-      "headline": "Imo Police Receive Donated Hilux Vehicle And Deploy To Owerri West",
+      "headline": "CP Aminu Maiwada Garba Assumes Duty In Imo As Command Buries AIG Uzuegbu",
       "PRI": 4.5,
       "CDI": 4,
       "RPI": 4.4,
       "CCI": 4.5,
       "SPS": 4.2,
-      "SPS_delta": 0.2,
+      "SPS_delta": 0,
       "JTI": 3.7,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Ogun",
+      "zone": "SW",
+      "command": "Ogun State Command - Ipokia / Abeokuta",
+      "headline": "Ogun Commissions Obanigbe Police Post And Completes INEC Election Training",
+      "PRI": 4.5,
+      "CDI": 4,
+      "RPI": 4.4,
+      "CCI": 9.5,
+      "SPS": 4.2,
+      "SPS_delta": 0,
+      "JTI": 1.7,
+      "JTI_delta": 0
+    },
+    {
+      "entity": "Ondo",
+      "zone": "SW",
+      "command": "Ondo State Command - Owo Area Command / SPU Base 14",
+      "headline": "Ondo Police Chief Visits Olowo Of Owo And Inspects Strategic Formations",
+      "PRI": 4.5,
+      "CDI": 4,
+      "RPI": 4.4,
+      "CCI": 9,
+      "SPS": 4.2,
+      "SPS_delta": 0,
+      "JTI": 1.9,
       "JTI_delta": 0
     },
     {
       "entity": "Kano",
       "zone": "NW",
       "command": "Kano State Command",
-      "headline": "Kano Police Issue Traffic Advisory And Deploy Assets For Presidential Visit",
-      "PRI": 4.5,
+      "headline": "Kano Police Commend Residents As Vice President's Visit Ends Peacefully",
+      "PRI": 4.4,
       "CDI": 4,
-      "RPI": 4.4,
+      "RPI": 4.3,
       "CCI": 7.8,
       "SPS": 4.2,
       "SPS_delta": 0,
       "JTI": 2.4,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Ondo",
-      "zone": "SW",
-      "command": "Ondo State Command",
-      "headline": "Ondo Police Chief Visits Idanre To Curb Political Violence Ahead Of 2027 Polls",
-      "PRI": 4.5,
-      "CDI": 4,
-      "RPI": 4.4,
-      "CCI": 9,
-      "SPS": 4.2,
-      "SPS_delta": -1.2,
-      "JTI": 1.9,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Oyo",
-      "zone": "SW",
-      "command": "Oyo State Command",
-      "headline": "Oyo Police Reinforce Yuletide Security And Restate Ban On Fireworks",
-      "PRI": 4.5,
-      "CDI": 4,
-      "RPI": 4.4,
-      "CCI": 8.8,
-      "SPS": 4.2,
-      "SPS_delta": 0.2,
-      "JTI": 2,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Niger",
-      "zone": "NC",
-      "command": "Niger State Command",
-      "headline": "NPF Microfinance Bank Minna Branch Relocates To Police Secondary School",
-      "PRI": 4.2,
-      "CDI": 4,
-      "RPI": 4.1,
-      "CCI": 4,
-      "SPS": 4.1,
-      "SPS_delta": -0.2,
-      "JTI": 4.3,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Adamawa",
-      "zone": "NE",
-      "command": "Adamawa State Command",
-      "headline": "Adamawa Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 5,
-      "SPS": 4,
-      "SPS_delta": -1.2,
-      "JTI": 3.5,
       "JTI_delta": 0
     },
     {
@@ -1234,31 +1343,17 @@
       "JTI_delta": 0
     },
     {
-      "entity": "Anambra",
-      "zone": "SE",
-      "command": "Anambra State Command",
-      "headline": "Anambra Remains Under Registered Baseline Telemetry With No Qualifying Report",
+      "entity": "Bayelsa",
+      "zone": "SS",
+      "command": "Bayelsa State Command",
+      "headline": "Bayelsa Remains Under Registered Baseline Telemetry With No Qualifying Report",
       "PRI": 4,
       "CDI": 4,
       "RPI": 4,
-      "CCI": 5.2,
+      "CCI": 6.2,
       "SPS": 4,
       "SPS_delta": 0,
-      "JTI": 3.4,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Benue",
-      "zone": "NC",
-      "command": "Benue State Command",
-      "headline": "Benue Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 3.2,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 4.2,
+      "JTI": 3,
       "JTI_delta": 0
     },
     {
@@ -1276,20 +1371,6 @@
       "JTI_delta": 0
     },
     {
-      "entity": "Delta",
-      "zone": "SS",
-      "command": "Delta State Command",
-      "headline": "Delta Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 6.5,
-      "SPS": 4,
-      "SPS_delta": -2.6,
-      "JTI": 2.9,
-      "JTI_delta": 0
-    },
-    {
       "entity": "Ebonyi",
       "zone": "SE",
       "command": "Ebonyi State Command",
@@ -1304,45 +1385,17 @@
       "JTI_delta": 0
     },
     {
-      "entity": "Edo",
-      "zone": "SS",
-      "command": "Edo State Command",
-      "headline": "Edo Remains Under Registered Baseline Telemetry With No Qualifying Report",
+      "entity": "Enugu",
+      "zone": "SE",
+      "command": "Enugu State Command",
+      "headline": "Enugu Remains Under Registered Baseline Telemetry With No Qualifying Report",
       "PRI": 4,
       "CDI": 4,
       "RPI": 4,
-      "CCI": 7,
-      "SPS": 4,
-      "SPS_delta": -1.5,
-      "JTI": 2.7,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Ekiti",
-      "zone": "SW",
-      "command": "Ekiti State Command",
-      "headline": "Ekiti Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 9.2,
+      "CCI": 6.4,
       "SPS": 4,
       "SPS_delta": 0,
-      "JTI": 1.8,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "FCT",
-      "zone": "NC",
-      "command": "FCT Abuja State Command",
-      "headline": "FCT Abuja Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 9.2,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 1.8,
+      "JTI": 3,
       "JTI_delta": 0
     },
     {
@@ -1388,20 +1441,6 @@
       "JTI_delta": 0
     },
     {
-      "entity": "Katsina",
-      "zone": "NW",
-      "command": "Katsina State Command",
-      "headline": "Katsina Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 2.8,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 4.4,
-      "JTI_delta": 0
-    },
-    {
       "entity": "Kebbi",
       "zone": "NW",
       "command": "Kebbi State Command",
@@ -1411,22 +1450,8 @@
       "RPI": 4,
       "CCI": 6.2,
       "SPS": 4,
-      "SPS_delta": -0.2,
-      "JTI": 3,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Kogi",
-      "zone": "NC",
-      "command": "Kogi State Command",
-      "headline": "Kogi Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 4.2,
-      "SPS": 4,
       "SPS_delta": 0,
-      "JTI": 3.8,
+      "JTI": 3,
       "JTI_delta": 0
     },
     {
@@ -1441,20 +1466,6 @@
       "SPS": 4,
       "SPS_delta": 0,
       "JTI": 2,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Nasarawa",
-      "zone": "NC",
-      "command": "Nasarawa State Command",
-      "headline": "Nasarawa Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 6.5,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 2.9,
       "JTI_delta": 0
     },
     {
@@ -1481,7 +1492,7 @@
       "RPI": 4,
       "CCI": 4,
       "SPS": 4,
-      "SPS_delta": -0.2,
+      "SPS_delta": 0,
       "JTI": 3.9,
       "JTI_delta": 0
     },
@@ -1539,20 +1550,6 @@
       "SPS": 4,
       "SPS_delta": 0,
       "JTI": 4.8,
-      "JTI_delta": 0
-    },
-    {
-      "entity": "Zamfara",
-      "zone": "NW",
-      "command": "Zamfara State Command",
-      "headline": "Zamfara Remains Under Registered Baseline Telemetry With No Qualifying Report",
-      "PRI": 4,
-      "CDI": 4,
-      "RPI": 4,
-      "CCI": 1,
-      "SPS": 4,
-      "SPS_delta": 0,
-      "JTI": 5.1,
       "JTI_delta": 0
     }
   ]

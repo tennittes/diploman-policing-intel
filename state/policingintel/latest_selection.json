@@ -4,8 +4,8 @@
   "run_date_utc": "2026-12-21",
   "effective_data_date": "2026-12-21",
   "friday_anchor_date": "2026-12-21",
-  "iso_week": "2026-W51",
-  "week_number": 51,
+  "iso_week": "2026-W52",
+  "week_number": 52,
   "month_key": "2026-12",
   "cadence_mode": "weekday_active",
   "vertical": "policingintel",
@@ -24,20 +24,20 @@
   "lede_rule": "Sentence 1 highlights top-tier performance across both primary and secondary metrics simultaneously; Sentence 2 gives the exact scores and nearest challengers.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Bauchi",
-    "top_sps": 6.2,
-    "max_positive_delta": 2.2,
-    "max_negative_delta": -2.6,
+    "top_command": "Delta",
+    "top_sps": 6.9,
+    "max_positive_delta": 0,
+    "max_negative_delta": 0,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 5,
-    "weekly_top_command": "Enugu",
-    "weekly_top_mean_sps": 6,
-    "monthly_tracked_days": 14,
+    "weekly_tracked_days": 1,
+    "weekly_top_command": "Delta",
+    "weekly_top_mean_sps": 6.9,
+    "monthly_tracked_days": 15,
     "monthly_top_command": "Ogun",
-    "monthly_top_cumulative_sps": 75.1
+    "monthly_top_cumulative_sps": 79.3
   },
   "excluded_recent_ids": [
     "11",
