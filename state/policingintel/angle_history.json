@@ -220,6 +220,15 @@
       "angle_name": "pre_cycle_threshold_benchmark",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "metric_first"
+    },
+    {
+      "run_date_utc": "2026-12-21",
+      "effective_data_date": "2026-12-21",
+      "vertical": "policingintel",
+      "angle_id": "10",
+      "angle_name": "dual_metric_outperformance",
+      "family": "paired_metric_tension",
+      "opening_class": "entity_first"
     }
   ]
 }

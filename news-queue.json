@@ -1356,6 +1356,69 @@
         "Top individual leaders supporting the 2026-12 synthesis remain Ogun (5.4 avg SPS, +2.0 shift) and Bauchi (+2.2 MTD shift), while secondary threat watch is tracked against Borno (5.5 JTI).",
         "Full period ledgers are archived on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-21",
+      "run_date_utc": "2026-12-21",
+      "effective_data_date": "2026-12-21",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "week_number": 52,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-21T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-21T10:18:29.715Z",
+      "queued_at_utc": "2026-12-21T10:18:29.715Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Niger",
+      "commissioner": "Salisu Bello Fago",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "10",
+      "angle_name": "dual_metric_outperformance",
+      "angle_family": "paired_metric_tension",
+      "opening_class": "entity_first",
+      "headline_skeleton": "[Command] Leads Both Enforcement ([Score] SPS) and Threat Containment ([Score] JTI)",
+      "lede_rule": "Sentence 1 highlights top-tier performance across both primary and secondary metrics simultaneously; Sentence 2 gives the exact scores and nearest challengers.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Delta",
+        "top_sps": 6.9,
+        "max_positive_delta": 0,
+        "max_negative_delta": 0,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": null,
+      "title": "6-Zone Policing Assessment (2026-12-21): North-Central Leads at 5.03 Avg SPS Ahead of South-West",
+      "summary": "North-Central (5.03 avg SPS) tops all six geopolitical zones on 2026-12-21 ahead of South-West (4.83), with 0/6 zones posting net positive daily shifts.",
+      "social_excerpt": "6-Zone Policing Assessment (2026-12-21): North-Central Leads at 5.03 Avg SPS Ahead of South-West\n\nNorth-Central (5.03 avg SPS) tops all six geopolitical zones on 2026-12-21 ahead of South-West (4.83), with 0/6 zones posting net positive daily shifts.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "Angle 10"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhcH4yOEvD8uW51JIClTl7I0F92pJfFVwG5oasPVD3CPdmx_-c7SVy6s59Gpy6nCXygbWxfg5yxlA_AVDReFDs8VEMQlK0GAEWK11EjjeqtciLqJHHi6TQm-8JsmgVu4mRZocJP5Q_iUEep1IRuBdPCNQ-Phjm5kIPyS_wCtGVyOIUGT76FPnScvL0Lwhk/s720-rw/Salisu%20Bello%20Fago%20CP%20Niger%20State.png",
+        "alt": "Niger State Commissioner of Police Salisu Bello Fago",
+        "aria_label": "Niger State Commissioner of Police Salisu Bello Fago Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Regional aggregation on 2026-12-21 places North-Central (NC) at the top of Nigeria's six geopolitical zones with a 5.03 average SPS (0.00 zonal shift), followed by South-West (4.83 avg SPS) and South-South (4.80 avg SPS) across all 37 tracked commands.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-21, mean Security Performance Score standings ranked NC (5.03 avg SPS, 0.00 Δ), SW (4.83 avg SPS, 0.00 Δ), SS (4.80 avg SPS, 0.00 Δ), NE (4.67 avg SPS, 0.00 Δ), SE (4.32 avg SPS, 0.00 Δ), NW (4.24 avg SPS, 0.00 Δ), creating a 0.79-point spread between NC and NW.",
+        "In collective daily momentum, South-West (SW) recorded the widest average regional shift at 0.00 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.90 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Delta (6.9 SPS) and Delta (0.0 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }
