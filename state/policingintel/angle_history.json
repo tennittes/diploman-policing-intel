@@ -229,6 +229,15 @@
       "angle_name": "dual_metric_outperformance",
       "family": "paired_metric_tension",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-22",
+      "effective_data_date": "2026-12-22",
+      "vertical": "policingintel",
+      "angle_id": "05",
+      "angle_name": "silent_baseline_creep",
+      "family": "baseline_deviations",
+      "opening_class": "qualifier_first"
     }
   ]
 }

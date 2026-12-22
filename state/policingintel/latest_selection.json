@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-21",
-  "effective_data_date": "2026-12-21",
-  "friday_anchor_date": "2026-12-21",
+  "run_date_utc": "2026-12-22",
+  "effective_data_date": "2026-12-22",
+  "friday_anchor_date": "2026-12-22",
   "iso_week": "2026-W52",
   "week_number": 52,
   "month_key": "2026-12",
@@ -15,32 +15,31 @@
   "is_weekend": false,
   "is_saturday": false,
   "is_sunday": false,
-  "selected_angle_id": "10",
-  "angle_name": "dual_metric_outperformance",
-  "family": "paired_metric_tension",
+  "selected_angle_id": "05",
+  "angle_name": "silent_baseline_creep",
+  "family": "baseline_deviations",
   "role": "standard",
-  "opening_class": "entity_first",
-  "headline_skeleton": "[Command] Leads Both Enforcement ([Score] SPS) and Threat Containment ([Score] JTI)",
-  "lede_rule": "Sentence 1 highlights top-tier performance across both primary and secondary metrics simultaneously; Sentence 2 gives the exact scores and nearest challengers.",
+  "opening_class": "qualifier_first",
+  "headline_skeleton": "Steady Tactical Output Pushes [Command] to [Score] SPS Over [N] Consecutive Sessions",
+  "lede_rule": "Sentence 1 describes the cumulative multi-session climb without a single-day spike; Sentence 2 cites the exact current score and streak length.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Delta",
-    "top_sps": 6.9,
-    "max_positive_delta": 0,
-    "max_negative_delta": 0,
-    "flat_top_watch_count": 3,
+    "top_command": "Osun",
+    "top_sps": 7.1,
+    "max_positive_delta": 3.1,
+    "max_negative_delta": -2.9,
+    "flat_top_watch_count": 2,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 1,
-    "weekly_top_command": "Delta",
-    "weekly_top_mean_sps": 6.9,
-    "monthly_tracked_days": 15,
-    "monthly_top_command": "Ogun",
-    "monthly_top_cumulative_sps": 79.3
+    "weekly_tracked_days": 2,
+    "weekly_top_command": "Bauchi",
+    "weekly_top_mean_sps": 6.1,
+    "monthly_tracked_days": 16,
+    "monthly_top_command": "Bauchi",
+    "monthly_top_cumulative_sps": 83.7
   },
   "excluded_recent_ids": [
-    "11",
     "16",
     "25",
     "23",
@@ -60,9 +59,11 @@
     "18",
     "22",
     "26",
-    "31"
+    "31",
+    "10"
   ],
   "excluded_recent_families": [
-    "weekend_and_quiet_cycle_synthesis"
+    "weekend_and_quiet_cycle_synthesis",
+    "paired_metric_tension"
   ]
 }

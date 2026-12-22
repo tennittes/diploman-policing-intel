@@ -1419,6 +1419,69 @@
         "In collective daily momentum, South-West (SW) recorded the widest average regional shift at 0.00 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.90 JTI (North-East).",
         "Individual command leaders anchoring the top of the table include Delta (6.9 SPS) and Delta (0.0 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-22",
+      "run_date_utc": "2026-12-22",
+      "effective_data_date": "2026-12-22",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "week_number": 52,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-22T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-22T08:05:34.179Z",
+      "queued_at_utc": "2026-12-22T08:05:34.179Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Osun",
+      "commissioner": "Ibrahim Zungura",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "05",
+      "angle_name": "silent_baseline_creep",
+      "angle_family": "baseline_deviations",
+      "opening_class": "qualifier_first",
+      "headline_skeleton": "Steady Tactical Output Pushes [Command] to [Score] SPS Over [N] Consecutive Sessions",
+      "lede_rule": "Sentence 1 describes the cumulative multi-session climb without a single-day spike; Sentence 2 cites the exact current score and streak length.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Osun",
+        "top_sps": 7.1,
+        "max_positive_delta": 3.1,
+        "max_negative_delta": -2.9,
+        "flat_top_watch_count": 2,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": null,
+      "title": "6-Zone Policing Assessment (2026-12-22): South-West Leads at 4.55 Avg SPS Ahead of North-West",
+      "summary": "South-West (4.55 avg SPS) tops all six geopolitical zones on 2026-12-22 ahead of North-West (4.44), with 1/6 zones posting net positive daily shifts.",
+      "social_excerpt": "6-Zone Policing Assessment (2026-12-22): South-West Leads at 4.55 Avg SPS Ahead of North-West\n\nSouth-West (4.55 avg SPS) tops all six geopolitical zones on 2026-12-22 ahead of North-West (4.44), with 1/6 zones posting net positive daily shifts.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "Angle 05"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieTrMeIdWn0WO32IYA_nSZeeUKP98bZf7CQ4iIwXtRgBael-U5xlya4KOXIv8pvBoFTS50UHCdseWEQ2G2iDLQ9rXMrKmG4MwrL-jywjZzouguPNjfct5zd2FG-L4v9yqfQRhPARaGZY2XcNSsCjWUdjhA60fmRG8gJVmcYyf251_WBi3il98D8qyaotk/s720-rw/Ibrahim%20Zungura%20CP%20Osun%20State.png",
+        "alt": "Osun State Commissioner of Police Ibrahim Zungura",
+        "aria_label": "Osun State Commissioner of Police Ibrahim Zungura Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Regional aggregation on 2026-12-22 places South-West (SW) at the top of Nigeria's six geopolitical zones with a 4.55 average SPS (-0.28 zonal shift), followed by North-West (4.44 avg SPS) and North-East (4.27 avg SPS) across all 37 tracked commands.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-22, mean Security Performance Score standings ranked SW (4.55 avg SPS, -0.28 Δ), NW (4.44 avg SPS, +0.20 Δ), NE (4.27 avg SPS, -0.40 Δ), SE (4.26 avg SPS, -0.06 Δ), SS (4.02 avg SPS, -0.78 Δ), NC (4.00 avg SPS, -1.03 Δ), creating a 0.55-point spread between SW and NC.",
+        "In collective daily momentum, North-West (NW) recorded the widest average regional shift at +0.20 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.85 JTI (South-West) and 3.73 JTI (North-West).",
+        "Individual command leaders anchoring the top of the table include Osun (7.1 SPS) and Osun (+3.1 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }
