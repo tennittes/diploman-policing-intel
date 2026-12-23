@@ -1482,6 +1482,69 @@
         "In collective daily momentum, North-West (NW) recorded the widest average regional shift at +0.20 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.85 JTI (South-West) and 3.73 JTI (North-West).",
         "Individual command leaders anchoring the top of the table include Osun (7.1 SPS) and Osun (+3.1 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-23",
+      "run_date_utc": "2026-12-23",
+      "effective_data_date": "2026-12-23",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "week_number": 52,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-23T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-23T11:05:51.322Z",
+      "queued_at_utc": "2026-12-23T11:05:51.322Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Rivers",
+      "commissioner": "Olugbenga A. Adepoju",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "12",
+      "angle_name": "corridor_or_derby_spillover",
+      "angle_family": "zonal_tier_league_clusters",
+      "opening_class": "process_first",
+      "headline_skeleton": "Joint Corridor Operations Boost [Command A] and [Command B] SPS Baselines",
+      "lede_rule": "Sentence 1 names the shared corridor, border, or rival fixture linking the movers; Sentence 2 provides the exact scores or standings impact.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Kano",
+        "top_sps": 7.2,
+        "max_positive_delta": 3.2,
+        "max_negative_delta": -3.1,
+        "flat_top_watch_count": 2,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": null,
+      "title": "South-South Posts +0.45 Avg SPS Shift as North-East Leads 6-Zone Security Matrix (4.53)",
+      "summary": "5 of 6 geopolitical zones record net positive SPS movement on 2026-12-23; South-South posts the widest collective gain (+0.45 avg SPS) while North-East retains the regional lead (4.53 avg SPS).",
+      "social_excerpt": "South-South Posts +0.45 Avg SPS Shift as North-East Leads 6-Zone Security Matrix (4.53)\n\n5 of 6 geopolitical zones record net positive SPS movement on 2026-12-23; South-South posts the widest collective gain (+0.45 avg SPS) while North-East retains the regional lead (4.53 avg SPS).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "Angle 12"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWfgOvwCFvjRs_4kcAWy2MC90VDlpf334QWc_m2fW-6dMoVGcfXN8bt2uzvTrPtdVBh1rZJPPsSO60GRKIP6mz2auWMqnoZbMzr0xDBTwdSI4YJ5ynFsfFdK8KXglsivPaAMeQCxjiSzOkT1mVyd2l-wnrhKrAuQhucz12gFzqS-EA03CzlTetjoUZ5Ro/s720-rw/Olugbenga%20Adepoju%20CP%20Rivers%20State.png",
+        "alt": "Rivers State Commissioner of Police Olugbenga A. Adepoju",
+        "aria_label": "Rivers State Commissioner of Police Olugbenga A. Adepoju Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Collective regional momentum on 2026-12-23 centered on the South-South (SS) geopolitical zone, which averaged a +0.45 net SPS shift across its 6 commands, even as North-East (4.53 avg SPS) held the top zonal ranking ahead of South-East (4.48 avg SPS).",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-23, mean Security Performance Score standings ranked NE (4.53 avg SPS, +0.27 Δ), SE (4.48 avg SPS, +0.22 Δ), SS (4.47 avg SPS, +0.45 Δ), NW (4.46 avg SPS, +0.01 Δ), NC (4.23 avg SPS, +0.23 Δ), SW (4.02 avg SPS, -0.53 Δ), creating a 0.51-point spread between NE and SW.",
+        "In collective daily momentum, South-South (SS) recorded the widest average regional shift at +0.45 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Kano (7.2 SPS) and Kano (+3.2 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }

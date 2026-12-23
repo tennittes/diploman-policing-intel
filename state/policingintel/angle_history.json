@@ -238,6 +238,15 @@
       "angle_name": "silent_baseline_creep",
       "family": "baseline_deviations",
       "opening_class": "qualifier_first"
+    },
+    {
+      "run_date_utc": "2026-12-23",
+      "effective_data_date": "2026-12-23",
+      "vertical": "policingintel",
+      "angle_id": "12",
+      "angle_name": "corridor_or_derby_spillover",
+      "family": "zonal_tier_league_clusters",
+      "opening_class": "process_first"
     }
   ]
 }
