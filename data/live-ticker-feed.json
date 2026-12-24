@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T04:00:23.904Z",
+  "lastUpdated": "2026-12-24T10:18:04.027Z",
   "sourceFile": "dec2026/master-data.json",
   "items": [
     {
@@ -36,6 +36,18 @@
       "date": "2026-12-21",
       "category": "POLICING INTELLIGENCE",
       "text": "Niger Command (MODERATE CONTROL - SPS: 5.5): Niger Police Recover Missing Person Around Paiko and Reunite Her With Family",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Enugu Command (MODERATE CONTROL - SPS: 6.7): Enugu Police Foil Robbery, Recover Firearms And Arraign Homicide Suspects",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Delta Command (MODERATE CONTROL - SPS: 6.1): Delta Police Conduct Forest-Combing Operation Across Oshimili North And Aniocha South",
       "url": "/p/state-policing-intelligence.html"
     },
     {
@@ -108,18 +120,6 @@
       "date": "2026-12-16",
       "category": "POLICING INTELLIGENCE",
       "text": "Niger Command (MODERATE CONTROL - SPS: 6.3): Niger Police Arrest 35 Rally Suspects With Weapons And Crack Theft Syndicates",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-16",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Benue Command (MODERATE CONTROL - SPS: 6.0): Benue Police Neutralise Bandit In Katsina-Ala And Arrest Three Over Doctor's Murder",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-16",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Enugu Command (MODERATE CONTROL - SPS: 6.4): Enugu Police Arrest Burglary, Drug, and Robbery Suspects and Recover Stolen Tricycle",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
