@@ -1545,6 +1545,69 @@
         "In collective daily momentum, South-South (SS) recorded the widest average regional shift at +0.45 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
         "Individual command leaders anchoring the top of the table include Kano (7.2 SPS) and Kano (+3.2 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-24",
+      "run_date_utc": "2026-12-24",
+      "effective_data_date": "2026-12-24",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "week_number": 52,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-24T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-24T10:17:48.335Z",
+      "queued_at_utc": "2026-12-24T10:17:48.335Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "16",
+      "angle_name": "fiscal_capital_or_funding_trigger",
+      "angle_family": "operational_event_triggers",
+      "opening_class": "entity_first",
+      "headline_skeleton": "State Security Funding Boost Reinforces [Command] Operational Readiness at [Score] SPS",
+      "lede_rule": "Sentence 1 links the budget, capital allocation, or resource commitment to the updated score; Sentence 2 details the sector scope or follow-on effect.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Enugu",
+        "top_sps": 6.7,
+        "max_positive_delta": 2.1,
+        "max_negative_delta": -3.2,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": null,
+      "title": "6-Zone Policing Assessment (2026-12-24): South-East Leads at 4.54 Avg SPS Ahead of South-South",
+      "summary": "South-East (4.54 avg SPS) tops all six geopolitical zones on 2026-12-24 ahead of South-South (4.35), with 2/6 zones posting net positive daily shifts.",
+      "social_excerpt": "6-Zone Policing Assessment (2026-12-24): South-East Leads at 4.54 Avg SPS Ahead of South-South\n\nSouth-East (4.54 avg SPS) tops all six geopolitical zones on 2026-12-24 ahead of South-South (4.35), with 2/6 zones posting net positive daily shifts.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "Angle 16"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Regional aggregation on 2026-12-24 places South-East (SE) at the top of Nigeria's six geopolitical zones with a 4.54 average SPS (+0.06 zonal shift), followed by South-South (4.35 avg SPS) and North-Central (4.30 avg SPS) across all 37 tracked commands.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-24, mean Security Performance Score standings ranked SE (4.54 avg SPS, +0.06 Δ), SS (4.35 avg SPS, -0.12 Δ), NC (4.30 avg SPS, +0.07 Δ), SW (4.00 avg SPS, -0.02 Δ), NE (4.00 avg SPS, -0.53 Δ), NW (4.00 avg SPS, -0.46 Δ), creating a 0.54-point spread between SE and NW.",
+        "In collective daily momentum, North-Central (NC) recorded the widest average regional shift at +0.07 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Enugu (6.7 SPS) and Delta (+2.1 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }

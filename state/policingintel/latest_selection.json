@@ -1,9 +1,9 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-23",
-  "effective_data_date": "2026-12-23",
-  "friday_anchor_date": "2026-12-23",
+  "run_date_utc": "2026-12-24",
+  "effective_data_date": "2026-12-24",
+  "friday_anchor_date": "2026-12-24",
   "iso_week": "2026-W52",
   "week_number": 52,
   "month_key": "2026-12",
@@ -15,32 +15,31 @@
   "is_weekend": false,
   "is_saturday": false,
   "is_sunday": false,
-  "selected_angle_id": "12",
-  "angle_name": "corridor_or_derby_spillover",
-  "family": "zonal_tier_league_clusters",
+  "selected_angle_id": "16",
+  "angle_name": "fiscal_capital_or_funding_trigger",
+  "family": "operational_event_triggers",
   "role": "standard",
-  "opening_class": "process_first",
-  "headline_skeleton": "Joint Corridor Operations Boost [Command A] and [Command B] SPS Baselines",
-  "lede_rule": "Sentence 1 names the shared corridor, border, or rival fixture linking the movers; Sentence 2 provides the exact scores or standings impact.",
+  "opening_class": "entity_first",
+  "headline_skeleton": "State Security Funding Boost Reinforces [Command] Operational Readiness at [Score] SPS",
+  "lede_rule": "Sentence 1 links the budget, capital allocation, or resource commitment to the updated score; Sentence 2 details the sector scope or follow-on effect.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Kano",
-    "top_sps": 7.2,
-    "max_positive_delta": 3.2,
-    "max_negative_delta": -3.1,
-    "flat_top_watch_count": 2,
+    "top_command": "Enugu",
+    "top_sps": 6.7,
+    "max_positive_delta": 2.1,
+    "max_negative_delta": -3.2,
+    "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
   "weekend_rollup_context": {
-    "weekly_tracked_days": 3,
-    "weekly_top_command": "Adamawa",
-    "weekly_top_mean_sps": 5.5,
-    "monthly_tracked_days": 17,
+    "weekly_tracked_days": 4,
+    "weekly_top_command": "Delta",
+    "weekly_top_mean_sps": 5.3,
+    "monthly_tracked_days": 18,
     "monthly_top_command": "Bauchi",
-    "monthly_top_cumulative_sps": 87.7
+    "monthly_top_cumulative_sps": 91.7
   },
   "excluded_recent_ids": [
-    "25",
     "23",
     "09",
     "14",
@@ -60,10 +59,11 @@
     "26",
     "31",
     "10",
-    "05"
+    "05",
+    "12"
   ],
   "excluded_recent_families": [
-    "paired_metric_tension",
-    "baseline_deviations"
+    "baseline_deviations",
+    "zonal_tier_league_clusters"
   ]
 }
