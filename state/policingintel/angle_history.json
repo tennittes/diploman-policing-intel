@@ -256,6 +256,15 @@
       "angle_name": "fiscal_capital_or_funding_trigger",
       "family": "operational_event_triggers",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-25",
+      "effective_data_date": "2026-12-25",
+      "vertical": "policingintel",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first"
     }
   ]
 }

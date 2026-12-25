@@ -1608,6 +1608,69 @@
         "In collective daily momentum, North-Central (NC) recorded the widest average regional shift at +0.07 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
         "Individual command leaders anchoring the top of the table include Enugu (6.7 SPS) and Delta (+2.1 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-25",
+      "run_date_utc": "2026-12-25",
+      "effective_data_date": "2026-12-25",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W52",
+      "week_number": 52,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-25T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-25T10:04:53.995Z",
+      "queued_at_utc": "2026-12-25T10:04:53.995Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Imo",
+      "commissioner": "Audu Bosso",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "23",
+      "angle_name": "friday_weekly_rollover_anchor",
+      "angle_family": "temporal_rollover_trajectory",
+      "opening_class": "rollover_first",
+      "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
+      "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Imo",
+        "top_sps": 7.2,
+        "max_positive_delta": 3.2,
+        "max_negative_delta": -2.1,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": null,
+      "title": "Weekly Policing Rollover: South-East (5.56 Avg SPS) Closes Friday Ahead of Weekend Audit",
+      "summary": "Friday rollover closes with South-East leading 6 geopolitical zones (5.56 avg SPS) ahead of North-East (4.90), as 5/6 zones advance.",
+      "social_excerpt": "Weekly Policing Rollover: South-East (5.56 Avg SPS) Closes Friday Ahead of Weekend Audit\n\nFriday rollover closes with South-East leading 6 geopolitical zones (5.56 avg SPS) ahead of North-East (4.90), as 5/6 zones advance.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "Angle 23"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikN8T4cChM6gVL0A1TYcrgahKGua6B-mfBwc2gSCy1jAkyh13qvJ9HNStGZlNS_oRo6MDU6amSSeFjkiXR5NwEdLZ5oa3gIM_Vf5zwBTUC0lU9f_h7QwaAqhlwMQ3nV1A9p6VlLGEj9lAlMXrU1olHol9VR6Po2sUgwE8VucL-cXMhRGQBXf-DECBojaY/s720-rw/Audu%20Garba%20Bosso%20CP%20Imo%20State.png",
+        "alt": "Imo State Commissioner of Police Audu Bosso",
+        "aria_label": "Imo State Commissioner of Police Audu Bosso Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Closing the Friday weekly rollover window on 2026-12-25, collective aggregation across all 37 police commands places South-East (SE) atop the 6-zone Security Performance Score matrix at 5.56 average SPS ahead of North-East (4.90 avg SPS), while North-East carries the highest regional threat mean at 3.90 JTI.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-25, mean Security Performance Score standings ranked SE (5.56 avg SPS, +1.02 Δ), NE (4.90 avg SPS, +0.90 Δ), SW (4.70 avg SPS, +0.70 Δ), NW (4.46 avg SPS, +0.46 Δ), NC (4.33 avg SPS, +0.03 Δ), SS (4.30 avg SPS, -0.05 Δ), creating a 1.26-point spread between SE and SS.",
+        "In collective daily momentum, South-East (SE) recorded the widest average regional shift at +1.02 SPS across its 5 commands, while zonal Jurisdiction Threat Index averages held between 1.88 JTI (South-West) and 3.90 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Imo (7.2 SPS) and Imo (+3.2 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }
