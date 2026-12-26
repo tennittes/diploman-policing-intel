@@ -1,27 +1,27 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-25",
+  "run_date_utc": "2026-12-26",
   "effective_data_date": "2026-12-25",
   "friday_anchor_date": "2026-12-25",
   "iso_week": "2026-W52",
   "week_number": 52,
   "month_key": "2026-12",
-  "cadence_mode": "weekday_active",
+  "cadence_mode": "weekend_weekly_summary",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
-  "is_friday_rollover": true,
-  "weekend_carryover_from_friday": false,
-  "is_weekend": false,
-  "is_saturday": false,
+  "is_friday_rollover": false,
+  "weekend_carryover_from_friday": true,
+  "is_weekend": true,
+  "is_saturday": true,
   "is_sunday": false,
-  "selected_angle_id": "23",
-  "angle_name": "friday_weekly_rollover_anchor",
-  "family": "temporal_rollover_trajectory",
-  "role": "friday_anchor",
-  "opening_class": "rollover_first",
-  "headline_skeleton": "Weekly Policing Rollover: [Command] Tops 7-Day Enforcement at [Score] SPS",
-  "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
+  "selected_angle_id": "27",
+  "angle_name": "lower_tier_vulnerability_audit",
+  "family": "weekend_and_quiet_cycle_synthesis",
+  "role": "saturday_deep_dive",
+  "opening_class": "entity_first",
+  "headline_skeleton": "Weekend Deep-Dive: Lower-Tier & High-Watch Commands Around [Command] ([Score] SPS)",
+  "lede_rule": "Sentence 1 shifts focus to trailing or efficiency-leaking entities in the held dataset; Sentence 2 contrasts them against the top-tier benchmark.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Imo",
@@ -40,7 +40,6 @@
     "monthly_top_cumulative_sps": 98.4
   },
   "excluded_recent_ids": [
-    "09",
     "14",
     "02",
     "20",
@@ -64,7 +63,8 @@
     "16"
   ],
   "excluded_recent_families": [
-    "zonal_tier_league_clusters",
-    "operational_event_triggers"
+    "operational_event_triggers",
+    "temporal_rollover_trajectory",
+    "zonal_tier_league_clusters"
   ]
 }
