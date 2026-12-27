@@ -274,6 +274,15 @@
       "angle_name": "lower_tier_vulnerability_audit",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-27",
+      "effective_data_date": "2026-12-25",
+      "vertical": "policingintel",
+      "angle_id": "29",
+      "angle_name": "weekly_balance_synthesis",
+      "family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "qualifier_first"
     }
   ]
 }

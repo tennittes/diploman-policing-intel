@@ -1,27 +1,27 @@
 {
   "schema_version": "2.1.0",
   "angle_bank_size": 31,
-  "run_date_utc": "2026-12-26",
+  "run_date_utc": "2026-12-27",
   "effective_data_date": "2026-12-25",
   "friday_anchor_date": "2026-12-25",
   "iso_week": "2026-W52",
   "week_number": 52,
   "month_key": "2026-12",
-  "cadence_mode": "weekend_weekly_summary",
+  "cadence_mode": "weekend_monthly_cumulative",
   "vertical": "policingintel",
   "domain": "https://policingintel.diplomantimes.com/",
   "is_friday_rollover": false,
   "weekend_carryover_from_friday": true,
   "is_weekend": true,
-  "is_saturday": true,
-  "is_sunday": false,
-  "selected_angle_id": "27",
-  "angle_name": "lower_tier_vulnerability_audit",
+  "is_saturday": false,
+  "is_sunday": true,
+  "selected_angle_id": "29",
+  "angle_name": "weekly_balance_synthesis",
   "family": "weekend_and_quiet_cycle_synthesis",
-  "role": "saturday_deep_dive",
-  "opening_class": "entity_first",
-  "headline_skeleton": "Weekend Deep-Dive: Lower-Tier & High-Watch Commands Around [Command] ([Score] SPS)",
-  "lede_rule": "Sentence 1 shifts focus to trailing or efficiency-leaking entities in the held dataset; Sentence 2 contrasts them against the top-tier benchmark.",
+  "role": "sunday_synthesis",
+  "opening_class": "qualifier_first",
+  "headline_skeleton": "Weekly Synthesis: [Command] ([Score] SPS) Leads 37-Jurisdiction Security Board",
+  "lede_rule": "Sentence 1 synthesizes the full-week standing balance across primary and secondary indicators; Sentence 2 highlights the net leader and runner-up margin.",
   "policing_context": {
     "jurisdiction_count": 37,
     "top_command": "Imo",
@@ -40,7 +40,6 @@
     "monthly_top_cumulative_sps": 98.4
   },
   "excluded_recent_ids": [
-    "14",
     "02",
     "20",
     "23",
@@ -60,11 +59,12 @@
     "10",
     "05",
     "12",
-    "16"
+    "16",
+    "27"
   ],
   "excluded_recent_families": [
-    "operational_event_triggers",
     "temporal_rollover_trajectory",
-    "zonal_tier_league_clusters"
+    "weekend_and_quiet_cycle_synthesis",
+    "operational_event_triggers"
   ]
 }
