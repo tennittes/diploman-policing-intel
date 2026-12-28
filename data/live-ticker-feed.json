@@ -1,7 +1,103 @@
 {
-  "lastUpdated": "2026-12-28T03:50:09.517Z",
+  "lastUpdated": "2026-12-28T11:46:16.949Z",
   "sourceFile": "dec2026/master-data.json",
   "items": [
+    {
+      "date": "2026-12-26",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Lagos Command (MODERATE CONTROL - SPS: 6.8): Lagos Police Intercept 949 Ammunition Rounds, Arrest Viral-Video Complainant and Five Others",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Zamfara Command (HIGH CONTROL - SPS: 7.9): Zamfara Police Neutralise Nine Bandits, Rescue 21 Kidnapped Children and Recover RPG",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Adamawa Command (HIGH CONTROL - SPS: 7.7): Adamawa Joint Forces Neutralise Six Boko Haram Terrorists and Recover Arms in Gombi",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Kano Command (HIGH CONTROL - SPS: 7.3): Kano Police Arrest Five Robbery Suspects, Seize Rifles and Counterfeit Currencies",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Enugu Command (HIGH CONTROL - SPS: 7.2): Enugu Police Arrest Armed Rape Suspect and Two Attempted Robbery Suspects",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Anambra Command (HIGH CONTROL - SPS: 7.0): Anambra RRS Rescues Abducted Six-Year-Old Boy and Arrests Two Suspects in Awka North",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Oyo Command (MODERATE CONTROL - SPS: 6.8): Oyo Police Arrest Ten Suspects and Recover Stolen Iveco Trailer Head",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Akwa Ibom Command (MODERATE CONTROL - SPS: 6.5): Akwa Ibom VCRU Arrests Four Over Armed Robbery and Cultism, Seizes Weapons",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Kogi Command (MODERATE CONTROL - SPS: 6.5): Kogi Security Teams Rescue Four Abduction Victims and Take Suspect Into Custody",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Taraba Command (MODERATE CONTROL - SPS: 6.4): Taraba Police Intercept Stolen FCT Mercedes-Benz GLA 230 En Route to Cameroon",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Ebonyi Command (MODERATE CONTROL - SPS: 6.3): Ebonyi Police Arrest Three Suspects Over Machete Killing of Woman in Izzi LGA",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Nasarawa Command (MODERATE CONTROL - SPS: 6.2): Nasarawa Police Arrest Suspect With 389 Rounds of 7.62mm Ammunition in Maize",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Ogun Command (MODERATE CONTROL - SPS: 6.0): Ogun Police Launch Operation KOSAYE 2 Bush-Clearance Along Ogun-Oyo Boundary",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Bauchi Command (MODERATE CONTROL - SPS: 5.5): Bauchi Government House Christmas Stampede Claims 21 Lives; Investigation Underway",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Cross River Command (MODERATE CONTROL - SPS: 5.5): Calabar Stampede Leaves 19 Dead, 16 Injured; Police Restore Calm After Agoi-Ibami Clash",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Benue Command (MODERATE CONTROL - SPS: 5.4): Benue Police Repel Otukpo Bandit Attack; Two Civilian Supporters Killed",
+      "url": "/p/state-policing-intelligence.html"
+    },
     {
       "date": "2026-12-24",
       "category": "POLICING INTELLIGENCE",
@@ -24,102 +120,6 @@
       "date": "2026-12-24",
       "category": "POLICING INTELLIGENCE",
       "text": "Rivers Command (MODERATE CONTROL - SPS: 5.8): Rivers Police Launch Investigation Into Ikwerre Political Developments And Warn Factions",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-23",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Bauchi Command (MODERATE CONTROL - SPS: 6.7): Bauchi Police Arrest Two Ex-Convicts, Recover Cutlass And Host Peace Accord",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-23",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Nasarawa Command (MODERATE CONTROL - SPS: 6.3): Nasarawa Police Arrest Suspect And Seize 389 Ammunition Rounds At Mararaba",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-23",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Abia Command (MODERATE CONTROL - SPS: 5.9): Abia Police Restore Calm In Bende After Political Clash And Secretariat Damage",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-22",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Rivers Command (MODERATE CONTROL - SPS: 6.6): Rivers Police Dismantle Vehicle Theft Syndicate, Arrest Three and Recover Two Camry Cars",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Osun Command (HIGH CONTROL - SPS: 7.1): Osun Police Rescue Seven Kidnapped Victims Unhurt Along Expressway Corridor",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Zamfara Command (HIGH CONTROL - SPS: 7.1): Zamfara Joint Forces Neutralise Bandits in Anka and Seize IED Materials",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Bauchi Command (MODERATE CONTROL - SPS: 5.6): Bauchi Police Confirm Viral-Video Girl Safely in Custody Amid Ongoing Investigation",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Adamawa Command (HIGH CONTROL - SPS: 7.0): Adamawa Police Intercept Stolen Vehicle and Arrest Armed Suspect With Beretta Pistol",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Niger Command (MODERATE CONTROL - SPS: 5.5): Niger Police Recover Missing Person Around Paiko and Reunite Her With Family",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Enugu Command (MODERATE CONTROL - SPS: 6.7): Enugu Police Foil Robbery, Recover Firearms And Arraign Homicide Suspects",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-21",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Delta Command (MODERATE CONTROL - SPS: 6.1): Delta Police Conduct Forest-Combing Operation Across Oshimili North And Aniocha South",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-20",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Imo Command (MODERATE CONTROL - SPS: 5.2): Imo Police Appeal for Parents of Four-Year-Old Boy Recovered in Owerri",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-20",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Taraba Command (MODERATE CONTROL - SPS: 6.7): Taraba Police Arrest Four Suspects In Spiritual Fraud And Arms Operations",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-18",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Adamawa Command (MODERATE CONTROL - SPS: 5.5): Adamawa Police Raid Jimeta Hideouts, Arrest Three Shila Boys And Recover Phones",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-18",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Lagos Command (MODERATE CONTROL - SPS: 5.3): Lagos Police Recover Taser Gun In Burna Boy Viral Video Probe, Launch Manhunt",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-17",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Bauchi Command (MODERATE CONTROL - SPS: 6.2): Bauchi Police Foil Interstate Arms Trafficking, Arrest Two And Recover 12 Guns",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
