@@ -1811,6 +1811,69 @@
         "Top individual leaders supporting the 2026-12 synthesis remain Bauchi (5.2 avg SPS, +2.7 shift) and Imo (+3.2 MTD shift), while secondary threat watch is tracked against Borno (5.5 JTI).",
         "Full period ledgers are archived on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2026-12-28",
+      "run_date_utc": "2026-12-28",
+      "effective_data_date": "2026-12-28",
+      "weekend_carryover_from_friday": false,
+      "cadence_mode": "weekday_active",
+      "iso_week": "2026-W53",
+      "week_number": 53,
+      "month_key": "2026-12",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2026-12-28T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2026-12-28T11:46:19.654Z",
+      "queued_at_utc": "2026-12-28T11:46:19.654Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "14",
+      "angle_name": "bottom_tier_drag_watch",
+      "angle_family": "zonal_tier_league_clusters",
+      "opening_class": "entity_first",
+      "headline_skeleton": "[Command A] and [Command B] Trail Enforcement Median at Foot of SPS Table Amid [Score] JTI Pressure",
+      "lede_rule": "Sentence 1 identifies the lowest-ranked entities lagging the primary baseline or median; Sentence 2 notes the score gap and secondary indicator pressure.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Zamfara",
+        "top_sps": 7.9,
+        "max_positive_delta": 0,
+        "max_negative_delta": 0,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": null,
+      "title": "6-Zone Policing Gap (2026-12-28): South-East (5.70) Outpaces North-Central (4.87) by 0.83 Avg SPS",
+      "summary": "A 0.83-point average SPS gap separates top geopolitical zone South-East (5.70) from lower-tier North-Central (4.87) across Nigeria's 37 commands on 2026-12-28.",
+      "social_excerpt": "6-Zone Policing Gap (2026-12-28): South-East (5.70) Outpaces North-Central (4.87) by 0.83 Avg SPS\n\nA 0.83-point average SPS gap separates top geopolitical zone South-East (5.70) from lower-tier North-Central (4.87) across Nigeria's 37 commands on 2026-12-28.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Zonal Assessment",
+        "Angle 14"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Collective scoring on 2026-12-28 reveals a 0.83-point operational divide between Nigeria's top geopolitical zone, South-East (5.70 avg SPS), and baseline zone North-Central (4.87 avg SPS) across all 37 state and FCT commands.",
+      "story_body": [
+        "Across Nigeria's six geopolitical zones on 2026-12-28, mean Security Performance Score standings ranked SE (5.70 avg SPS, 0.00 Δ), NW (5.44 avg SPS, 0.00 Δ), SW (5.27 avg SPS, 0.00 Δ), NE (5.27 avg SPS, 0.00 Δ), SS (5.02 avg SPS, 0.00 Δ), NC (4.87 avg SPS, 0.00 Δ), creating a 0.83-point spread between SE and NC.",
+        "In collective daily momentum, South-West (SW) recorded the widest average regional shift at 0.00 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.95 JTI (South-West) and 3.98 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Zamfara (7.9 SPS) and Zamfara (0.0 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }

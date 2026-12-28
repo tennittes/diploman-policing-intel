@@ -283,6 +283,15 @@
       "angle_name": "weekly_balance_synthesis",
       "family": "weekend_and_quiet_cycle_synthesis",
       "opening_class": "qualifier_first"
+    },
+    {
+      "run_date_utc": "2026-12-28",
+      "effective_data_date": "2026-12-28",
+      "vertical": "policingintel",
+      "angle_id": "14",
+      "angle_name": "bottom_tier_drag_watch",
+      "family": "zonal_tier_league_clusters",
+      "opening_class": "entity_first"
     }
   ]
 }
