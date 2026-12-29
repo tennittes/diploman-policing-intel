@@ -1890,8 +1890,8 @@
       "publish_after_utc": "2026-12-29T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2026-12-29T12:38:30.595Z",
-      "queued_at_utc": "2026-12-29T12:38:30.595Z",
+      "prepared_at_utc": "2026-12-29T12:51:32.283Z",
+      "queued_at_utc": "2026-12-29T12:51:32.283Z",
       "target_url": "https://www.diplomantimes.com",
       "target_portal": "main",
       "vertical": "policingintel",
@@ -1908,15 +1908,15 @@
         "jurisdiction_count": 37,
         "top_command": "Niger",
         "top_sps": 7.6,
-        "max_positive_delta": 3.6,
+        "max_positive_delta": 3.2,
         "max_negative_delta": -3.9,
         "flat_top_watch_count": 1,
         "threat_watch_count": 3
       },
       "weekend_rollup_context": null,
-      "title": "North-Central Posts -0.36 Avg SPS Shift as North-Central Leads 6-Zone Security Matrix (4.51)",
-      "summary": "0 of 6 geopolitical zones record net positive SPS movement on 2026-12-29; North-Central posts the widest collective gain (-0.36 avg SPS) while North-Central retains the regional lead (4.51 avg SPS).",
-      "social_excerpt": "North-Central Posts -0.36 Avg SPS Shift as North-Central Leads 6-Zone Security Matrix (4.51)\n\n0 of 6 geopolitical zones record net positive SPS movement on 2026-12-29; North-Central posts the widest collective gain (-0.36 avg SPS) while North-Central retains the regional lead (4.51 avg SPS).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "title": "North-Central Posts -0.47 Avg SPS Shift as North-Central Leads 6-Zone Security Matrix (4.51)",
+      "summary": "0 of 6 geopolitical zones record net positive SPS movement on 2026-12-29; North-Central posts the widest collective gain (-0.47 avg SPS) while North-Central retains the regional lead (4.51 avg SPS).",
+      "social_excerpt": "North-Central Posts -0.47 Avg SPS Shift as North-Central Leads 6-Zone Security Matrix (4.51)\n\n0 of 6 geopolitical zones record net positive SPS movement on 2026-12-29; North-Central posts the widest collective gain (-0.47 avg SPS) while North-Central retains the regional lead (4.51 avg SPS).\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -1931,11 +1931,11 @@
         "aria_label": "Niger State Commissioner of Police Salisu Bello Fago Policing Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "lead_narrative": "Collective regional momentum on 2026-12-29 centered on the North-Central (NC) geopolitical zone, which averaged a -0.36 net SPS shift across its 7 commands, even as North-Central (4.51 avg SPS) held the top zonal ranking ahead of South-South (4.40 avg SPS).",
+      "lead_narrative": "Collective regional momentum on 2026-12-29 centered on the North-Central (NC) geopolitical zone, which averaged a -0.47 net SPS shift across its 7 commands, even as North-Central (4.51 avg SPS) held the top zonal ranking ahead of South-South (4.40 avg SPS).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2026-12-29, mean Security Performance Score standings ranked NC (4.51 avg SPS, -0.36 Δ), SS (4.40 avg SPS, -0.62 Δ), SE (4.14 avg SPS, -1.56 Δ), NE (4.13 avg SPS, -1.13 Δ), NW (4.09 avg SPS, -1.36 Δ), SW (4.08 avg SPS, -1.18 Δ), creating a 0.43-point spread between NC and SW.",
-        "In collective daily momentum, North-Central (NC) recorded the widest average regional shift at -0.36 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
-        "Individual command leaders anchoring the top of the table include Niger (7.6 SPS) and Niger (+3.6 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+        "Across Nigeria's six geopolitical zones on 2026-12-29, mean Security Performance Score standings ranked NC (4.51 avg SPS, -0.47 Δ), SS (4.40 avg SPS, -0.82 Δ), SE (4.14 avg SPS, -1.72 Δ), NE (4.13 avg SPS, -1.27 Δ), NW (4.09 avg SPS, -1.47 Δ), SW (4.08 avg SPS, -1.32 Δ), creating a 0.43-point spread between NC and SW.",
+        "In collective daily momentum, North-Central (NC) recorded the widest average regional shift at -0.47 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Niger (7.6 SPS) and Niger (+3.2 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
     }
   ]
