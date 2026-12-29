@@ -21497,11 +21497,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 5.8,
@@ -21511,7 +21511,7 @@
       },
       "headline": "Abia Police Intensify Crowd-Control and Stampede-Prevention Measures",
       "impactVector": "CP Sylvester Adaji Edogbanya directed Area Commanders and DPOs to identify giveaway venues and enforce safety guidelines, urging advance police notification, separate exits, timed queues, and medical support.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21527,11 +21527,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 6.2,
@@ -21541,7 +21541,7 @@
       },
       "headline": "Bayelsa Police Order Mandatory Early Engagement for Palliative Distributions",
       "impactVector": "CP Ajao Saka Adewale tasked Area Commanders, DPOs, and the State Intelligence Department to monitor planned distributions and enforce crowd-control safety measures in line with the IGP's directive.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21557,11 +21557,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.7,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 7.0,
@@ -21571,7 +21571,7 @@
       },
       "headline": "Edo CP Calls for Police Involvement in Distributions After Peaceful Carnival",
       "impactVector": "CP Patrick Daaor commended residents for a stampede-free two-week Edo Carnival and directed proactive patrols around large gatherings and unannounced charitable distributions.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21587,11 +21587,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 7.8,
@@ -21601,7 +21601,7 @@
       },
       "headline": "Gombe Police Issue Public Safety Advisory for Event and Giveaway Organisers",
       "impactVector": "CP Umar Ahmed Chuso urged organisers of public events and giveaways to notify the Police in advance, maintain unobstructed exits, deploy marshals, and provide first-aid support.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21617,11 +21617,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.7,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 4.5,
@@ -21631,7 +21631,7 @@
       },
       "headline": "Imo CP Warns Against Stampede Risks and Negligence at Giveaways",
       "impactVector": "CP Aminu M. Garba directed Area Commanders and DPOs to sensitise communities and monitor large gatherings, warning that negligence will attract disciplinary consequences.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered MODERATE-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered MODERATE-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21647,11 +21647,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 8.2,
@@ -21661,7 +21661,7 @@
       },
       "headline": "Jigawa Command Directs Advance Notice Before Relief Material Distributions",
       "impactVector": "CP Tijjani Murtala advised government agencies, NGOs, and philanthropists to submit advance event details for security assessment and avoid last-minute venue changes.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21677,11 +21677,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 8.8,
@@ -21691,7 +21691,7 @@
       },
       "headline": "Kwara Police Urge Crowd-Safety Compliance for Festive Giveaways",
       "impactVector": "CP Ojo Adekimi directed Area Commanders, DPOs, and tactical heads to engage community leaders on controlled entry, ticketed distributions, and emergency medical provisions.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21707,11 +21707,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.7,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 3.0,
@@ -21721,7 +21721,7 @@
       },
       "headline": "Niger Police Issue Outreach Safety Advisory and Commend Peaceful Minna Rally",
       "impactVector": "CP Salisu Bello Fago directed DPOs to assess venues for festive outreach programmes and separately commended security operatives and residents for the peaceful conduct of the December 27 political rally at 123 Quarters, Minna.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered MODERATE-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered MODERATE-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21737,11 +21737,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 9.0,
@@ -21751,7 +21751,7 @@
       },
       "headline": "Ondo Police Activate Stampede-Prevention Protocols for Yuletide",
       "impactVector": "CP Johnson Ayo Babalola directed DPOs to intensify sensitisation and engage organisers of palliative sharing and charitable events on venue space, orderly queues, and clear exits.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21767,11 +21767,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 9.0,
@@ -21781,7 +21781,7 @@
       },
       "headline": "Osun Police Activate Stampede-Prevention Protocols for Yuletide",
       "impactVector": "CP Ibrahim Zungura directed DPOs to enforce crowd-control protocols and proactively engage organisers of food distributions, empowerment programmes, and charitable giveaways.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21797,11 +21797,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 6.0,
@@ -21811,7 +21811,7 @@
       },
       "headline": "Rivers Police Caution Organisers Against Poor Crowd Control During Distributions",
       "impactVector": "CP Olugbenga A. Adepoju urged advance liaison with DPOs and warned that organisers may be held legally accountable for casualties resulting from negligence.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered LOW-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21827,11 +21827,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 2.5,
@@ -21841,7 +21841,7 @@
       },
       "headline": "Sokoto Command Issues Crowd-Control and Stampede-Prevention Warning",
       "impactVector": "CP Hayatu Hassan Shaffa required organisers of giveaways and large gatherings to notify the Police ahead of time, formally request crowd-control support, and maintain unobstructed exits.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered HIGH-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered HIGH-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
@@ -21857,11 +21857,11 @@
       "clearanceStatus": "PROACTIVE_CONTAINMENT",
       "latencyHours": 0,
       "metrics": {
-        "pri": 4.0,
+        "pri": 4.6,
         "cdi": 4.0,
         "cdiRating": "WEAK",
-        "rpiScore": 4.0,
-        "sps": 4.0,
+        "rpiScore": 4.6,
+        "sps": 4.4,
         "controlRating": "BASIC CONTROL",
         "rpiRating": "Declining",
         "cciScore": 1.8,
@@ -21871,7 +21871,7 @@
       },
       "headline": "Yobe Command Directs Preventive Measures for Public Distributions",
       "impactVector": "CP Usman Kanfani Jibrin directed Area Commanders and DPOs to identify high-risk events and ensure batch distribution at spacious venues, warning that negligence will be investigated.",
-      "securityAnalysis": "Composite SPS of 4.0 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered HIGH-THREAT ENVIRONMENT."
+      "securityAnalysis": "Composite SPS of 4.4 reflects administrative-exercise assessments and registered baseline components under BASIC CONTROL, paired with a registered HIGH-THREAT ENVIRONMENT."
     },
     {
       "weekNumber": 53,
