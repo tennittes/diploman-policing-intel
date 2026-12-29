@@ -292,6 +292,15 @@
       "angle_name": "bottom_tier_drag_watch",
       "family": "zonal_tier_league_clusters",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-29",
+      "effective_data_date": "2026-12-29",
+      "vertical": "policingintel",
+      "angle_id": "25",
+      "angle_name": "month_to_date_baseline_recalibration",
+      "family": "temporal_rollover_trajectory",
+      "opening_class": "qualifier_first"
     }
   ]
 }
