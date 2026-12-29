@@ -33,11 +33,11 @@
   },
   "weekend_rollup_context": {
     "weekly_tracked_days": 2,
-    "weekly_top_command": "Zamfara",
-    "weekly_top_mean_sps": 6,
+    "weekly_top_command": "Adamawa",
+    "weekly_top_mean_sps": 6.1,
     "monthly_tracked_days": 21,
     "monthly_top_command": "Kano",
-    "monthly_top_cumulative_sps": 108.8
+    "monthly_top_cumulative_sps": 109
   },
   "excluded_recent_ids": [
     "23",

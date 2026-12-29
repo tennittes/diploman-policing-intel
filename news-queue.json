@@ -1890,8 +1890,8 @@
       "publish_after_utc": "2026-12-29T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2026-12-29T12:07:02.838Z",
-      "queued_at_utc": "2026-12-29T12:07:02.838Z",
+      "prepared_at_utc": "2026-12-29T12:38:30.595Z",
+      "queued_at_utc": "2026-12-29T12:38:30.595Z",
       "target_url": "https://www.diplomantimes.com",
       "target_portal": "main",
       "vertical": "policingintel",
@@ -1933,7 +1933,7 @@
       },
       "lead_narrative": "Collective regional momentum on 2026-12-29 centered on the North-Central (NC) geopolitical zone, which averaged a -0.36 net SPS shift across its 7 commands, even as North-Central (4.51 avg SPS) held the top zonal ranking ahead of South-South (4.40 avg SPS).",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2026-12-29, mean Security Performance Score standings ranked NC (4.51 avg SPS, -0.36 Δ), SS (4.40 avg SPS, -0.62 Δ), SW (4.00 avg SPS, -1.27 Δ), SE (4.00 avg SPS, -1.70 Δ), NE (4.00 avg SPS, -1.27 Δ), NW (4.00 avg SPS, -1.44 Δ), creating a 0.51-point spread between NC and NW.",
+        "Across Nigeria's six geopolitical zones on 2026-12-29, mean Security Performance Score standings ranked NC (4.51 avg SPS, -0.36 Δ), SS (4.40 avg SPS, -0.62 Δ), SE (4.14 avg SPS, -1.56 Δ), NE (4.13 avg SPS, -1.13 Δ), NW (4.09 avg SPS, -1.36 Δ), SW (4.08 avg SPS, -1.18 Δ), creating a 0.43-point spread between NC and SW.",
         "In collective daily momentum, North-Central (NC) recorded the widest average regional shift at -0.36 SPS across its 7 commands, while zonal Jurisdiction Threat Index averages held between 1.80 JTI (South-West) and 3.78 JTI (North-East).",
         "Individual command leaders anchoring the top of the table include Niger (7.6 SPS) and Niger (+3.6 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
