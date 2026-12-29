@@ -1,7 +1,19 @@
 {
-  "lastUpdated": "2026-12-29T01:21:16.092Z",
+  "lastUpdated": "2026-12-29T10:27:14.992Z",
   "sourceFile": "dec2026/master-data.json",
   "items": [
+    {
+      "date": "2026-12-28",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Niger Command (HIGH CONTROL - SPS: 7.6): Niger Police Arrest 18 Suspects, Rescue Abduction Victim and Abandoned Newborn, Recover Firearms and Vehicles",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-28",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Edo Command (MODERATE CONTROL - SPS: 6.4): Edo Police Recover Stolen Gold Toyota Camry and Reunite Owner With Vehicle",
+      "url": "/p/state-policing-intelligence.html"
+    },
     {
       "date": "2026-12-26",
       "category": "POLICING INTELLIGENCE",
@@ -108,18 +120,6 @@
       "date": "2026-12-24",
       "category": "POLICING INTELLIGENCE",
       "text": "Ogun Command (MODERATE CONTROL - SPS: 6.4): Ogun SWAT Arrests Suspected Cultist And Recovers Firearm In Ifo",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-24",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Oyo Command (MODERATE CONTROL - SPS: 5.8): Oyo Police Investigate Sunday Igboho And Iru Ekun Over Threats Petition",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-24",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Rivers Command (MODERATE CONTROL - SPS: 5.8): Rivers Police Launch Investigation Into Ikwerre Political Developments And Warn Factions",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
