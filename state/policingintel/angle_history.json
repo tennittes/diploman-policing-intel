@@ -301,6 +301,15 @@
       "angle_name": "month_to_date_baseline_recalibration",
       "family": "temporal_rollover_trajectory",
       "opening_class": "qualifier_first"
+    },
+    {
+      "run_date_utc": "2026-12-30",
+      "effective_data_date": "2026-12-30",
+      "vertical": "policingintel",
+      "angle_id": "02",
+      "angle_name": "baseline_deficit_regression",
+      "family": "baseline_deviations",
+      "opening_class": "entity_first"
     }
   ]
 }
