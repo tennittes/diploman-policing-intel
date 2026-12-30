@@ -1,7 +1,19 @@
 {
-  "lastUpdated": "2026-12-29T22:55:48.180Z",
+  "lastUpdated": "2026-12-30T00:33:15.992Z",
   "sourceFile": "dec2026/master-data.json",
   "items": [
+    {
+      "date": "2026-12-29",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Ogun Command (MODERATE CONTROL - SPS: 6.1): Ogun Police, Navy, NSCDC, and Sister Agencies Stage Joint Show of Force Across Ota",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-29",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Imo Command (MODERATE CONTROL - SPS: 5.7): Imo CP Briefs Press on XEJet Embraer 145 Aircraft Crash Rescue Operations in Aboh Mbaise",
+      "url": "/p/state-policing-intelligence.html"
+    },
     {
       "date": "2026-12-28",
       "category": "POLICING INTELLIGENCE",
@@ -108,18 +120,6 @@
       "date": "2026-12-25",
       "category": "POLICING INTELLIGENCE",
       "text": "Benue Command (MODERATE CONTROL - SPS: 5.4): Benue Police Repel Otukpo Bandit Attack; Two Civilian Supporters Killed",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-24",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Imo Command (HIGH CONTROL - SPS: 7.2): Imo Police Report 291 Arrests, 52 Rescues And Major Firearms Recoveries",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-24",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Ogun Command (MODERATE CONTROL - SPS: 6.4): Ogun SWAT Arrests Suspected Cultist And Recovers Firearm In Ifo",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
