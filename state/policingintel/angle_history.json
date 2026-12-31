@@ -310,6 +310,15 @@
       "angle_name": "baseline_deficit_regression",
       "family": "baseline_deviations",
       "opening_class": "entity_first"
+    },
+    {
+      "run_date_utc": "2026-12-31",
+      "effective_data_date": "2026-12-31",
+      "vertical": "policingintel",
+      "angle_id": "11",
+      "angle_name": "zonal_or_league_wide_sweep",
+      "family": "zonal_tier_league_clusters",
+      "opening_class": "cluster_first"
     }
   ]
 }
