@@ -1,7 +1,13 @@
 {
-  "lastUpdated": "2026-12-31T04:14:36.111Z",
+  "lastUpdated": "2026-12-31T07:16:46.109Z",
   "sourceFile": "dec2026/master-data.json",
   "items": [
+    {
+      "date": "2026-12-30",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Rivers Command (HIGH CONTROL - SPS: 7.6): Rivers Police Intercept Sienna Along Eagle Island, Arrest Two and Recover AK-47 Rifle and Pistol",
+      "url": "/p/state-policing-intelligence.html"
+    },
     {
       "date": "2026-12-29",
       "category": "POLICING INTELLIGENCE",
@@ -15,6 +21,18 @@
       "url": "/p/state-policing-intelligence.html"
     },
     {
+      "date": "2026-12-29",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Cross River Command (MODERATE CONTROL - SPS: 6.8): Cross River Police Arrest 45-Year-Old With Locally Made Firearm in Agoi Ibami Peace Operation",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-29",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Lagos Command (MODERATE CONTROL - SPS: 6.0): Three Dead, Five Injured in TBS Concert Unrest; Organiser Arrested as Police Hunt Seyi Vibez",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
       "date": "2026-12-28",
       "category": "POLICING INTELLIGENCE",
       "text": "Niger Command (HIGH CONTROL - SPS: 7.6): Niger Police Arrest 18 Suspects, Rescue Abduction Victim, Recover Firearms",
@@ -24,6 +42,12 @@
       "date": "2026-12-28",
       "category": "POLICING INTELLIGENCE",
       "text": "Edo Command (MODERATE CONTROL - SPS: 6.4): Edo Police Recover Stolen Gold Toyota Camry, Return Vehicle to Owner",
+      "url": "/p/state-policing-intelligence.html"
+    },
+    {
+      "date": "2026-12-28",
+      "category": "POLICING INTELLIGENCE",
+      "text": "Ogun Command (MODERATE CONTROL - SPS: 6.6): Ogun Police Arrest Woman Over ₦1.7M Fake Bank Transfer Scam; Launch 2027 Observer Liaison Committee",
       "url": "/p/state-policing-intelligence.html"
     },
     {
@@ -96,30 +120,6 @@
       "date": "2026-12-25",
       "category": "POLICING INTELLIGENCE",
       "text": "Nasarawa Command (MODERATE CONTROL - SPS: 6.2): Nasarawa Police Arrest Suspect With 389 Rounds of 7.62mm Ammunition in Maize",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-25",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Ogun Command (MODERATE CONTROL - SPS: 6.0): Ogun Police Launch Operation KOSAYE 2 Bush-Clearance Along Ogun-Oyo Boundary",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-25",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Bauchi Command (MODERATE CONTROL - SPS: 5.5): Bauchi Government House Christmas Stampede Claims 21 Lives; Investigation Underway",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-25",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Cross River Command (MODERATE CONTROL - SPS: 5.5): Calabar Stampede Leaves 19 Dead, 16 Injured; Police Restore Calm After Agoi-Ibami Clash",
-      "url": "/p/state-policing-intelligence.html"
-    },
-    {
-      "date": "2026-12-25",
-      "category": "POLICING INTELLIGENCE",
-      "text": "Benue Command (MODERATE CONTROL - SPS: 5.4): Benue Police Repel Otukpo Bandit Attack; Two Civilian Supporters Killed",
       "url": "/p/state-policing-intelligence.html"
     }
   ]
