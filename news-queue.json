@@ -1,6 +1,6 @@
 {
   "newsReports": [
-        {
+    {
       "type": "scored_brief",
       "id": "scored-pol-2027-01-01",
       "run_date_utc": "2027-01-01",
@@ -15,8 +15,8 @@
       "publish_after_utc": "2027-01-01T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2027-01-01T14:08:30.746Z",
-      "queued_at_utc": "2027-01-01T14:08:30.746Z",
+      "prepared_at_utc": "2027-01-01T18:28:44.858Z",
+      "queued_at_utc": "2027-01-01T18:28:44.858Z",
       "target_url": "https://www.diplomantimes.com",
       "target_portal": "main",
       "vertical": "policingintel",
@@ -33,15 +33,15 @@
         "jurisdiction_count": 37,
         "top_command": "Enugu",
         "top_sps": 7.4,
-        "max_positive_delta": 0,
-        "max_negative_delta": 0,
+        "max_positive_delta": 3.4,
+        "max_negative_delta": -3.6,
         "flat_top_watch_count": 3,
         "threat_watch_count": 3
       },
       "weekend_rollup_context": null,
       "title": "Weekly Policing Rollover: South-East (5.60 Avg SPS) Closes Friday Ahead of Weekend Audit",
-      "summary": "Friday rollover closes with South-East leading 6 geopolitical zones (5.60 avg SPS) ahead of North-East (4.63), as 0/6 zones advance.",
-      "social_excerpt": "Weekly Policing Rollover: South-East (5.60 Avg SPS) Closes Friday Ahead of Weekend Audit\n\nFriday rollover closes with South-East leading 6 geopolitical zones (5.60 avg SPS) ahead of North-East (4.63), as 0/6 zones advance.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "summary": "Friday rollover closes with South-East leading 6 geopolitical zones (5.60 avg SPS) ahead of North-East (4.63), as 4/6 zones advance.",
+      "social_excerpt": "Weekly Policing Rollover: South-East (5.60 Avg SPS) Closes Friday Ahead of Weekend Audit\n\nFriday rollover closes with South-East leading 6 geopolitical zones (5.60 avg SPS) ahead of North-East (4.63), as 4/6 zones advance.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -58,9 +58,9 @@
       },
       "lead_narrative": "Closing the Friday weekly rollover window on 2027-01-01, collective aggregation across all 37 police commands places South-East (SE) atop the 6-zone Security Performance Score matrix at 5.60 average SPS ahead of North-East (4.63 avg SPS), while North-East carries the highest regional threat mean at 3.98 JTI.",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Security Performance Score standings ranked SE (5.60 avg SPS, 0.00 Δ), NE (4.63 avg SPS, 0.00 Δ), NC (4.43 avg SPS, 0.00 Δ), SW (4.35 avg SPS, 0.00 Δ), SS (4.25 avg SPS, 0.00 Δ), NW (4.21 avg SPS, 0.00 Δ), creating a 1.39-point spread between SE and NW.",
-        "In collective daily momentum, South-West (SW) recorded the widest average regional shift at 0.00 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.95 JTI (South-West) and 3.98 JTI (North-East).",
-        "Individual command leaders anchoring the top of the table include Enugu (7.4 SPS) and Enugu (0.0 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Security Performance Score standings ranked SE (5.60 avg SPS, +1.36 Δ), NE (4.63 avg SPS, +0.27 Δ), NC (4.43 avg SPS, +0.29 Δ), SW (4.35 avg SPS, -0.42 Δ), SS (4.25 avg SPS, -0.90 Δ), NW (4.21 avg SPS, +0.21 Δ), creating a 1.39-point spread between SE and NW.",
+        "In collective daily momentum, South-East (SE) recorded the widest average regional shift at +1.36 SPS across its 5 commands, while zonal Jurisdiction Threat Index averages held between 1.95 JTI (South-West) and 3.98 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Enugu (7.4 SPS) and Enugu (+3.4 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
     }
   ]

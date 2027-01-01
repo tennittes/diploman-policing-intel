@@ -11,26 +11,26 @@
   "jurisdiction_count": 37,
   "top_primary_entity": "Enugu",
   "top_primary_score": 7.4,
-  "maxPositiveDelta": 0,
-  "maxNegativeDelta": 0,
+  "maxPositiveDelta": 3.4,
+  "maxNegativeDelta": -3.6,
   "flatTopWatchCount": 3,
   "hasPostSpikeReversion": false,
   "creepStreakDays": 1,
-  "hasPrimarySecondarySplit": false,
+  "hasPrimarySecondarySplit": true,
   "hasInverseDivergence": false,
   "hasThroughputGap": true,
   "hasStabilityLead": false,
   "hasDualTopTier": false,
-  "maxZoneClusterCount": 0,
+  "maxZoneClusterCount": 3,
   "hasCorridorOrDerbyDriver": true,
   "isTopMarginTight": false,
   "hasBottomTierDrag": true,
-  "hasTierCrossover": false,
+  "hasTierCrossover": true,
   "hasFiscalOrFundingTrigger": false,
   "hasLeadershipOrTacticalShift": false,
   "hasAccountabilityOrDisciplineEvent": true,
-  "hasExecutionOrSweepMilestone": false,
-  "hasFrictionOrLateShock": false,
+  "hasExecutionOrSweepMilestone": true,
+  "hasFrictionOrLateShock": true,
   "hasFiveDayCrossover": false,
   "hasMidweekShift": false,
   "leaderStreakRuns": 1,
@@ -40,19 +40,19 @@
         "entity": "Enugu",
         "zone": "SE",
         "score": 7.4,
-        "delta": 0
+        "delta": 3.4
       },
       {
         "entity": "Niger",
         "zone": "NC",
         "score": 7,
-        "delta": 0
+        "delta": 2.5
       },
       {
         "entity": "Anambra",
         "zone": "SE",
         "score": 6.8,
-        "delta": 0
+        "delta": 2.8
       }
     ],
     "secondary_top_watch": [
@@ -1030,7 +1030,7 @@
       "RPI": 7.2,
       "CCI": 6.5,
       "SPS": 7.4,
-      "SPS_delta": 0,
+      "SPS_delta": 3.4,
       "JTI": 2.9,
       "JTI_delta": 0
     },
@@ -1044,7 +1044,7 @@
       "RPI": 6.8,
       "CCI": 3,
       "SPS": 7,
-      "SPS_delta": 0,
+      "SPS_delta": 2.5,
       "JTI": 4.3,
       "JTI_delta": 0
     },
@@ -1058,7 +1058,7 @@
       "RPI": 7,
       "CCI": 4.2,
       "SPS": 6.8,
-      "SPS_delta": 0,
+      "SPS_delta": 2.8,
       "JTI": 3.8,
       "JTI_delta": 0
     },
@@ -1072,7 +1072,7 @@
       "RPI": 6.4,
       "CCI": 7.8,
       "SPS": 6.6,
-      "SPS_delta": 0,
+      "SPS_delta": 2,
       "JTI": 2.4,
       "JTI_delta": 0
     },
@@ -1086,7 +1086,7 @@
       "RPI": 6.2,
       "CCI": 9,
       "SPS": 6.1,
-      "SPS_delta": 0,
+      "SPS_delta": 0.1,
       "JTI": 1.9,
       "JTI_delta": 0
     },
@@ -1100,7 +1100,7 @@
       "RPI": 6,
       "CCI": 4.5,
       "SPS": 5.8,
-      "SPS_delta": 0,
+      "SPS_delta": 1.1,
       "JTI": 3.7,
       "JTI_delta": 0
     },
@@ -1114,7 +1114,7 @@
       "RPI": 5,
       "CCI": 6.4,
       "SPS": 4.6,
-      "SPS_delta": 0,
+      "SPS_delta": -0.1,
       "JTI": 4.1,
       "JTI_delta": 0
     },
@@ -1128,7 +1128,7 @@
       "RPI": 5,
       "CCI": 6.2,
       "SPS": 4.6,
-      "SPS_delta": 0,
+      "SPS_delta": 0.1,
       "JTI": 3,
       "JTI_delta": 0
     },
@@ -1142,7 +1142,7 @@
       "RPI": 4.8,
       "CCI": 6.2,
       "SPS": 4.5,
-      "SPS_delta": 0,
+      "SPS_delta": 0.5,
       "JTI": 3,
       "JTI_delta": 0
     },
@@ -1170,7 +1170,7 @@
       "RPI": 4.8,
       "CCI": 7,
       "SPS": 4.5,
-      "SPS_delta": 0,
+      "SPS_delta": 0.5,
       "JTI": 2.7,
       "JTI_delta": 0
     },
@@ -1184,7 +1184,7 @@
       "RPI": 4.8,
       "CCI": 8.2,
       "SPS": 4.5,
-      "SPS_delta": 0,
+      "SPS_delta": 0.5,
       "JTI": 2.2,
       "JTI_delta": 0
     },
@@ -1198,7 +1198,7 @@
       "RPI": 4.8,
       "CCI": 7.2,
       "SPS": 4.5,
-      "SPS_delta": 0,
+      "SPS_delta": 0.5,
       "JTI": 2.9,
       "JTI_delta": 0
     },
@@ -1212,7 +1212,7 @@
       "RPI": 4.8,
       "CCI": 2.5,
       "SPS": 4.5,
-      "SPS_delta": 0,
+      "SPS_delta": 0.5,
       "JTI": 4.5,
       "JTI_delta": 0
     },
@@ -1226,7 +1226,7 @@
       "RPI": 4,
       "CCI": 5.8,
       "SPS": 4,
-      "SPS_delta": 0,
+      "SPS_delta": -0.5,
       "JTI": 3.2,
       "JTI_delta": 0
     },
@@ -1282,7 +1282,7 @@
       "RPI": 4,
       "CCI": 7.2,
       "SPS": 4,
-      "SPS_delta": 0,
+      "SPS_delta": -2.8,
       "JTI": 2.6,
       "JTI_delta": 0
     },
@@ -1422,7 +1422,7 @@
       "RPI": 4,
       "CCI": 9,
       "SPS": 4,
-      "SPS_delta": 0,
+      "SPS_delta": -2.6,
       "JTI": 1.9,
       "JTI_delta": 0
     },
@@ -1478,7 +1478,7 @@
       "RPI": 4,
       "CCI": 4,
       "SPS": 4,
-      "SPS_delta": 0,
+      "SPS_delta": -0.5,
       "JTI": 3.9,
       "JTI_delta": 0
     },
@@ -1492,7 +1492,7 @@
       "RPI": 4,
       "CCI": 6,
       "SPS": 4,
-      "SPS_delta": 0,
+      "SPS_delta": -3.6,
       "JTI": 3.1,
       "JTI_delta": 0
     },
@@ -1506,7 +1506,7 @@
       "RPI": 4,
       "CCI": 3.5,
       "SPS": 4,
-      "SPS_delta": 0,
+      "SPS_delta": -0.4,
       "JTI": 4.1,
       "JTI_delta": 0
     },

@@ -26,8 +26,8 @@
     "jurisdiction_count": 37,
     "top_command": "Enugu",
     "top_sps": 7.4,
-    "max_positive_delta": 0,
-    "max_negative_delta": 0,
+    "max_positive_delta": 3.4,
+    "max_negative_delta": -3.6,
     "flat_top_watch_count": 3,
     "threat_watch_count": 3
   },
