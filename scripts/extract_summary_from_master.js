@@ -185,9 +185,35 @@ function parseDisplayDateToIso(displayDate, fallbackIso) {
   return fallbackIso;
 }
 
+function unpackDayArray(dayArray) {
+  const unpacked = [];
+  for (const dayObj of dayArray) {
+    if (!dayObj || typeof dayObj !== "object") continue;
+    const rows = Array.isArray(dayObj.jurisdictions)
+      ? dayObj.jurisdictions
+      : Array.isArray(dayObj.commands)
+      ? dayObj.commands
+      : [];
+    for (const r of rows) {
+      unpacked.push({
+        ...r,
+        dayNumber: r.dayNumber ?? dayObj.dayNumber,
+        date: r.date ?? dayObj.date,
+        displayDate: r.displayDate ?? dayObj.displayDate,
+        formattedDate: r.formattedDate ?? dayObj.formattedDate,
+        isoWeek: r.isoWeek ?? dayObj.isoWeek
+      });
+    }
+  }
+  return unpacked;
+}
+
 function extractRecordsArray(master, vertical) {
   if (Array.isArray(master)) return master;
   if (vertical === "governancescore") {
+    if (Array.isArray(master.globalCodeData_B1_B2_B3)) {
+      return unpackDayArray(master.globalCodeData_B1_B2_B3);
+    }
     return (
       master.globalCodeData_B1 ||
       (master.governance && (master.governance.jurisdictions || master.governance.states)) ||
@@ -196,8 +222,17 @@ function extractRecordsArray(master, vertical) {
       []
     );
   }
+
+  // Policing Intel: handle flat globalCodeData_B4 or nested day-object arrays
+  if (Array.isArray(master.globalCodeData_B4)) {
+    const first = master.globalCodeData_B4[0];
+    if (first && (Array.isArray(first.jurisdictions) || Array.isArray(first.commands))) {
+      return unpackDayArray(master.globalCodeData_B4);
+    }
+    return master.globalCodeData_B4;
+  }
+
   return (
-    master.globalCodeData_B4 ||
     (master.policing && (master.policing.jurisdictions || master.policing.commands)) ||
     master.jurisdictions ||
     master.commands ||
@@ -433,7 +468,7 @@ function computePeriodRollup(periodRows, expectedEntities, isPolicing, mode) {
   };
 }
 
-function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
+function buildJurisdictionSummary(vertical, runDateUtc, master, contract, prevMaster = null) {
   const rawList = extractRecordsArray(master, vertical);
   const isPolicing = vertical !== "governancescore";
   const primaryKey = isPolicing ? "SPS" : "PSI";
@@ -448,10 +483,19 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   const cadenceMode = getCadenceMode(runDateUtc);
   const monthKey = fridayCutoffDate.slice(0, 7);
 
-  const { targetDayNum: maxDayNum, latestRows, priorRows } = resolveTargetDaySlice(
+  let { targetDayNum: maxDayNum, latestRows, priorRows } = resolveTargetDaySlice(
     rawList,
     fridayCutoffDate
   );
+
+  // Cross-month Day 1 prior-day fallback (e.g., 2027-01-01 -> 2026-12-31 in dec2026/master-data.json)
+  if (priorRows.length === 0 && maxDayNum <= 1 && prevMaster) {
+    const prevRawList = extractRecordsArray(prevMaster, vertical);
+    const prevMaxDayNum = prevRawList.reduce((acc, item) => Math.max(acc, toNum(item.dayNumber, 0)), 0);
+    if (prevMaxDayNum > 0) {
+      priorRows = prevRawList.filter((item) => toNum(item.dayNumber, 0) === prevMaxDayNum);
+    }
+  }
 
   const { targetIsoLabel, targetWeekNum } = resolveTargetIsoWeek(rawList, latestRows, fridayCutoffDate);
 
@@ -552,6 +596,7 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
   for (const rawEnt of expectedEntities) {
     const ent = cleanEntityName(rawEnt) || rawEnt;
     if (!dedupMap.has(ent)) {
+      const prior = priorByEntity.get(ent);
       dedupMap.set(
         ent,
         isPolicing
@@ -565,18 +610,18 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
               RPI: 5.8,
               CCI: 5.8,
               SPS: 5.8,
-              SPS_delta: 0,
+              SPS_delta: prior ? round1(5.8 - prior.primary) : 0,
               JTI: 3.2,
-              JTI_delta: 0
+              JTI_delta: prior ? round1(3.2 - prior.secondary) : 0
             }
           : {
               entity: ent,
               zone: ZONE_MAP[ent] || "NC",
               headline: "",
               PSI: 6.0,
-              PSI_delta: 0,
+              PSI_delta: prior ? round1(6.0 - prior.primary) : 0,
               SIS: 2.2,
-              SIS_delta: 0
+              SIS_delta: prior ? round1(2.2 - prior.secondary) : 0
             }
       );
     }
@@ -712,12 +757,23 @@ function buildJurisdictionSummary(vertical, runDateUtc, master, contract) {
 function extractSummaryFromMaster({ vertical = "policingintel", runDateUtc, masterPath, contractPath, outputPath }) {
   const activeVertical = vertical || "policingintel";
   const contract = loadJson(contractPath, {});
-  const resolvedMasterPath = resolveMasterPathForDate(masterPath, getFridayCutoffDate(runDateUtc));
+  const cutoffDate = getFridayCutoffDate(runDateUtc);
+  const resolvedMasterPath = resolveMasterPathForDate(masterPath, cutoffDate);
   const master = loadJson(resolvedMasterPath, null);
   if (!master) {
     throw new Error(`Missing master data file at: ${resolvedMasterPath}`);
   }
-  const summary = buildJurisdictionSummary(activeVertical, runDateUtc, master, contract);
+
+  // Load previous month's master-data.json for Day 1 cross-month deltas
+  const prevDateStr = shiftUtcDays(cutoffDate, -1);
+  const prevMasterPath = resolveMasterPathForDate("", prevDateStr);
+  const prevMaster =
+    path.resolve(prevMasterPath) !== path.resolve(resolvedMasterPath) &&
+    fs.existsSync(prevMasterPath)
+      ? loadJson(prevMasterPath, null)
+      : null;
+
+  const summary = buildJurisdictionSummary(activeVertical, runDateUtc, master, contract, prevMaster);
   saveJson(outputPath, summary);
   return summary;
 }
