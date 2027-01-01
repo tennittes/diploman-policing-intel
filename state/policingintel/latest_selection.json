@@ -4,8 +4,8 @@
   "run_date_utc": "2027-01-01",
   "effective_data_date": "2027-01-01",
   "friday_anchor_date": "2027-01-01",
-  "iso_week": "2026-W49",
-  "week_number": 49,
+  "iso_week": "2026-W01",
+  "week_number": 1,
   "month_key": "2027-01",
   "cadence_mode": "weekday_active",
   "vertical": "policingintel",
@@ -24,8 +24,8 @@
   "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
   "policing_context": {
     "jurisdiction_count": 37,
-    "top_command": "Kano",
-    "top_sps": 7,
+    "top_command": "Enugu",
+    "top_sps": 7.4,
     "max_positive_delta": 0,
     "max_negative_delta": 0,
     "flat_top_watch_count": 3,
@@ -33,11 +33,11 @@
   },
   "weekend_rollup_context": {
     "weekly_tracked_days": 1,
-    "weekly_top_command": "Kano",
-    "weekly_top_mean_sps": 7,
+    "weekly_top_command": "Enugu",
+    "weekly_top_mean_sps": 7.4,
     "monthly_tracked_days": 1,
-    "monthly_top_command": "Kano",
-    "monthly_top_cumulative_sps": 7
+    "monthly_top_command": "Enugu",
+    "monthly_top_cumulative_sps": 7.4
   },
   "excluded_recent_ids": [
     "15",

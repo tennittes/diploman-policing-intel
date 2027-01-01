@@ -2071,21 +2071,21 @@
       "effective_data_date": "2027-01-01",
       "weekend_carryover_from_friday": false,
       "cadence_mode": "weekday_active",
-      "iso_week": "2026-W49",
-      "week_number": 49,
+      "iso_week": "2026-W01",
+      "week_number": 1,
       "month_key": "2027-01",
       "status": "queued",
       "published": false,
       "publish_after_utc": "2027-01-01T09:00:00.000Z",
       "publish_window_utc": "09:00-09:59 UTC",
       "publish_window_wat": "10:00-10:59 WAT",
-      "prepared_at_utc": "2027-01-01T12:19:26.495Z",
-      "queued_at_utc": "2027-01-01T12:19:26.495Z",
+      "prepared_at_utc": "2027-01-01T14:08:07.235Z",
+      "queued_at_utc": "2027-01-01T14:08:07.235Z",
       "target_url": "https://www.diplomantimes.com",
       "target_portal": "main",
       "vertical": "policingintel",
-      "state": "Kano",
-      "commissioner": "Ibrahim Adamu Bakori",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
       "source_domain": "https://policingintel.diplomantimes.com/",
       "angle_id": "23",
       "angle_name": "friday_weekly_rollover_anchor",
@@ -2095,17 +2095,17 @@
       "lede_rule": "Sentence 1 summarizes the 7-day window close or Friday rollover headline result; Sentence 2 highlights the top performer and key metric divergence.",
       "policing_context": {
         "jurisdiction_count": 37,
-        "top_command": "Kano",
-        "top_sps": 7,
+        "top_command": "Enugu",
+        "top_sps": 7.4,
         "max_positive_delta": 0,
         "max_negative_delta": 0,
         "flat_top_watch_count": 3,
         "threat_watch_count": 3
       },
       "weekend_rollup_context": null,
-      "title": "Weekly Policing Rollover: North-West (4.43 Avg SPS) Closes Friday Ahead of Weekend Audit",
-      "summary": "Friday rollover closes with North-West leading 6 geopolitical zones (4.43 avg SPS) ahead of North-East (4.38), as 0/6 zones advance.",
-      "social_excerpt": "Weekly Policing Rollover: North-West (4.43 Avg SPS) Closes Friday Ahead of Weekend Audit\n\nFriday rollover closes with North-West leading 6 geopolitical zones (4.43 avg SPS) ahead of North-East (4.38), as 0/6 zones advance.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "title": "Weekly Policing Rollover: South-East (5.60 Avg SPS) Closes Friday Ahead of Weekend Audit",
+      "summary": "Friday rollover closes with South-East leading 6 geopolitical zones (5.60 avg SPS) ahead of North-East (4.63), as 0/6 zones advance.",
+      "social_excerpt": "Weekly Policing Rollover: South-East (5.60 Avg SPS) Closes Friday Ahead of Weekend Audit\n\nFriday rollover closes with South-East leading 6 geopolitical zones (5.60 avg SPS) ahead of North-East (4.63), as 0/6 zones advance.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
       "labels": [
         "News Report",
         "Diploman Times",
@@ -2115,16 +2115,16 @@
         "Angle 23"
       ],
       "featured_image": {
-        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmVKyKdA3O9oe_YEet_Mq7P38oDOtrk68W3W90bj3T8SUeWO4ImdTrYwWW7klRtkr2ayj5BN79qp9WnojdVOOw6rD7tTFeHFCDZ2yKXdt4j3UgkNzyMZ-P7Zacq8oI5uZYAyop_9SP-kqq2f4dVMfVuBJoAbpZpAtkw54dVrYCsgcKsibk4uqGIYTY82I/s720-rw/Ibrahim%20Adamu%20Bakori%20CP%20Kano%20State.png",
-        "alt": "Kano State Commissioner of Police Ibrahim Adamu Bakori",
-        "aria_label": "Kano State Commissioner of Police Ibrahim Adamu Bakori Policing Intelligence",
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
         "target_url": "https://www.diplomantimes.com"
       },
-      "lead_narrative": "Closing the Friday weekly rollover window on 2027-01-01, collective aggregation across all 37 police commands places North-West (NW) atop the 6-zone Security Performance Score matrix at 4.43 average SPS ahead of North-East (4.38 avg SPS), while North-West carries the highest regional threat mean at 3.67 JTI.",
+      "lead_narrative": "Closing the Friday weekly rollover window on 2027-01-01, collective aggregation across all 37 police commands places South-East (SE) atop the 6-zone Security Performance Score matrix at 5.60 average SPS ahead of North-East (4.63 avg SPS), while North-East carries the highest regional threat mean at 3.98 JTI.",
       "story_body": [
-        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Security Performance Score standings ranked NW (4.43 avg SPS, 0.00 Δ), NE (4.38 avg SPS, 0.00 Δ), SW (4.00 avg SPS, 0.00 Δ), SS (4.00 avg SPS, 0.00 Δ), SE (4.00 avg SPS, 0.00 Δ), NC (4.00 avg SPS, 0.00 Δ), creating a 0.43-point spread between NW and NC.",
-        "In collective daily momentum, South-West (SW) recorded the widest average regional shift at 0.00 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.82 JTI (South-West) and 3.67 JTI (North-West).",
-        "Individual command leaders anchoring the top of the table include Kano (7.0 SPS) and Kano (0.0 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+        "Across Nigeria's six geopolitical zones on 2027-01-01, mean Security Performance Score standings ranked SE (5.60 avg SPS, 0.00 Δ), NE (4.63 avg SPS, 0.00 Δ), NC (4.43 avg SPS, 0.00 Δ), SW (4.35 avg SPS, 0.00 Δ), SS (4.25 avg SPS, 0.00 Δ), NW (4.21 avg SPS, 0.00 Δ), creating a 1.39-point spread between SE and NW.",
+        "In collective daily momentum, South-West (SW) recorded the widest average regional shift at 0.00 SPS across its 6 commands, while zonal Jurisdiction Threat Index averages held between 1.95 JTI (South-West) and 3.98 JTI (North-East).",
+        "Individual command leaders anchoring the top of the table include Enugu (7.4 SPS) and Enugu (0.0 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
     }
   ]
