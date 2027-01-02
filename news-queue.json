@@ -62,6 +62,76 @@
         "In collective daily momentum, South-East (SE) recorded the widest average regional shift at +1.36 SPS across its 5 commands, while zonal Jurisdiction Threat Index averages held between 1.95 JTI (South-West) and 3.98 JTI (North-East).",
         "Individual command leaders anchoring the top of the table include Enugu (7.4 SPS) and Enugu (+3.4 daily shift). Inspect the full 37-jurisdiction individual command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
       ]
+    },
+    {
+      "type": "scored_brief",
+      "id": "scored-pol-2027-01-02",
+      "run_date_utc": "2027-01-02",
+      "effective_data_date": "2027-01-01",
+      "weekend_carryover_from_friday": true,
+      "cadence_mode": "weekend_weekly_summary",
+      "iso_week": "2026-W01",
+      "week_number": 1,
+      "month_key": "2027-01",
+      "status": "queued",
+      "published": false,
+      "publish_after_utc": "2027-01-02T09:00:00.000Z",
+      "publish_window_utc": "09:00-09:59 UTC",
+      "publish_window_wat": "10:00-10:59 WAT",
+      "prepared_at_utc": "2027-01-02T11:11:59.771Z",
+      "queued_at_utc": "2027-01-02T11:11:59.771Z",
+      "target_url": "https://www.diplomantimes.com",
+      "target_portal": "main",
+      "vertical": "policingintel",
+      "state": "Enugu",
+      "commissioner": "Fidelis Ndubuisi Ogarabe",
+      "source_domain": "https://policingintel.diplomantimes.com/",
+      "angle_id": "28",
+      "angle_name": "zonal_and_cross_league_benchmark",
+      "angle_family": "weekend_and_quiet_cycle_synthesis",
+      "opening_class": "cluster_first",
+      "headline_skeleton": "Weekend Deep-Dive: Regional & Tier Concentration Behind [Command] ([Score] SPS)",
+      "lede_rule": "Sentence 1 compares geopolitical zone concentration or cross-league leaders using structural ratios; Sentence 2 names top entities and exact figures.",
+      "policing_context": {
+        "jurisdiction_count": 37,
+        "top_command": "Enugu",
+        "top_sps": 7.4,
+        "max_positive_delta": 3.4,
+        "max_negative_delta": -3.6,
+        "flat_top_watch_count": 3,
+        "threat_watch_count": 3
+      },
+      "weekend_rollup_context": {
+        "weekly_tracked_days": 1,
+        "weekly_top_command": "Enugu",
+        "weekly_top_mean_sps": 7.4,
+        "monthly_tracked_days": 1,
+        "monthly_top_command": "Enugu",
+        "monthly_top_cumulative_sps": 7.4
+      },
+      "title": "6-Zone Weekly Policing Synthesis (2026-W01, 2026-12-28–2027-01-01): South-East Leads at 5.6 Avg SPS",
+      "summary": "Weekly 6-zone rollup for 2026-W01: South-East leads regional averages (5.6 avg SPS) across SE (5.6 avg SPS), NE (4.6 avg SPS), NC (4.4 avg SPS), SW (4.4 avg SPS), SS (4.3 avg SPS), NW (4.2 avg SPS), while Enugu anchors the 37-command table.",
+      "social_excerpt": "6-Zone Weekly Policing Synthesis (2026-W01, 2026-12-28–2027-01-01): South-East Leads at 5.6 Avg SPS\n\nWeekly 6-zone rollup for 2026-W01: South-East leads regional averages (5.6 avg SPS) across SE (5.6 avg SPS), NE (4.6 avg SPS), NC (4.4 avg SPS), SW (4.4 avg SPS), SS (4.3 avg SPS), NW (4.2 avg SPS), while Enugu anchors the 37-command table.\n\nRead the full 37-jurisdiction brief: https://www.diplomantimes.com",
+      "labels": [
+        "News Report",
+        "Diploman Times",
+        "Policing Intel",
+        "Macro Synthesis",
+        "Weekend Rollup",
+        "Angle 28"
+      ],
+      "featured_image": {
+        "src": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3a8tUK5JFyUP-776X6BLzHM5Qj67uPUgo9slnhOX1eS8gOQ7zy_F8BuD70f_Cp0EOPd5xVXo4w-2s-_zs8r2mChjSUs8313sh0Hwa6BQh61YJvKc-y9hoGkPBfS52JnZ4fMFehy7SRe1UF5EYnSHFR0sruoAajvCZWDxIk-O8RBbIxpreW4r-r4vrP7Q/s720-rw/F%20N%20Ogarabe%20CP%20Enugu%20State.png",
+        "alt": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe",
+        "aria_label": "Enugu State Commissioner of Police Fidelis Ndubuisi Ogarabe Policing Intelligence",
+        "target_url": "https://www.diplomantimes.com"
+      },
+      "lead_narrative": "Across the 1-session 2026-W01 cycle (2026-12-28 to 2027-01-01), regional aggregation on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a> places South-East (SE) at the top of Nigeria's six geopolitical zones (5.6 avg SPS), framing SE (5.6 avg SPS), NE (4.6 avg SPS), NC (4.4 avg SPS), SW (4.4 avg SPS), SS (4.3 avg SPS), NW (4.2 avg SPS).",
+      "story_body": [
+        "Geopolitical zone 1-session averages rank SE (5.6 avg SPS), NE (4.6 avg SPS), NC (4.4 avg SPS), SW (4.4 avg SPS), SS (4.3 avg SPS), NW (4.2 avg SPS) across all 37 commands, with South-East pacing the federation ahead of baseline zone North-West (4.2 avg SPS).",
+        "Individual chart-toppers supporting the weekly synthesis include Enugu (7.4 avg SPS, 0.0 weekly net), Niger (7.0 avg SPS), and Abia (0.0 weekly shift), alongside lower-tier baselines Zamfara (4.0 mean SPS) and Yobe (4.0 mean SPS).",
+        "Inspect the full Monday–Friday 37-jurisdiction command ledger on <a href=\"https://policingintel.diplomantimes.com/\">Diploman Policing Intel</a>."
+      ]
     }
   ]
 }
